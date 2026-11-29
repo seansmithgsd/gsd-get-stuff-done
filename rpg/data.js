@@ -57,6 +57,7 @@ const ITEMS = {
   potion: { n: 'Potion', t: 'use', p: 40, heal: 30 }, hipotion: { n: 'Hi-Potion', t: 'use', p: 300, heal: 160 }, xpotion: { n: 'X-Potion', t: 'use', p: 1500, heal: 9999 },
   antidote: { n: 'Antidote', t: 'use', p: 60, cure: ['poison'] }, balm: { n: 'Stone Balm', t: 'use', p: 500, cure: ['stone'] }, waker: { n: 'Smelling Salt', t: 'use', p: 120, cure: ['sleep', 'para', 'silence'] },
   feather: { n: 'Phoenix Plume', t: 'use', p: 2500, revive: .3 },
+  warpscroll: { n: 'Warp Scroll', t: 'warp', p: 1000 },   // field item: leaves a dungeon to the world map (like Warp Out / Recall)
   tent: { n: 'Tent', t: 'camp', p: 80, heal: 40 }, cottage: { n: 'Cottage', t: 'camp', p: 300, heal: 120 }, lodge: { n: 'Lodge', t: 'camp', p: 1200, heal: 9999, charges: true },
   // weapons: atk, acc, who, el, slay
   oakstaff: { n: 'Oak Staff', t: 'w', atk: 6, acc: 0, who: 'WMSCB' }, knife: { n: 'Knife', t: 'w', atk: 5, acc: 10, who: 'WRSB' }, mallet: { n: 'Mallet', t: 'w', atk: 9, acc: 0, who: 'WC' },
@@ -189,13 +190,13 @@ const TABLES = {
 const SHOPS = {
   aldenmoor: { w: ['oakstaff', 'knife', 'mallet', 'rapier', 'nunchaku', 'shortsword'], a: ['cloth', 'leather', 'buckler', 'cap'], i: ['potion', 'antidote', 'tent'], wm: ['mend', 'aegis', 'lumen'], bm: ['ember', 'spark', 'lull'], inn: 30, clinic: 1 },
   halyard: { w: ['ironstaff', 'scimitar', 'handaxe', 'longsword', 'ironchucks', 'hammer'], a: ['leather', 'chain', 'ironshield', 'ironhelm', 'magerobe'], i: ['potion', 'antidote', 'tent', 'waker'], wm: ['purify', 'veil', 'hush'], bm: ['blaze', 'freeze', 'weaken'], inn: 60, clinic: 1 },
-  sylvan: { w: ['silverknife', 'silversword', 'silverhammer', 'silveraxe', 'magestaff'], a: ['chain', 'ironplate', 'silvermail', 'silvershield', 'silverhelm', 'magerobe'], i: ['potion', 'hipotion', 'antidote', 'cottage', 'waker'], wm: ['mend2', 'bless', 'fward'], bm: ['thunder', 'hasten', 'bind'], inn: 120, clinic: 1 },
-  grevmoor: { w: ['greataxe', 'falchion', 'runeblade', 'warhammer', 'steelchucks'], a: ['ironplate', 'silvermail', 'silvershield', 'silverhelm', 'gi'], i: ['hipotion', 'antidote', 'balm', 'cottage', 'waker'], wm: ['restore', 'iward', 'sanctum'], bm: ['glacier', 'slumber', 'warpout'], inn: 200, clinic: 1 },
-  lunaris: { w: ['flamesword', 'frostsword', 'sagestaff', 'dragonlance'], a: ['knightplate', 'flameshield', 'iceshield', 'greathelm', 'circlet', 'shadowgarb'], i: ['hipotion', 'balm', 'cottage', 'lodge', 'feather'], wm: ['mend3', 'revive', 'recall'], bm: ['inferno', 'quake', 'petrify'], inn: 350, clinic: 1 },
-  tidewick: { w: ['thunderblade', 'moonblade', 'holymace', 'archstaff'], a: ['knightplate', 'greathelm', 'circlet', 'shadowgarb'], i: ['hipotion', 'xpotion', 'balm', 'lodge', 'feather'], wm: ['bless2', 'sward', 'banish'], bm: ['tempest', 'fury', 'doom'], inn: 500, clinic: 1 },
-  frostvale: { w: ['thunderblade', 'moonblade', 'holymace', 'archstaff'], a: ['knightplate', 'flameshield', 'iceshield', 'circlet'], i: ['xpotion', 'balm', 'lodge', 'feather', 'waker'], wm: ['mend4', 'holy', 'bless3'], bm: ['blizzard', 'starfall', 'unmake'], inn: 700, clinic: 1 },
-  skyhold: { w: [], a: [], i: ['xpotion', 'lodge', 'feather'], wm: ['rebirth', 'sanctuary', 'award'], bm: ['cataclysm', 'annihil', 'dread'], inn: 900, clinic: 1 },
-  caravan: { w: [], a: [], i: ['xpotion', 'lodge', 'feather', 'sprite'], wm: [], bm: [], inn: 0 },
+  sylvan: { w: ['silverknife', 'silversword', 'silverhammer', 'silveraxe', 'magestaff'], a: ['chain', 'ironplate', 'silvermail', 'silvershield', 'silverhelm', 'magerobe'], i: ['potion', 'hipotion', 'antidote', 'cottage', 'waker', 'warpscroll'], wm: ['mend2', 'bless', 'fward'], bm: ['thunder', 'hasten', 'bind'], inn: 120, clinic: 1 },
+  grevmoor: { w: ['greataxe', 'falchion', 'runeblade', 'warhammer', 'steelchucks'], a: ['ironplate', 'silvermail', 'silvershield', 'silverhelm', 'gi'], i: ['hipotion', 'antidote', 'balm', 'cottage', 'waker', 'warpscroll'], wm: ['restore', 'iward', 'sanctum'], bm: ['glacier', 'slumber', 'warpout'], inn: 200, clinic: 1 },
+  lunaris: { w: ['flamesword', 'frostsword', 'sagestaff', 'dragonlance'], a: ['knightplate', 'flameshield', 'iceshield', 'greathelm', 'circlet', 'shadowgarb'], i: ['hipotion', 'balm', 'cottage', 'lodge', 'feather', 'warpscroll'], wm: ['mend3', 'revive', 'recall'], bm: ['inferno', 'quake', 'petrify'], inn: 350, clinic: 1 },
+  tidewick: { w: ['thunderblade', 'moonblade', 'holymace', 'archstaff'], a: ['knightplate', 'greathelm', 'circlet', 'shadowgarb'], i: ['hipotion', 'xpotion', 'balm', 'lodge', 'feather', 'warpscroll'], wm: ['bless2', 'sward', 'banish'], bm: ['tempest', 'fury', 'doom'], inn: 500, clinic: 1 },
+  frostvale: { w: ['thunderblade', 'moonblade', 'holymace', 'archstaff'], a: ['knightplate', 'flameshield', 'iceshield', 'circlet'], i: ['xpotion', 'balm', 'lodge', 'feather', 'waker', 'warpscroll'], wm: ['mend4', 'holy', 'bless3'], bm: ['blizzard', 'starfall', 'unmake'], inn: 700, clinic: 1 },
+  skyhold: { w: [], a: [], i: ['xpotion', 'lodge', 'feather', 'warpscroll'], wm: ['rebirth', 'sanctuary', 'award'], bm: ['cataclysm', 'annihil', 'dread'], inn: 900, clinic: 1 },
+  caravan: { w: [], a: [], i: ['xpotion', 'lodge', 'feather', 'sprite', 'warpscroll'], wm: [], bm: [], inn: 0 },
 };
 ITEMS.sprite = { n: 'Jarred Sprite', t: 'key', p: 18000, key: 'sprite' };
 

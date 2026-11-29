@@ -895,9 +895,10 @@ function choosePartner(panel, cb, filter) {
 }
 function itemMenu(panel) {
   const ids = () => Object.keys(G.inv).filter(k => G.inv[k] > 0);
-  const build = () => ids().map(k => ({ t: ITEMS[k].n, r: G.inv[k], dis: !['use', 'camp'].includes(ITEMS[k].t), id: k }));
+  const build = () => ids().map(k => ({ t: ITEMS[k].n, r: G.inv[k], dis: !['use', 'camp', 'warp'].includes(ITEMS[k].t), id: k }));
   const m = menu({ x: 4, y: 120, w: 248, h: 116, cols: 2, items: build(), title: 'ITEMS', onSel: (i) => {
     const id = m.items[i].id, it = ITEMS[id];
+    if (it.t === 'warp') { if (R.map.kind !== 'dungeon') { say('That only works inside a dungeon.'); return; } G.inv[id]--; if (G.inv[id] <= 0) delete G.inv[id]; UI.length = 0; sfx('magic'); exitDungeonToWorld(); return; }
     if (it.t === 'camp') { if (R.map.kind !== 'world') { say('You can only camp on the world map.'); return; } useCamp(id); m.items = build(); m.sel = Math.min(m.sel, m.items.length - 1); return; }
     choosePartner(panel, c => { if (useItemOn(id, c)) { m.items = build(); m.sel = Math.max(0, Math.min(m.sel, m.items.length - 1)); } });
   } });
