@@ -524,20 +524,24 @@ setInterval(() => { if (S && view === 'soldiers' && $('#sheet').hidden) renderSo
 const _setViewSuper = setView;
 setView = function (v) {
   _setViewSuper(v);
-  document.body.classList.toggle('insuper', v === 'super' || v === 'swallow' || v === 'zroute');   // village toasts don't cover the minigame HUD
+  document.body.classList.toggle('insuper', v === 'super' || v === 'swallow' || v === 'zroute' || v === 'rpg');   // village toasts don't cover the minigame HUD
   if (!document.getElementById('superExit')) { const b = document.createElement('button'); b.id = 'superExit'; b.textContent = '◀ VILLAGE'; b.onclick = () => setView('village'); document.body.appendChild(b); }
   const el = $('#v-super');
-  if (v === 'super' && !el.querySelector('iframe')) el.innerHTML = '<iframe src="super/?embed=1&v=71" title="Super GSD Consultants" allow="autoplay"></iframe>';
+  if (v === 'super' && !el.querySelector('iframe')) el.innerHTML = '<iframe src="super/?embed=1&v=72" title="Super GSD Consultants" allow="autoplay"></iframe>';
   if (v === 'super') { const f = el.querySelector('iframe'); setTimeout(() => { try { f.focus(); f.contentWindow.focus(); } catch (e) {} }, 50); }
   else if (el.querySelector('iframe')) { try { el.querySelector('iframe').contentWindow.postMessage({ t: 'pause' }, location.origin); } catch (e) {} }
   const sw = $('#v-swallow');
-  if (v === 'swallow' && !sw.querySelector('iframe')) sw.innerHTML = '<iframe src="swallow/?embed=1&v=71" title="Swallow" allow="autoplay"></iframe>';
+  if (v === 'swallow' && !sw.querySelector('iframe')) sw.innerHTML = '<iframe src="swallow/?embed=1&v=72" title="Swallow" allow="autoplay"></iframe>';
   if (v === 'swallow') { const f = sw.querySelector('iframe'); setTimeout(() => { try { f.focus(); f.contentWindow.focus(); } catch (e) {} }, 50); }
   else if (sw.querySelector('iframe')) { try { sw.querySelector('iframe').contentWindow.postMessage({ t: 'pause' }, location.origin); } catch (e) {} }
   const zr = $('#v-zroute');
-  if (v === 'zroute' && !zr.querySelector('iframe')) zr.innerHTML = '<iframe src="zroute/?embed=1&v=71" title="Z Route: Redemption" allow="autoplay"></iframe>';
+  if (v === 'zroute' && !zr.querySelector('iframe')) zr.innerHTML = '<iframe src="zroute/?embed=1&v=72" title="Z Route: Redemption" allow="autoplay"></iframe>';
   if (v === 'zroute') { const f = zr.querySelector('iframe'); setTimeout(() => { try { f.focus(); f.contentWindow.focus(); } catch (e) {} }, 50); }
   else if (zr.querySelector('iframe')) { try { zr.querySelector('iframe').contentWindow.postMessage({ t: 'pause' }, location.origin); } catch (e) {} }
+  const rp = $('#v-rpg');
+  if (v === 'rpg' && !rp.querySelector('iframe')) rp.innerHTML = '<iframe src="rpg/?embed=1&v=72" title="Legend of the Four Crystals" allow="autoplay"></iframe>';
+  if (v === 'rpg') { const f = rp.querySelector('iframe'); setTimeout(() => { try { f.focus(); f.contentWindow.focus(); } catch (e) {} }, 50); }
+  else if (rp.querySelector('iframe')) { try { rp.querySelector('iframe').contentWindow.postMessage({ t: 'pause' }, location.origin); } catch (e) {} }
 };
 addEventListener('message', e => {
   if (e.origin !== location.origin || !e.data || e.data.t !== 'superClear' || !S) return;
@@ -580,3 +584,26 @@ addEventListener('message', e => {
   }
 });
 function flashSuper(msg) { const f = document.querySelector('#v-super iframe'); try { f.contentWindow.postMessage({ t: 'reward', msg }, location.origin); } catch (e) {} }
+
+// ---------------------------------------------------------------- Legend tab: Legend of the Four Crystals (8-bit RPG). The RPG save lives in S.rpg.
+// Rewards (each paid once, keyed by id): +1 AI worker per character level-up, per boss beaten and per quest solved; a Fiend = +5 AI workers and +10 soldiers.
+function rpgMsg(msg) { const f = document.querySelector('#v-rpg iframe'); try { f.contentWindow.postMessage(msg, location.origin); } catch (e) {} }
+addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data || !S) return;
+  const d = e.data;
+  if (d.t === 'rpgHello') { rpgMsg({ t: 'rpgState', save: S.rpg || null }); return; }
+  if (d.t === 'rpgSave' && d.save && d.save.party) { if (!S.rpg || (d.save.saved || 0) >= (S.rpg.saved || 0)) { S.rpg = d.save; save(); } return; }
+  if (d.t !== 'rpgReward' || !d.id) return;
+  S.rpgPaid = S.rpgPaid || {};
+  if (S.rpgPaid[d.id]) return;
+  S.rpgPaid[d.id] = 1;
+  const n = d.kind === 'fiend' ? 5 : 1;
+  let waiting = 0;
+  for (let i = 0; i < n; i++) { if (S.workers.length < housing()) addWorker(); else { S.waiting++; waiting++; } }
+  let msg = `+${n} AI WORKER${n > 1 ? 'S' : ''}`;
+  if (d.kind === 'fiend') { for (let i = 0; i < 10; i++) addSoldier(false); msg += ' +10 SOLDIERS'; }
+  toast(`${String(d.label || 'Legend').slice(0, 60)} — ${msg}${waiting ? ` (${waiting} waiting for housing)` : ''}`);
+  rpgMsg({ t: 'reward', msg: waiting ? msg + ' (NEEDS HOUSING)' : msg });
+  sfx('recruit'); save(); refresh(true);
+  if (d.kind === 'fiend') { try { livePublish(true); milSync(true); } catch (er) {} }
+});
