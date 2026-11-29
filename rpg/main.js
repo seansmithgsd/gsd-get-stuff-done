@@ -1138,7 +1138,13 @@ function checkEnd() {
 function dmgFx(target, n, col = '#fff') { BT.fx.push({ k: 'num', target, n: String(n), col, t: 0, n2: 0, n: 40 }); }
 function spark(target, col) { BT.fx.push({ k: 'spark', target, col, t: 0, n: 18 }); }
 function targetPos(t) { if (t.m) return [t.x + 8 * t.m.scale, t.y + 4]; const i = G.party.indexOf(t); return [208, 24 + i * 28]; }
-function retargetE(t) { if (t && t !== 'allE' && !t.dead) return t; const l = bAliveE(); return l.length ? pick(l) : null; }
+// a target that died before this turn: hit the next living monster in line (wrapping), never a wasted swing
+function retargetE(t) {
+  if (t && t !== 'allE' && !t.dead && t.hp > 0) return t;
+  const E = BT.enemies, start = t && t !== 'allE' ? E.indexOf(t) : -1;
+  for (let k = 1; k <= E.length; k++) { const e = E[(start + k + E.length) % E.length]; if (!e.dead && e.hp > 0) return e; }
+  return null;
+}
 function partyWeights() { const w = [4, 3, 2, 2]; const list = []; G.party.forEach((c, i) => { if (alive(c)) for (let k = 0; k < w[i]; k++) list.push(c); }); return list; }
 function doAction(a) {
   const L = [];
