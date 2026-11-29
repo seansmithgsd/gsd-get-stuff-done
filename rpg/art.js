@@ -274,8 +274,13 @@ function hdTileParts(k, f) {
 // draws the HD version of a tile at x,y (16x16 logical); false = not available, caller draws classic art
 function drawHDTile(g, k, f, x, y) {
   const parts = hdTileParts(k, f); if (!parts) return false;
-  const base = hd(parts[0]); if (!base) return false;
-  g.save(); g.imageSmoothingEnabled = true; g.drawImage(base, x, y, 16, 16); g.restore();
+  const base = hd(parts[0]), prop = parts[1] && hd(parts[1]);
+  if (!base && !prop) return false;
+  if (base) { g.save(); g.imageSmoothingEnabled = true; g.drawImage(base, x, y, 16, 16); g.restore(); }
+  else {   // no HD ground yet: classic ground under the HD prop
+    const id = parts[0].slice(6), fl = /^(floor|wall)_(.+)$/.exec(id);
+    g.drawImage(tileArt(fl ? fl[1] + '|' + fl[2] : id, f), x, y);
+  }
   if (parts[1]) { const p = hd(parts[1]); if (p) drawFit(g, p, x - 1, y - 2, 18, 18); else g.drawImage(tileArt(k, f), x, y); }
   return true;
 }
