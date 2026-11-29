@@ -1328,6 +1328,7 @@ function victory() {
       reward(`lv:${slot}:${c.lv}`, 'level', `${c.name} reached level ${c.lv}`);
     }
   }
+  for (const id of rollDrops(BT.enemies.length)) { G.inv[id] = (G.inv[id] || 0) + 1; lines.push(`Found ${ITEMS[id].n}!`); }
   for (const c of G.party) { for (const k of ['sleep', 'para', 'silence']) delete c.st[k]; c.buf = {}; }
   stopMusic(); playMusic('victory', true);
   const bossId = BT.opt.boss;
@@ -1336,6 +1337,31 @@ function victory() {
   BT.endCb = () => {};
   sayAll(lines, after);
   for (const l of lines) if (/reached level/.test(l)) { sfx('level'); break; }
+}
+/* ---- loot: each monster has a DROP_CHANCE roll. The table is the closest town's shop:
+   75% consumables / 25% weapons+armor, and inside each group cheaper items are more likely (weight = 1/price). ---- */
+const DROP_CHANCE = .10;
+function hereXY() {
+  const m = G.pos.m;
+  if (m === 'world') return [G.pos.x, G.pos.y];
+  if (LOCS[m]) return [LOCS[m].x, LOCS[m].y];
+  const L = LOCS[DUN_EXIT[m]]; return L ? [L.x, L.y] : [LOCS.aldenmoor.x, LOCS.aldenmoor.y];
+}
+function closestShop() {
+  const [x, y] = hereXY(); let best = null, bd = 1e9;
+  for (const k in LOCS) { const L = LOCS[k]; if (L.kind !== 'town' || !SHOPS[L.shop]) continue; const d = (L.x - x) ** 2 + (L.y - y) ** 2; if (d < bd) { bd = d; best = SHOPS[L.shop]; } }
+  return best;
+}
+function weighted(ids) { let tot = 0; for (const id of ids) tot += 1 / ITEMS[id].p; let r = rnd() * tot; for (const id of ids) { r -= 1 / ITEMS[id].p; if (r <= 0) return id; } return ids[ids.length - 1]; }
+function rollDrops(n) {
+  const sh = closestShop(), out = []; if (!sh) return out;
+  const use = sh.i.filter(id => ITEMS[id] && ITEMS[id].t !== 'key' && ITEMS[id].p > 0), gear = sh.w.concat(sh.a).filter(id => ITEMS[id] && ITEMS[id].p > 0);
+  for (let i = 0; i < n; i++) {
+    if (rnd() >= DROP_CHANCE) continue;
+    const pool = (rnd() < .75 && use.length) || !gear.length ? use : gear;
+    if (pool.length) out.push(weighted(pool));
+  }
+  return out;
 }
 function defeat() {
   BT.phase = 'end'; BT.t = 0; BT.msg = ['The party has fallen...']; stopMusic(); sfx('die');
