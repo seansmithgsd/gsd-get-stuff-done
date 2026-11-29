@@ -842,7 +842,18 @@ const STORY = {
 };
 
 /* =============================== MAIN MENU =============================== */
-function partyPanel(x, y, w, sel) {
+function partyPanel(x, y, w, sel, compact) {
+  if (compact) {   // a bottom sub-menu (ITEMS/MAGIC/KEY ITEMS/EQUIP) is open: squeeze all 4 heroes above it so none is hidden
+    win(x, y, w, 112);
+    G.party.forEach((c, i) => {
+      const yy = y + 6 + i * 26;
+      drawHeroWalk(c.cls, c.promo, 0, 0, x + 8, yy + 1);
+      txt(g, c.name, x + 30, yy, c.hp <= 0 ? '#e83030' : '#fff'); txt(g, 'LV' + c.lv, x + 30 + 6 * 7, yy, '#f8d838');
+      txt(g, `HP ${c.hp}/${c.mhp}`, x + 30, yy + 11); txt(g, statusTag(c), x + w - 30, yy + 11, '#f88');
+      if (sel === i) hand(x + 2, yy + 4);
+    });
+    return;
+  }
   win(x, y, w, 168);
   G.party.forEach((c, i) => {
     const yy = y + 8 + i * 40;
@@ -856,7 +867,7 @@ function partyPanel(x, y, w, sel) {
 function statusTag(c) { if (c.hp <= 0) return 'KO'; if (c.st.stone) return 'STN'; if (c.st.poison) return 'PSN'; if (c.st.sleep) return 'SLP'; if (c.st.para) return 'PAR'; if (c.st.silence) return 'SIL'; return ''; }
 function openMainMenu() {
   sfx('ok');
-  const panel = { update() {}, draw() { partyPanel(4, 4, 168, panel.sel); win(4, 176, 168, 60); txt(g, 'GIL ' + G.gil, 14, 184, '#f8d838'); txt(g, 'CRYSTALS ' + Object.keys(G.crystals).length + '/4', 14, 196); txt(g, 'TIME ' + fmtTime(G.time), 14, 208); txt(g, 'LEVELS ' + G.party.map(c => c.lv).join('/'), 14, 220, '#a8b8f8'); } };
+  const panel = { update() {}, draw() { partyPanel(4, 4, 168, panel.sel, UI.some(u => u !== panel && u.y === 120 && u.w === 248)); win(4, 176, 168, 60); txt(g, 'GIL ' + G.gil, 14, 184, '#f8d838'); txt(g, 'CRYSTALS ' + Object.keys(G.crystals).length + '/4', 14, 196); txt(g, 'TIME ' + fmtTime(G.time), 14, 208); txt(g, 'LEVELS ' + G.party.map(c => c.lv).join('/'), 14, 220, '#a8b8f8'); } };
   push(panel);
   const items = [{ t: 'ITEMS' }, { t: 'MAGIC' }, { t: 'EQUIP' }, { t: 'STATUS' }, { t: 'ORDER' }, { t: 'SAVE', dis: R.map.kind !== 'world' && R.map.kind !== 'town' }, { t: 'SOUND' }, { t: 'KEY ITEMS' }, { t: 'ART' }, { t: 'QUIT' }];
   const m = menu({ x: 176, y: 4, w: 76, h: 122, items, onCancel: () => pop(panel), onSel: (i) => {
