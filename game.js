@@ -675,6 +675,7 @@ $('#modal').addEventListener('click', e => {
 });
 function setView(v) {
   view = v;
+  document.body.classList.toggle('inmini', v === 'puzzle' || v === 'super' || v === 'swallow' || v === 'zroute' || v === 'rpg');   // phone: minigames hide the village stats, keep only the tab bar
   if (v !== 'village' && PLACE) cancelPlace();
   document.querySelectorAll('.view').forEach(e => e.classList.toggle('active', e.id === 'v-' + v));
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
@@ -2252,7 +2253,7 @@ async function useTool(k, c) {
 function renderPuzzleHead() {
   if (!P) return;
   const goals = Object.entries(P.left).map(([t, v]) => `<div class="goal${v <= 0 ? ' done' : ''}" title="${goalName(t)}"><canvas data-icon="${t}" width="${28 * DPR}" height="${28 * DPR}" style="width:28px;height:28px"></canvas>${v <= 0 ? '✓' : v}</div>`).join('');
-  $('#pz-head').innerHTML = `<div class="lv">${P.daily ? 'Daily Challenge' : 'Level ' + P.L.n}${P.L.hard ? ' <span class="hard">HARD</span>' : ''}</div><div class="goals">${goals}</div><div class="mv"><b>${P.moves}</b>moves</div>`;
+  $('#pz-head').innerHTML = `<div class="lv">${P.daily ? 'Daily Challenge' : 'Level ' + P.L.n}${P.L.hard ? ' <span class="hard">HARD</span>' : ''}</div><div class="goals"><span class="gh">Target</span>${goals}</div><div class="mv"><span class="gh">Moves</span><b>${P.moves}</b><span class="ml">moves</span></div>`;
   document.querySelectorAll('#pz-head canvas[data-icon]').forEach(c => { const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); const k = c.dataset.icon; if (/^\d$/.test(k)) drawIcon(x, +k, 14, 14, 12); else drawObIcon(x, k, 14, 14, 12, false, OB[k].hp || 1, OB[k].hp || 1); });
   $('#pz-foot').innerHTML = `Leftover moves become speedup time · ${S.recruit}/${WINS_PER_WORKER} wins to next AI worker${U('daily') && S.dailyDone !== today() && !P.daily ? ' · <button class="btn sm go" data-daily>Daily Challenge</button>' : ''}`;
   renderLegend(); renderTools();

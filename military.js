@@ -527,15 +527,15 @@ setView = function (v) {
   document.body.classList.toggle('insuper', v === 'super' || v === 'swallow' || v === 'zroute' || v === 'rpg');   // village toasts don't cover the minigame HUD
   if (!document.getElementById('superExit')) { const b = document.createElement('button'); b.id = 'superExit'; b.textContent = '◀ VILLAGE'; b.onclick = () => setView('village'); document.body.appendChild(b); }
   const el = $('#v-super');
-  if (v === 'super' && !el.querySelector('iframe')) el.innerHTML = '<iframe src="super/?embed=1&v=72" title="Super GSD Consultants" allow="autoplay"></iframe>';
+  if (v === 'super' && !el.querySelector('iframe')) el.innerHTML = '<iframe src="super/?embed=1&v=73" title="Super GSD Consultants" allow="autoplay"></iframe>';
   if (v === 'super') { const f = el.querySelector('iframe'); setTimeout(() => { try { f.focus(); f.contentWindow.focus(); } catch (e) {} }, 50); }
   else if (el.querySelector('iframe')) { try { el.querySelector('iframe').contentWindow.postMessage({ t: 'pause' }, location.origin); } catch (e) {} }
   const sw = $('#v-swallow');
-  if (v === 'swallow' && !sw.querySelector('iframe')) sw.innerHTML = '<iframe src="swallow/?embed=1&v=72" title="Swallow" allow="autoplay"></iframe>';
+  if (v === 'swallow' && !sw.querySelector('iframe')) sw.innerHTML = '<iframe src="swallow/?embed=1&v=73" title="Swallow" allow="autoplay"></iframe>';
   if (v === 'swallow') { const f = sw.querySelector('iframe'); setTimeout(() => { try { f.focus(); f.contentWindow.focus(); } catch (e) {} }, 50); }
   else if (sw.querySelector('iframe')) { try { sw.querySelector('iframe').contentWindow.postMessage({ t: 'pause' }, location.origin); } catch (e) {} }
   const zr = $('#v-zroute');
-  if (v === 'zroute' && !zr.querySelector('iframe')) zr.innerHTML = '<iframe src="zroute/?embed=1&v=72" title="Z Route: Redemption" allow="autoplay"></iframe>';
+  if (v === 'zroute' && !zr.querySelector('iframe')) zr.innerHTML = '<iframe src="zroute/?embed=1&v=73" title="Z Route: Redemption" allow="autoplay"></iframe>';
   if (v === 'zroute') { const f = zr.querySelector('iframe'); setTimeout(() => { try { f.focus(); f.contentWindow.focus(); } catch (e) {} }, 50); }
   else if (zr.querySelector('iframe')) { try { zr.querySelector('iframe').contentWindow.postMessage({ t: 'pause' }, location.origin); } catch (e) {} }
   const rp = $('#v-rpg');
