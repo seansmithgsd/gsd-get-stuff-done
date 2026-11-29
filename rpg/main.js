@@ -2,7 +2,8 @@
 /* Legend of the Four Crystals — engine: input, audio, maps, menus, battle, saves, rewards to the GSD village. */
 const EMBED = new URLSearchParams(location.search).has('embed');
 const cv = document.getElementById('cv'), g = cv.getContext('2d');
-cv.width = 256; cv.height = 240; g.imageSmoothingEnabled = false;
+const Q = 4;   // internal resolution x4: pixel art stays crisp, HD art and backdrops get real detail
+cv.width = 256 * Q; cv.height = 240 * Q; g.imageSmoothingEnabled = false;
 const SW = 256, SH = 240;
 const rnd = () => Math.random(), ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -301,7 +302,7 @@ function createDraw() {
   win(4, 4, 248, 26); txt(g, 'CHOOSE YOUR PARTY', 76, 13, '#f8d838');
   CR.slots.forEach(([c, n], i) => {
     const y = 34 + i * 40; win(4, y, 248, 38);
-    g.drawImage(heroSprite(c, 0, 0, (R.anim >> 4) & 1), 16, y + 11);
+    drawHeroWalk(c, 0, 0, (R.anim >> 4) & 1, 16, y + 11);
     txt(g, n, 40, y + 8); txt(g, '< ' + CLASSES[c].n + ' >', 40, y + 20, '#f8d838');
     wrap(CLASSES[c].d, 21).slice(0, 2).forEach((ln, k) => txt(g, ln, 116, y + 8 + k * 12, '#a8b8f8'));
     if (CR.i === i) hand(4, y + 14);
@@ -338,7 +339,7 @@ function tileAt(x, y) {
   if (M.kind === 'castle' && t === 'L' && G.flags.vault) t = 'k';
   return t;
 }
-const WT = { '~': 'ocean', g: 'grass', f: 'forest', m: 'mountain', d: 'desert', s: 'swamp', r: 'river', b: 'bridge', D: 'dock', T: 'town', C: 'castle', K: 'castle', V: 'cave', W: 'tower', S: 'shrine', O: 'volcano', A: 'summon', U: 'spring', F: 'falls', Y: 'caravan' };
+const WT = { '~': 'ocean', g: 'grass', f: 'forest', m: 'mountain', d: 'desert', s: 'swamp', r: 'river', b: 'bridge', D: 'dock', T: 'town', C: 'castle', K: 'keep', V: 'cave', W: 'tower', S: 'shrine', O: 'volcano', A: 'summon', U: 'spring', F: 'falls', Y: 'caravan' };
 const TT = { ',': 'tgrass', '.': 'path', t: 'tree', f: 'fence', R: 'roof', H: 'hwall', D: 'door', w: 'twater', o: 'fountain', K: 'cwall', k: 'cfloor', '|': 'carpet', $: 'chest|crypt', _: 'chestopen|crypt', L: 'locked', b: 'bed', EXIT: 'tgrass' };
 function tileKey(t, x, y) {
   const M = R.map;
@@ -357,12 +358,38 @@ function camera() {
   if (R.mv) { const p = R.mv.t / R.mv.n; px = (R.mv.fx + (G.pos.x - R.mv.fx) * p) * 16; py = (R.mv.fy + (G.pos.y - R.mv.fy) * p) * 16; }
   return [px - 7 * 16, py - 7 * 16 + 8, px, py];
 }
+// ---- sprite drawing with HD art when available ----
+function drawHeroWalk(cls, promo, dir, fr, x, y) {
+  const base = 'RPG_H_' + cls + (promo ? 'P' : '') + '_walk_' + (dir === 0 ? 'down' : dir === 1 ? 'up' : 'side') + (fr ? '2' : '');
+  const im = hd(base) || hd(base.replace(/2$/, ''));
+  if (im) drawFit(g, im, x - 2, y - 4, 20, 20, dir === 3); else g.drawImage(heroSprite(cls, promo, dir, fr), x, y);
+}
+function drawHeroBattle(c, pose, x, y) {
+  const id = 'RPG_H_' + c.cls + (c.promo ? 'P' : '') + '_' + pose, im = hd(id) || (pose !== 'idle' && hd('RPG_H_' + c.cls + (c.promo ? 'P' : '') + '_idle'));
+  if (!im) return false;
+  drawFit(g, im, x - 6, y - 10, 28, 28, false); return true;
+}
+function drawNPC(kind, dir, fr, x, y) {
+  const id = 'RPG_N_' + kind + '_' + (dir === 0 ? (fr ? 'down2' : 'down') : dir === 1 ? 'up' : 'side'), im = hd(id) || hd('RPG_N_' + kind + '_down');
+  if (im) drawFit(g, im, x - 2, y - 4, 20, 20, dir === 3); else g.drawImage(npcSprite(kind, dir, fr), x, y);
+}
+function drawVeh(v, f, x, y) { const im = hd('RPG_V_' + v); if (im) drawFit(g, im, x - 3, y - 4 + (f ? 1 : 0), 22, 20, false); else g.drawImage(vehSprite(v, f), x, y); }
+function setPose(who, pose) { who.pose = pose; who.poseT = 22; }
+function backdropId() {
+  const M = R.map;
+  if (M && M.kind === 'dungeon') return 'RPG_B_' + ({ crypt: 'crypt', marsh: 'swamp', keep: 'keep', earth: 'cave', fire: 'fire', ice: 'ice', tower: 'tower', sunken: 'sunken', sky: 'sky', void: 'void', cave: 'cave' }[M.theme] || 'cave');
+  if (G.veh === 'ship') return 'RPG_B_sea';
+  const t = R.world[G.pos.y] && R.world[G.pos.y][G.pos.x], reg = worldTable(R.world, G.pos.x, G.pos.y);
+  if (reg === 'north' || reg === 'spire') return 'RPG_B_tundra';
+  return 'RPG_B_' + ({ f: 'forest', d: 'desert', s: 'swamp', r: 'river', '~': 'sea', D: 'sea', A: 'desert', Y: 'desert' }[t] || 'plains');
+}
 function drawMap() {
   const [cx, cy, ppx, ppy] = camera(), f = (R.anim >> 5) & 1;
   const tx0 = Math.floor(cx / 16), ty0 = Math.floor(cy / 16);
   for (let ty = ty0; ty <= ty0 + 15; ty++) for (let tx = tx0; tx <= tx0 + 16; tx++) {
     const t = tileAt(tx, ty), k = tileKey(t, tx, ty);
-    g.drawImage(tileArt(k, anyTileAnim(k) ? f : 0), tx * 16 - cx, ty * 16 - cy);
+    const fr = anyTileAnim(k) ? f : 0;
+    if (!drawHDTile(g, k, fr, tx * 16 - cx, ty * 16 - cy)) g.drawImage(tileArt(k, fr), tx * 16 - cx, ty * 16 - cy);
   }
   const M = R.map;
   // town signs
@@ -370,19 +397,19 @@ function drawMap() {
   // dungeon markers
   if (M.kind === 'dungeon') for (const mk of M.markers) { if (markerGone(mk)) continue; drawMarker(mk, mk.x * 16 - cx, mk.y * 16 - cy); }
   // castle / town npcs
-  for (const n of R.npcs) if (!n.hide || !n.hide()) g.drawImage(npcSprite(n.kind, n.dir, (R.anim >> 4) & 1), n.x * 16 - cx + (n.ox || 0), n.y * 16 - cy + (n.oy || 0));
+  for (const n of R.npcs) if (!n.hide || !n.hide()) drawNPC(n.kind, n.dir, (R.anim >> 4) & 1, n.x * 16 - cx + (n.ox || 0), n.y * 16 - cy + (n.oy || 0));
   // vehicles parked
   if (M.kind === 'world') {
-    if (G.ship && !(G.veh === 'ship')) g.drawImage(vehSprite('ship', f), G.ship.x * 16 - cx, G.ship.y * 16 - cy);
-    if (G.air && !(G.veh === 'air')) g.drawImage(vehSprite('air', f), G.air.x * 16 - cx, G.air.y * 16 - cy);
+    if (G.ship && !(G.veh === 'ship')) drawVeh('ship', f, G.ship.x * 16 - cx, G.ship.y * 16 - cy);
+    if (G.air && !(G.veh === 'air')) drawVeh('air', f, G.air.x * 16 - cx, G.air.y * 16 - cy);
   }
   // player
   const sx = ppx - cx, sy = ppy - cy, lead = G.party.find(alive) || G.party[0];
   const walkF = R.mv ? ((R.mv.t > R.mv.n / 2) ? 1 : 0) ^ (G.steps & 1) : 0;
-  if (M.kind === 'world' && G.veh === 'ship') g.drawImage(vehSprite('ship', f), sx, sy);
-  else if (M.kind === 'world' && G.veh === 'air') { g.drawImage(vehSprite('air', (R.anim >> 2) & 1), sx, sy - 6); px(g, 'rgba(0,0,0,.35)', sx + 4, sy + 13, 8, 2); }
-  else if (M.kind === 'world' && R.world[G.pos.y][G.pos.x] === 'r' || M.kind === 'world' && R.world[G.pos.y][G.pos.x] === 'F') { g.drawImage(vehSprite('canoe', f), sx, sy + 2); g.drawImage(heroSprite(lead.cls, lead.promo, G.dir, 0), sx, sy - 4); }
-  else g.drawImage(heroSprite(lead.cls, lead.promo, G.dir, walkF), sx, sy);
+  if (M.kind === 'world' && G.veh === 'ship') drawVeh('ship', f, sx, sy);
+  else if (M.kind === 'world' && G.veh === 'air') { drawVeh('air', (R.anim >> 2) & 1, sx, sy - 6); px(g, 'rgba(0,0,0,.35)', sx + 4, sy + 13, 8, 2); }
+  else if (M.kind === 'world' && R.world[G.pos.y][G.pos.x] === 'r' || M.kind === 'world' && R.world[G.pos.y][G.pos.x] === 'F') { drawVeh('canoe', f, sx, sy + 2); drawHeroWalk(lead.cls, lead.promo, G.dir, 0, sx, sy - 4); }
+  else drawHeroWalk(lead.cls, lead.promo, G.dir, walkF, sx, sy);
   if (R.fadeIn > 0) { g.fillStyle = `rgba(0,0,0,${R.fadeIn / 12})`; g.fillRect(0, 0, SW, SH); R.fadeIn--; }
   // location name strip in world
   if (M.kind === 'world' && !UI.length) {
@@ -399,11 +426,11 @@ function markerGone(mk) {
   return false;
 }
 function drawMarker(mk, x, y) {
-  if (mk.npc === 'giant' || mk.id === 'giant') { g.drawImage(monSprite('golem', ['#988870', '#585040'], 1), x, y); return; }
+  if (mk.npc === 'giant' || mk.id === 'giant') { const im = hd('RPG_M_rgolem_idle'); if (im) drawFit(g, im, x - 4, y - 8, 24, 24); else g.drawImage(monSprite('golem', ['#988870', '#585040'], 1), x, y); return; }
   if (mk.kind === 'warp' || mk.id === 'rift') { g.drawImage(tileArt('warp|' + R.map.theme, (R.anim >> 4) & 1), x, y); return; }
-  if (mk.kind) { g.drawImage(npcSprite(mk.kind, 0, (R.anim >> 4) & 1), x, y); return; }
-  const mon = MONSTERS[mk.mon[0][0]];
-  g.drawImage(monSprite(mon.tpl, mon.pal, 1), x, y + ((R.anim >> 4) & 1));
+  if (mk.kind) { drawNPC(mk.kind, 0, (R.anim >> 4) & 1, x, y); return; }
+  const mon = MONSTERS[mk.mon[0][0]], im = hd('RPG_M_' + mon.id + '_idle');
+  if (im) drawFit(g, im, x - 2, y - 4 + ((R.anim >> 4) & 1), 20, 20, false); else g.drawImage(monSprite(mon.tpl, mon.pal, 1), x, y + ((R.anim >> 4) & 1));
 }
 
 /* ---------------- NPCs ---------------- */
@@ -666,8 +693,8 @@ function sceneDraw() {
   const th = id === 'caravan' ? '#c8a050' : id === 'dragonking' ? '#a8a0d8' : '#584830';
   for (let y = 0; y < 10; y++) for (let x = 0; x < 16; x++) g.drawImage(tileArt(id === 'caravan' ? 'desert' : (y < 3 ? 'wall|cave' : 'floor|cave')), x * 16, y * 16);
   if (id === 'dragonking') { g.drawImage(monSprite('dragon', ['#f8d838', '#a87818', '#f8f8f8'], 4), 96, 40); }
-  else g.drawImage(npcSprite(SCENE.npc, 0, (R.anim >> 4) & 1), 120, 90);
-  const lead = G.party[0]; g.drawImage(heroSprite(lead.cls, lead.promo, 1, 0), 120, 130);
+  else drawNPC(SCENE.npc, 0, (R.anim >> 4) & 1, 120, 90);
+  const lead = G.party[0]; drawHeroWalk(lead.cls, lead.promo, 1, 0, 120, 130);
   win(4, 4, LOCS[id].n.length * 6 + 20, 20); txt(g, LOCS[id].n, 14, 10, '#f8d838');
   void th;
 }
@@ -819,7 +846,7 @@ function partyPanel(x, y, w, sel) {
   win(x, y, w, 168);
   G.party.forEach((c, i) => {
     const yy = y + 8 + i * 40;
-    g.drawImage(heroSprite(c.cls, c.promo, 0, 0), x + 8, yy + 6);
+    drawHeroWalk(c.cls, c.promo, 0, 0, x + 8, yy + 6);
     txt(g, c.name, x + 30, yy, c.hp <= 0 ? '#e83030' : '#fff'); txt(g, 'LV' + c.lv, x + 30 + 6 * 7, yy, '#f8d838');
     txt(g, clsName(c), x + 30, yy + 10, '#a8b8f8');
     txt(g, `HP ${c.hp}/${c.mhp}`, x + 30, yy + 20); txt(g, statusTag(c), x + w - 30, yy + 20, '#f88');
@@ -831,8 +858,8 @@ function openMainMenu() {
   sfx('ok');
   const panel = { update() {}, draw() { partyPanel(4, 4, 168, panel.sel); win(4, 176, 168, 60); txt(g, 'GIL ' + G.gil, 14, 184, '#f8d838'); txt(g, 'CRYSTALS ' + Object.keys(G.crystals).length + '/4', 14, 196); txt(g, 'TIME ' + fmtTime(G.time), 14, 208); txt(g, 'LEVELS ' + G.party.map(c => c.lv).join('/'), 14, 220, '#a8b8f8'); } };
   push(panel);
-  const items = [{ t: 'ITEMS' }, { t: 'MAGIC' }, { t: 'EQUIP' }, { t: 'STATUS' }, { t: 'ORDER' }, { t: 'SAVE', dis: R.map.kind !== 'world' && R.map.kind !== 'town' }, { t: 'SOUND' }, { t: 'KEY ITEMS' }, { t: 'QUIT' }];
-  const m = menu({ x: 176, y: 4, w: 76, h: 112, items, onCancel: () => pop(panel), onSel: (i) => {
+  const items = [{ t: 'ITEMS' }, { t: 'MAGIC' }, { t: 'EQUIP' }, { t: 'STATUS' }, { t: 'ORDER' }, { t: 'SAVE', dis: R.map.kind !== 'world' && R.map.kind !== 'town' }, { t: 'SOUND' }, { t: 'KEY ITEMS' }, { t: 'ART' }, { t: 'QUIT' }];
+  const m = menu({ x: 176, y: 4, w: 76, h: 122, items, onCancel: () => pop(panel), onSel: (i) => {
     if (i === 0) itemMenu(panel);
     if (i === 1) choosePartner(panel, c => magicMenu(c, panel));
     if (i === 2) choosePartner(panel, c => equipMenu(c, panel));
@@ -841,7 +868,8 @@ function openMainMenu() {
     if (i === 5) { save(); }
     if (i === 6) toggleMute();
     if (i === 7) keyItemsMenu();
-    if (i === 8) confirm('Return to the title screen? Unsaved progress will be lost.', () => { UI.length = 0; MODE = 'title'; titleMenu = null; playMusic('title'); });
+    if (i === 8) { HD_ON = !HD_ON; try { localStorage.setItem('rpgArt', HD_ON ? 'hd' : 'classic'); } catch (e) {} toast(HD_ON ? 'HD ART ON' : 'CLASSIC ART'); }
+    if (i === 9) confirm('Return to the title screen? Unsaved progress will be lost.', () => { UI.length = 0; MODE = 'title'; titleMenu = null; playMusic('title'); });
   } });
   void m;
 }
@@ -918,7 +946,7 @@ function equipMenu(c, panel) {
 function statusScreen(c) {
   const s = { update() { if (A() || B()) { sfx('cur'); pop(s); } }, draw() {
     win(4, 4, 248, 232);
-    g.drawImage(heroSprite(c.cls, c.promo, 0, (R.anim >> 4) & 1), 16, 16);
+    drawHeroWalk(c.cls, c.promo, 0, (R.anim >> 4) & 1, 16, 16);
     txt(g, c.name, 40, 14); txt(g, clsName(c), 40, 26, '#a8b8f8'); txt(g, 'LV ' + c.lv, 160, 14, '#f8d838');
     txt(g, `EXP  ${c.xp}`, 16, 44); txt(g, `NEXT ${c.lv >= MAX_LV ? '-' : xpFor(c.lv + 1) - c.xp}`, 16, 56);
     txt(g, `HP   ${c.hp}/${c.mhp}`, 16, 72);
@@ -1039,7 +1067,8 @@ function battleUpdate() {
   R.anim++;
   if (R.encFlash > 0) { R.encFlash--; return; }
   for (const f of BT.fx) f.t++; BT.fx = BT.fx.filter(f => f.t < f.n);
-  for (const e of BT.enemies) { if (e.flash > 0) e.flash--; if (e.dead && e.fade < 20) e.fade++; }
+  for (const e of BT.enemies) { if (e.flash > 0) e.flash--; if (e.poseT > 0) e.poseT--; if (e.dead && e.fade < 20) e.fade++; }
+  if (BT.ppose) for (const p of BT.ppose) if (p && p.t > 0) p.t--;
   if (UI.length) return;
   BT.t++;
   if (BT.phase === 'intro') { BT.msg = [bAliveE().length > 1 ? 'Monsters appear!' : BT.enemies[0].name + ' appears!']; if (BT.t > 40 || A()) { BT.msg = []; beginRound(); } return; }
@@ -1151,7 +1180,7 @@ function doAction(a) {
   if (a.side === 'p') {
     const c = a.who, cmd = a.cmd, idx = G.party.indexOf(c);
     if (!able(c)) return L;
-    const step = () => { BT.partyX[idx] = -16; };
+    const step = (pose = 'attack') => { BT.partyX[idx] = -16; (BT.ppose || (BT.ppose = []))[idx] = { p: pose, t: 24 }; };
     if (cmd.k === 'run') {
       const lvl = Math.max(...bAliveE().map(e => e.m.lv)), chance = clamp(45 + (c.agi + c.lck) / 2 - lvl + (CLASSES[c.cls].run || 0), 10, 95);
       if (rnd() * 100 < chance) { L.push({ s: c.name + ' runs away!', sfx: 'run', fx: () => { step(); BT.fled = 1; } }); BT.queue = []; BT.phase = 'exec'; BT.after = 'fled'; }
@@ -1169,7 +1198,7 @@ function doAction(a) {
     if (cmd.k === 'item') {
       const it = ITEMS[cmd.id], t = cmd.t;
       if (!G.inv[cmd.id]) return [{ s: `${c.name} has nothing to use.` }];
-      L.push({ s: `${c.name} uses ${it.n}`, fx: step, wait: 20 });
+      L.push({ s: `${c.name} uses ${it.n}`, fx: () => step('cast'), wait: 20 });
       const ok = useItemOn(cmd.id, t);
       L.push({ s: ok ? (it.heal ? `${t.name} recovers HP` : it.revive ? `${t.name} revives!` : `${t.name} is cured`) : 'No effect.', sfx: ok ? 'heal' : 'no', fx: () => ok && spark(t, '#78f8a8') });
       return L;
@@ -1179,7 +1208,7 @@ function doAction(a) {
       if (c.ch[S.lv] <= 0) return [{ s: `${c.name} is out of L${S.lv} magic.` }];
       if (c.st.silence) return [{ s: `${c.name} is silenced!` }];
       c.ch[S.lv]--;
-      L.push({ s: `${c.name} casts ${S.n}`, sfx: 'magic', fx: step, wait: 22 });
+      L.push({ s: `${c.name} casts ${S.n}`, sfx: 'magic', fx: () => step('cast'), wait: 22 });
       return L.concat(castSpell(S, c, cmd.t));
     }
   } else {
@@ -1190,8 +1219,8 @@ function doAction(a) {
     const pool = [].concat(e.st.silence ? [] : e.m.spells.map(s => ['s', s]), e.m.skills.map(s => ['k', s]));
     if (tryCast && pool.length) {
       const [k, id] = pick(pool);
-      if (k === 's') { const S = SPELLS[id]; L.push({ s: `${e.name} casts ${S.n}`, sfx: 'magic', fx: () => { e.flash = 12; }, wait: 24 }); return L.concat(monSpell(S, e)); }
-      const K = MSKILL[id]; L.push({ s: `${e.name}: ${K.n}`, sfx: 'magic', fx: () => { e.flash = 12; }, wait: 24 }); return L.concat(monSkill(K, e));
+      if (k === 's') { const S = SPELLS[id]; L.push({ s: `${e.name} casts ${S.n}`, sfx: 'magic', fx: () => { e.flash = 12; setPose(e, 'cast'); }, wait: 24 }); return L.concat(monSpell(S, e)); }
+      const K = MSKILL[id]; L.push({ s: `${e.name}: ${K.n}`, sfx: 'magic', fx: () => { e.flash = 12; setPose(e, 'cast'); }, wait: 24 }); return L.concat(monSkill(K, e));
     }
     const pool2 = partyWeights(); if (!pool2.length) return L;
     const t = pick(pool2), hits = e.m.boss && e.m.lv > 15 ? 2 : 1;
@@ -1203,10 +1232,10 @@ function doAction(a) {
       total += d;
       if (e.m.status && !immune(t) && rnd() < .22) status = e.m.status;
     }
-    L.push({ s: `${e.name} attacks ${t.name}`, fx: () => { e.flash = 12; }, wait: 16 });
+    L.push({ s: `${e.name} attacks ${t.name}`, fx: () => { e.flash = 12; setPose(e, 'attack'); }, wait: 16 });
     if (miss === hits) L.push({ s: 'Miss!', sfx: 'miss', wait: 22 });
     else {
-      L.push({ s: `${total} damage`, sfx: 'hit', fx: () => { R.shake = 6; dmgFx(t, total); t.hp = Math.max(0, t.hp - total); if (t.hp > 0 && (t.st.sleep) && rnd() < .5) delete t.st.sleep; if (status && t.hp > 0) t.st[status] = 1; } });
+      L.push({ s: `${total} damage`, sfx: 'hit', fx: () => { R.shake = 6; hitPose(t); dmgFx(t, total); t.hp = Math.max(0, t.hp - total); if (t.hp > 0 && (t.st.sleep) && rnd() < .5) delete t.st.sleep; if (status && t.hp > 0) t.st[status] = 1; } });
       if (status) L.push({ s: `${t.name} is ${STNAME[status]}!`, wait: 26 });
       L.push({ s: '', wait: 1, fx: () => { if (t.hp <= 0) { sfx('die'); } } });
       if (t.hp - total <= 0) L.push({ s: `${t.name} falls!`, wait: 30 });
@@ -1234,7 +1263,7 @@ function physPvE(c, t) {
   }
   return { miss: landed === 0, hits: landed, dmg, crit, status };
 }
-function applyEDmg(t, d) { t.hp = Math.max(0, t.hp - d); if (t.st.sleep && rnd() < .5) delete t.st.sleep; }
+function applyEDmg(t, d) { setPose(t, 'hit'); t.hp = Math.max(0, t.hp - d); if (t.st.sleep && rnd() < .5) delete t.st.sleep; }
 function killLines(t, d) {
   return [{ s: '', wait: 1, fx: () => { if (t.hp <= 0 && !t.dead) { t.dead = 1; sfx('die'); } } }].concat(t.hp - d <= 0 || t.hp <= 0 ? [{ s: `${t.name} is defeated!`, wait: 22 }] : []);
 }
@@ -1311,8 +1340,9 @@ function monSkill(K, e) {
   }
   return L;
 }
+function hitPose(t) { const i = G.party.indexOf(t); if (i >= 0) (BT.ppose || (BT.ppose = []))[i] = { p: 'hit', t: 20 }; }
 function partyHit(t, d, el) {
-  return { s: `${t.name} takes ${d}`, sfx: 'hit', fx: () => { R.shake = 6; dmgFx(t, d); spark(t, el === 'fire' ? '#f86818' : el === 'ice' ? '#a8e8f8' : el === 'bolt' ? '#f8f858' : '#f8f8f8'); t.hp = Math.max(0, t.hp - d); if (t.hp <= 0) sfx('die'); }, wait: 24 };
+  return { s: `${t.name} takes ${d}`, sfx: 'hit', fx: () => { R.shake = 6; hitPose(t); dmgFx(t, d); spark(t, el === 'fire' ? '#f86818' : el === 'ice' ? '#a8e8f8' : el === 'bolt' ? '#f8f858' : '#f8f8f8'); t.hp = Math.max(0, t.hp - d); if (t.hp <= 0) sfx('die'); }, wait: 24 };
 }
 function victory() {
   BT.phase = 'end'; BT.t = 0;
@@ -1382,20 +1412,25 @@ function battleDraw() {
   g.fillStyle = bg; g.fillRect(0, 30, SW, 112);
   g.fillStyle = th ? th.w2 : (G.veh === 'ship' ? '#80a8f8' : '#88c8f8'); g.fillRect(0, 0, SW, 30);
   if (!th) { g.fillStyle = G.veh === 'ship' ? '#1838a8' : '#288828'; for (let x = 0; x < SW; x += 16) g.fillRect(x, 30 + ((x / 16) % 2) * 2, 10, 2); }
+  const bd = hd(BT.bd || (BT.bd = backdropId())); if (bd) { g.save(); g.beginPath(); g.rect(0, 0, SW, 144); g.clip(); drawFit(g, bd, 0, 0, SW, 144, false, true); g.restore(); }
   const sh = R.shake > 0 ? (R.shake--, (R.anim % 2 ? 2 : -2)) : 0;
   // enemies
   for (const e of BT.enemies) {
     if (e.dead && e.fade >= 20) continue;
     const img = monSprite(e.m.tpl, e.m.pal, e.m.scale);
     if (e.dead) { g.globalAlpha = 1 - e.fade / 20; }
-    g.drawImage(e.flash > 0 && (e.flash >> 1) % 2 ? flashOf(img) : img, e.x, e.y);
+    const pose = e.poseT > 0 ? e.pose : 'idle', him = hd('RPG_M_' + e.id + '_' + pose) || hd('RPG_M_' + e.id + '_idle');
+    if (him) { const s = 16 * e.m.scale, blink = e.flash > 0 && pose === 'hit' && (e.flash >> 1) % 2; if (!blink) drawFit(g, him, e.x - s * .15, e.y - s * .25, s * 1.3, s * 1.3, false); }
+    else g.drawImage(e.flash > 0 && (e.flash >> 1) % 2 ? flashOf(img) : img, e.x, e.y);
     g.globalAlpha = 1;
     if (e.st.sleep || e.st.para) txt(g, e.st.sleep ? 'Z' : '*', e.x + 2, e.y - 2, '#f8d838');
   }
   // party
   G.party.forEach((c, i) => {
     const x = 200 + (BT.partyX[i] || 0) + (i === BT.ci && BT.phase === 'cmd' ? -12 : 0), y = 24 + i * 28 + sh;
-    if (c.hp <= 0) { g.save(); g.translate(x + 8, y + 12); g.rotate(Math.PI / 2); g.drawImage(heroSprite(c.cls, c.promo, 2, 0), -8, -8); g.restore(); return; }
+    const pp = BT.ppose && BT.ppose[i] && BT.ppose[i].t > 0 ? BT.ppose[i].p : 'idle';
+    if (c.hp <= 0) { if (drawHeroBattle(c, 'ko', x, y)) return; g.save(); g.translate(x + 8, y + 12); g.rotate(Math.PI / 2); g.drawImage(heroSprite(c.cls, c.promo, 2, 0), -8, -8); g.restore(); return; }
+    if (!c.st.stone && drawHeroBattle(c, pp, x, y + (c.hp < c.mhp / 4 && pp === 'idle' ? 2 : 0))) { if (c.st.sleep) txt(g, 'Z', x + 12, y - 4, '#f8d838'); return; }
     let img = heroSprite(c.cls, c.promo, 2, BT.phase === 'cmd' && i === BT.ci ? (R.anim >> 3) & 1 : 0);
     if (c.st.stone) { img = mk(16, 16, gg => { gg.drawImage(img, 0, 0); gg.globalCompositeOperation = 'source-in'; gg.fillStyle = '#909090'; gg.fillRect(0, 0, 16, 16); }); }
     const low = c.hp < c.mhp / 4;
@@ -1432,11 +1467,12 @@ function endingUpdate() { END.t++; if (END.t > 1500 && (A() || B())) { MODE = 't
 function endingDraw() {
   g.fillStyle = '#000'; g.fillRect(0, 0, SW, SH); drawStars();
   CREDITS.forEach((l, i) => { const y = 250 + i * 16 - END.t * .35; const yy = i === CREDITS.length - 1 ? Math.max(112, y) : y; if (yy > -10 && yy < 250) txt(g, l, 128 - l.length * 3, yy, i === CREDITS.length - 1 ? '#f8d838' : '#fff'); });
-  G.party.forEach((c, i) => g.drawImage(heroSprite(c.cls, c.promo, 0, (R.anim >> 4) & 1), 88 + i * 20, 200));
+  G.party.forEach((c, i) => drawHeroWalk(c.cls, c.promo, 0, (R.anim >> 4) & 1, 88 + i * 20, 200));
 }
 
 /* =============================== LOOP =============================== */
 function frame() {
+  g.setTransform(Q, 0, 0, Q, 0, 0); g.imageSmoothingEnabled = false;
   if (MODE === 'title') { titleUpdate(); }
   else if (MODE === 'create') { createUpdate(); }
   else if (MODE === 'map') { mapUpdate(); }

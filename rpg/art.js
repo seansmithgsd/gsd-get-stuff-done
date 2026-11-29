@@ -170,7 +170,7 @@ function drawTile(g, key, f) {
     case 'dock': oceanBase(g, f); px(g, '#000', 2, 0, 12, 16); px(g, '#b87838', 3, 0, 10, 16); for (let y = 2; y < 16; y += 3) px(g, '#784818', 3, y, 10, 1); break;
     case 'canal': px(g, '#806040', 0, 0, 16, 16); dots(g, '#584028', 20, 4); px(g, '#000', 3, 6, 10, 4); px(g, '#c8a070', 4, 7, 8, 2); break;
     case 'town': grassBase(g, 4); for (const [x, y] of [[1, 2], [9, 1], [5, 9]]) { px(g, '#000', x, y, 7, 6); px(g, '#c83020', x + 1, y + 1, 5, 2); px(g, '#f8e0b0', x + 1, y + 3, 5, 2); px(g, '#583010', x + 3, y + 4, 1, 1); } break;
-    case 'castle': grassBase(g, 5); px(g, '#000', 1, 3, 14, 13); px(g, '#c0c0c8', 2, 4, 12, 11); for (let x = 2; x < 14; x += 3) px(g, '#000', x, 3, 1, 1); px(g, '#000', 6, 9, 4, 6); px(g, '#583010', 7, 10, 2, 5); px(g, '#808090', 2, 7, 12, 1); px(g, '#c02020', 7, 0, 3, 2); px(g, '#000', 7, 0, 1, 4); break;
+    case 'keep': case 'castle': grassBase(g, 5); px(g, '#000', 1, 3, 14, 13); px(g, '#c0c0c8', 2, 4, 12, 11); for (let x = 2; x < 14; x += 3) px(g, '#000', x, 3, 1, 1); px(g, '#000', 6, 9, 4, 6); px(g, '#583010', 7, 10, 2, 5); px(g, '#808090', 2, 7, 12, 1); px(g, '#c02020', 7, 0, 3, 2); px(g, '#000', 7, 0, 1, 4); break;
     case 'cave': grassBase(g, 6); g.fillStyle = '#000'; g.beginPath(); g.moveTo(0, 16); g.lineTo(8, 2); g.lineTo(16, 16); g.fill(); g.fillStyle = '#907050'; g.beginPath(); g.moveTo(1.5, 15.5); g.lineTo(8, 4); g.lineTo(14.5, 15.5); g.fill(); px(g, '#000', 5, 9, 6, 7); px(g, '#000', 6, 8, 4, 1); break;
     case 'volcano': grassBase(g, 7); g.fillStyle = '#000'; g.beginPath(); g.moveTo(0, 16); g.lineTo(5, 3); g.lineTo(11, 3); g.lineTo(16, 16); g.fill(); g.fillStyle = '#783818'; g.beginPath(); g.moveTo(1.5, 15.5); g.lineTo(6, 4); g.lineTo(10, 4); g.lineTo(14.5, 15.5); g.fill(); px(g, f ? '#f8a020' : '#f8d838', 6, 3, 4, 2); px(g, '#e83010', 7, 5, 2, 6); px(g, '#000', 6, 11, 4, 5); break;
     case 'tower': grassBase(g, 8); px(g, '#000', 4, 0, 8, 16); px(g, '#a898c8', 5, 1, 6, 15); px(g, '#685888', 5, 5, 6, 1); px(g, '#685888', 5, 10, 6, 1); px(g, '#000', 7, 2, 2, 2); px(g, '#000', 6, 12, 4, 4); break;
@@ -214,4 +214,68 @@ function drawTile(g, key, f) {
 function signArt(letter) {
   const ck = 'sign' + letter; if (TILE_CACHE[ck]) return TILE_CACHE[ck];
   return (TILE_CACHE[ck] = mk(20, 9, g => { px(g, '#000', 0, 0, 20, 9); px(g, '#2038b8', 1, 1, 18, 7); txt(g, letter, 10 - letter.length * 3 + 1, 1, '#fff'); }));
+}
+
+/* ---------------- HD art (garage-box PNGs in rpg/art, listed in rpg/art/manifest.json) ----------------
+   Anything missing falls back to the code-drawn art above. The ART switch in the menu flips HD on/off. */
+const ART_V = 1;
+let HD_ON = true; try { HD_ON = localStorage.getItem('rpgArt') !== 'classic'; } catch (e) {}
+const HD = { list: null, img: {} };
+fetch('art/manifest.json?v=' + Date.now()).then(r => r.ok ? r.json() : []).then(l => { HD.list = new Set(l); }).catch(() => { HD.list = new Set(); });
+function hd(id) {
+  if (!HD_ON || !HD.list || !HD.list.has(id)) return null;
+  let im = HD.img[id];
+  if (!im) { im = new Image(); im.src = 'art/' + id + (id.startsWith('RPG_B_') ? '.jpg' : '.png') + '?v=' + ART_V; HD.img[id] = im; }
+  return im.complete && im.naturalWidth ? im : null;
+}
+// fit an image inside a box (keeps aspect), centered horizontally, standing on the box bottom
+function drawFit(g, im, x, y, w, h, flip, cover) {
+  const k = cover ? Math.max(w / im.width, h / im.height) : Math.min(w / im.width, h / im.height);
+  const dw = im.width * k, dh = im.height * k, dx = x + (w - dw) / 2, dy = cover ? y + (h - dh) / 2 : y + h - dh;
+  g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  if (flip) { g.translate(dx + dw, dy); g.scale(-1, 1); g.drawImage(im, 0, 0, dw, dh); } else g.drawImage(im, dx, dy, dw, dh);
+  g.restore();
+}
+// world/town/dungeon tile key -> [base tile id(s), prop overlay id]
+function hdTileParts(k, f) {
+  const [kind, th] = k.split('|');
+  const T = id => 'RPG_T_' + id, P = id => 'RPG_' + id;
+  switch (kind) {
+    case 'ocean': return [T(f ? 'ocean2' : 'ocean')];
+    case 'river': case 'grass': case 'desert': case 'swamp': case 'bridge': case 'dock': case 'canal': case 'tgrass': case 'path': case 'roof': case 'hwall': case 'twater': case 'cwall': case 'cfloor': case 'carpet': return [T(kind)];
+    case 'lava': return [T(f ? 'lava2' : 'lava')];
+    case 'forest': return [T('grass'), P('P_forest')];
+    case 'mountain': return [T('grass'), P('P_mountain')];
+    case 'town': return [T('grass'), P('L_town')];
+    case 'castle': return [T('grass'), P('L_castle')];
+    case 'keep': return [T('grass'), P('L_keep')];
+    case 'cave': return [T('grass'), P('L_cave')];
+    case 'tower': return [T('grass'), P('L_tower')];
+    case 'shrine': return [T('grass'), P('L_shrine')];
+    case 'volcano': return [T('grass'), P('L_volcano')];
+    case 'summon': return [T('desert'), P('L_summon')];
+    case 'spring': return [T('grass'), P('L_spring')];
+    case 'falls': return [T('river'), P('L_falls')];
+    case 'caravan': return [T('desert'), P('L_caravan')];
+    case 'wall': return [T('wall_' + th)];
+    case 'floor': return [T('floor_' + th)];
+    case 'up': case 'down': case 'seal': case 'altar': case 'warp': return [T('floor_' + th), P('P_' + kind)];
+    case 'chest': case 'chestopen': return th === 'keep' ? [T('cfloor'), P('P_' + kind)] : [T('floor_' + th), P('P_' + kind)];
+    case 'tree': return [T('tgrass'), P('P_tree')];
+    case 'fence': return [T('tgrass'), P('P_fence')];
+    case 'door': return [T('hwall'), P('P_door')];
+    case 'fountain': return [T('path'), P('P_fountain')];
+    case 'locked': return [T('cwall'), P('P_locked')];
+    case 'counter': return [T('cfloor'), P('P_counter')];
+    case 'bed': return [T('cfloor'), P('P_bed')];
+  }
+  return null;
+}
+// draws the HD version of a tile at x,y (16x16 logical); false = not available, caller draws classic art
+function drawHDTile(g, k, f, x, y) {
+  const parts = hdTileParts(k, f); if (!parts) return false;
+  const base = hd(parts[0]); if (!base) return false;
+  g.save(); g.imageSmoothingEnabled = true; g.drawImage(base, x, y, 16, 16); g.restore();
+  if (parts[1]) { const p = hd(parts[1]); if (p) drawFit(g, p, x - 1, y - 2, 18, 18); else g.drawImage(tileArt(k, f), x, y); }
+  return true;
 }

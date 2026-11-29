@@ -539,7 +539,7 @@ setView = function (v) {
   if (v === 'zroute') { const f = zr.querySelector('iframe'); setTimeout(() => { try { f.focus(); f.contentWindow.focus(); } catch (e) {} }, 50); }
   else if (zr.querySelector('iframe')) { try { zr.querySelector('iframe').contentWindow.postMessage({ t: 'pause' }, location.origin); } catch (e) {} }
   const rp = $('#v-rpg');
-  if (v === 'rpg' && !rp.querySelector('iframe')) rp.innerHTML = '<iframe src="rpg/?embed=1&v=74" title="Legend of the Four Crystals" allow="autoplay"></iframe>';
+  if (v === 'rpg' && !rp.querySelector('iframe')) rp.innerHTML = '<iframe src="rpg/?embed=1&v=75" title="Legend of the Four Crystals" allow="autoplay"></iframe>';
   if (v === 'rpg') { const f = rp.querySelector('iframe'); setTimeout(() => { try { f.focus(); f.contentWindow.focus(); } catch (e) {} }, 50); }
   else if (rp.querySelector('iframe')) { try { rp.querySelector('iframe').contentWindow.postMessage({ t: 'pause' }, location.origin); } catch (e) {} }
 };
