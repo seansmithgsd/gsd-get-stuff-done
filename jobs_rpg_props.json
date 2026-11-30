@@ -1,0 +1,662 @@
+{
+  "batch": "rpg_props",
+  "note": "Nov 29 2026 (Sean): Legend RPG HD-2D art. Monster frames idle/attack/cast/hit; heroes + KO + walk; same seed per character.",
+  "jobs": [
+    {
+      "id": "RPG_N_king_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94589,
+      "title": "king down",
+      "prompt": "an old king in purple royal robes with a gold crown and white beard, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, standing"
+    },
+    {
+      "id": "RPG_N_king_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94589,
+      "title": "king down2",
+      "prompt": "an old king in purple royal robes with a gold crown and white beard, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking"
+    },
+    {
+      "id": "RPG_N_king_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94589,
+      "title": "king up",
+      "prompt": "an old king in purple royal robes with a gold crown and white beard, cute classic JRPG chibi proportions with a large head and small body, back view facing away"
+    },
+    {
+      "id": "RPG_N_king_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94589,
+      "title": "king side",
+      "prompt": "an old king in purple royal robes with a gold crown and white beard, cute classic JRPG chibi proportions with a large head and small body, side view facing left"
+    },
+    {
+      "id": "RPG_N_princess_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94626,
+      "title": "princess down",
+      "prompt": "a young princess with long golden hair in a pink gown and tiara, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, standing"
+    },
+    {
+      "id": "RPG_N_princess_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94626,
+      "title": "princess down2",
+      "prompt": "a young princess with long golden hair in a pink gown and tiara, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking"
+    },
+    {
+      "id": "RPG_N_princess_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94626,
+      "title": "princess up",
+      "prompt": "a young princess with long golden hair in a pink gown and tiara, cute classic JRPG chibi proportions with a large head and small body, back view facing away"
+    },
+    {
+      "id": "RPG_N_princess_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94626,
+      "title": "princess side",
+      "prompt": "a young princess with long golden hair in a pink gown and tiara, cute classic JRPG chibi proportions with a large head and small body, side view facing left"
+    },
+    {
+      "id": "RPG_N_guard_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94663,
+      "title": "guard down",
+      "prompt": "a castle guard in blue tabard and steel helmet holding a spear, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, standing"
+    },
+    {
+      "id": "RPG_N_guard_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94663,
+      "title": "guard down2",
+      "prompt": "a castle guard in blue tabard and steel helmet holding a spear, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking"
+    },
+    {
+      "id": "RPG_N_guard_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94663,
+      "title": "guard up",
+      "prompt": "a castle guard in blue tabard and steel helmet holding a spear, cute classic JRPG chibi proportions with a large head and small body, back view facing away"
+    },
+    {
+      "id": "RPG_N_guard_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94663,
+      "title": "guard side",
+      "prompt": "a castle guard in blue tabard and steel helmet holding a spear, cute classic JRPG chibi proportions with a large head and small body, side view facing left"
+    },
+    {
+      "id": "RPG_N_elf_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94700,
+      "title": "elf down",
+      "prompt": "an elf with pale blond hair, pointed ears and green clothes, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, standing"
+    },
+    {
+      "id": "RPG_N_elf_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94700,
+      "title": "elf down2",
+      "prompt": "an elf with pale blond hair, pointed ears and green clothes, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking"
+    },
+    {
+      "id": "RPG_N_elf_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94700,
+      "title": "elf up",
+      "prompt": "an elf with pale blond hair, pointed ears and green clothes, cute classic JRPG chibi proportions with a large head and small body, back view facing away"
+    },
+    {
+      "id": "RPG_N_elf_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94700,
+      "title": "elf side",
+      "prompt": "an elf with pale blond hair, pointed ears and green clothes, cute classic JRPG chibi proportions with a large head and small body, side view facing left"
+    },
+    {
+      "id": "RPG_N_dwarf_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94737,
+      "title": "dwarf down",
+      "prompt": "a stout dwarf with a big red beard, leather apron and a hammer, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, standing"
+    },
+    {
+      "id": "RPG_N_dwarf_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94737,
+      "title": "dwarf down2",
+      "prompt": "a stout dwarf with a big red beard, leather apron and a hammer, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking"
+    },
+    {
+      "id": "RPG_N_dwarf_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94737,
+      "title": "dwarf up",
+      "prompt": "a stout dwarf with a big red beard, leather apron and a hammer, cute classic JRPG chibi proportions with a large head and small body, back view facing away"
+    },
+    {
+      "id": "RPG_N_dwarf_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94737,
+      "title": "dwarf side",
+      "prompt": "a stout dwarf with a big red beard, leather apron and a hammer, cute classic JRPG chibi proportions with a large head and small body, side view facing left"
+    },
+    {
+      "id": "RPG_N_sage_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94774,
+      "title": "sage down",
+      "prompt": "an old sage with a long white beard, purple robes and a pointed hat, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, standing"
+    },
+    {
+      "id": "RPG_N_sage_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94774,
+      "title": "sage down2",
+      "prompt": "an old sage with a long white beard, purple robes and a pointed hat, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking"
+    },
+    {
+      "id": "RPG_N_sage_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94774,
+      "title": "sage up",
+      "prompt": "an old sage with a long white beard, purple robes and a pointed hat, cute classic JRPG chibi proportions with a large head and small body, back view facing away"
+    },
+    {
+      "id": "RPG_N_sage_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94774,
+      "title": "sage side",
+      "prompt": "an old sage with a long white beard, purple robes and a pointed hat, cute classic JRPG chibi proportions with a large head and small body, side view facing left"
+    },
+    {
+      "id": "RPG_N_villager_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94811,
+      "title": "villager down",
+      "prompt": "a friendly villager man in a tan tunic and brown trousers, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, standing"
+    },
+    {
+      "id": "RPG_N_villager_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94811,
+      "title": "villager down2",
+      "prompt": "a friendly villager man in a tan tunic and brown trousers, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking"
+    },
+    {
+      "id": "RPG_N_villager_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94811,
+      "title": "villager up",
+      "prompt": "a friendly villager man in a tan tunic and brown trousers, cute classic JRPG chibi proportions with a large head and small body, back view facing away"
+    },
+    {
+      "id": "RPG_N_villager_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94811,
+      "title": "villager side",
+      "prompt": "a friendly villager man in a tan tunic and brown trousers, cute classic JRPG chibi proportions with a large head and small body, side view facing left"
+    },
+    {
+      "id": "RPG_N_woman_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94848,
+      "title": "woman down",
+      "prompt": "a village woman in a blue dress with red hair in a bun, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, standing"
+    },
+    {
+      "id": "RPG_N_woman_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94848,
+      "title": "woman down2",
+      "prompt": "a village woman in a blue dress with red hair in a bun, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking"
+    },
+    {
+      "id": "RPG_N_woman_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94848,
+      "title": "woman up",
+      "prompt": "a village woman in a blue dress with red hair in a bun, cute classic JRPG chibi proportions with a large head and small body, back view facing away"
+    },
+    {
+      "id": "RPG_N_woman_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94848,
+      "title": "woman side",
+      "prompt": "a village woman in a blue dress with red hair in a bun, cute classic JRPG chibi proportions with a large head and small body, side view facing left"
+    },
+    {
+      "id": "RPG_N_pirate_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94885,
+      "title": "pirate down",
+      "prompt": "a scruffy pirate deckhand with a black bandana and striped shirt, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, standing"
+    },
+    {
+      "id": "RPG_N_pirate_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94885,
+      "title": "pirate down2",
+      "prompt": "a scruffy pirate deckhand with a black bandana and striped shirt, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking"
+    },
+    {
+      "id": "RPG_N_pirate_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94885,
+      "title": "pirate up",
+      "prompt": "a scruffy pirate deckhand with a black bandana and striped shirt, cute classic JRPG chibi proportions with a large head and small body, back view facing away"
+    },
+    {
+      "id": "RPG_N_pirate_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94885,
+      "title": "pirate side",
+      "prompt": "a scruffy pirate deckhand with a black bandana and striped shirt, cute classic JRPG chibi proportions with a large head and small body, side view facing left"
+    },
+    {
+      "id": "RPG_N_witch_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94922,
+      "title": "witch down",
+      "prompt": "an old blind witch in a dark purple pointed hat and shawl, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, standing"
+    },
+    {
+      "id": "RPG_N_witch_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94922,
+      "title": "witch down2",
+      "prompt": "an old blind witch in a dark purple pointed hat and shawl, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking"
+    },
+    {
+      "id": "RPG_N_witch_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94922,
+      "title": "witch up",
+      "prompt": "an old blind witch in a dark purple pointed hat and shawl, cute classic JRPG chibi proportions with a large head and small body, back view facing away"
+    },
+    {
+      "id": "RPG_N_witch_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94922,
+      "title": "witch side",
+      "prompt": "an old blind witch in a dark purple pointed hat and shawl, cute classic JRPG chibi proportions with a large head and small body, side view facing left"
+    },
+    {
+      "id": "RPG_N_robot_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94959,
+      "title": "robot down",
+      "prompt": "a small friendly brass clockwork robot, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, standing"
+    },
+    {
+      "id": "RPG_N_robot_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94959,
+      "title": "robot down2",
+      "prompt": "a small friendly brass clockwork robot, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking"
+    },
+    {
+      "id": "RPG_N_robot_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94959,
+      "title": "robot up",
+      "prompt": "a small friendly brass clockwork robot, cute classic JRPG chibi proportions with a large head and small body, back view facing away"
+    },
+    {
+      "id": "RPG_N_robot_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94959,
+      "title": "robot side",
+      "prompt": "a small friendly brass clockwork robot, cute classic JRPG chibi proportions with a large head and small body, side view facing left"
+    },
+    {
+      "id": "RPG_N_merchant_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94996,
+      "title": "merchant down",
+      "prompt": "a desert merchant in a white turban and gold vest, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, standing"
+    },
+    {
+      "id": "RPG_N_merchant_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94996,
+      "title": "merchant down2",
+      "prompt": "a desert merchant in a white turban and gold vest, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking"
+    },
+    {
+      "id": "RPG_N_merchant_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94996,
+      "title": "merchant up",
+      "prompt": "a desert merchant in a white turban and gold vest, cute classic JRPG chibi proportions with a large head and small body, back view facing away"
+    },
+    {
+      "id": "RPG_N_merchant_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94996,
+      "title": "merchant side",
+      "prompt": "a desert merchant in a white turban and gold vest, cute classic JRPG chibi proportions with a large head and small body, side view facing left"
+    },
+    {
+      "id": "RPG_N_scholar_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 95033,
+      "title": "scholar down",
+      "prompt": "a bookish scholar in brown robes with spectacles, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, standing"
+    },
+    {
+      "id": "RPG_N_scholar_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 95033,
+      "title": "scholar down2",
+      "prompt": "a bookish scholar in brown robes with spectacles, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking"
+    },
+    {
+      "id": "RPG_N_scholar_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 95033,
+      "title": "scholar up",
+      "prompt": "a bookish scholar in brown robes with spectacles, cute classic JRPG chibi proportions with a large head and small body, back view facing away"
+    },
+    {
+      "id": "RPG_N_scholar_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 95033,
+      "title": "scholar side",
+      "prompt": "a bookish scholar in brown robes with spectacles, cute classic JRPG chibi proportions with a large head and small body, side view facing left"
+    },
+    {
+      "id": "RPG_V_ship",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95070,
+      "title": "V_ship",
+      "prompt": "a wooden sailing ship with white sails and a red pennant, side view"
+    },
+    {
+      "id": "RPG_V_canoe",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95107,
+      "title": "V_canoe",
+      "prompt": "a small wooden canoe with a paddle, side view"
+    },
+    {
+      "id": "RPG_V_air",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95144,
+      "title": "V_air",
+      "prompt": "a fantasy airship with a grey balloon envelope, propellers and a red wooden gondola, side view"
+    },
+    {
+      "id": "RPG_L_town",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95181,
+      "title": "L_town",
+      "prompt": "a small cluster of three cozy cottages with red roofs, a tiny town icon"
+    },
+    {
+      "id": "RPG_L_castle",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95218,
+      "title": "L_castle",
+      "prompt": "a white stone castle with towers and a red flag"
+    },
+    {
+      "id": "RPG_L_keep",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95255,
+      "title": "L_keep",
+      "prompt": "a dark gloomy stone keep with a single spire"
+    },
+    {
+      "id": "RPG_L_cave",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95292,
+      "title": "L_cave",
+      "prompt": "a rocky hill with a dark cave entrance"
+    },
+    {
+      "id": "RPG_L_tower",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95329,
+      "title": "L_tower",
+      "prompt": "a tall slender lavender stone tower"
+    },
+    {
+      "id": "RPG_L_shrine",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95366,
+      "title": "L_shrine",
+      "prompt": "an ancient ruined temple shrine with white pillars"
+    },
+    {
+      "id": "RPG_L_volcano",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95403,
+      "title": "L_volcano",
+      "prompt": "a small smoking volcano with glowing lava at the top"
+    },
+    {
+      "id": "RPG_L_summon",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95440,
+      "title": "L_summon",
+      "prompt": "a glowing magic summoning circle carved into desert sand"
+    },
+    {
+      "id": "RPG_L_spring",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95477,
+      "title": "L_spring",
+      "prompt": "a deep blue magical spring pool with a whirlpool"
+    },
+    {
+      "id": "RPG_L_falls",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95514,
+      "title": "L_falls",
+      "prompt": "a waterfall pouring down a cliff with a cave behind it"
+    },
+    {
+      "id": "RPG_L_caravan",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95551,
+      "title": "L_caravan",
+      "prompt": "a merchant caravan wagon with a striped canopy"
+    },
+    {
+      "id": "RPG_P_chest",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95588,
+      "title": "P_chest",
+      "prompt": "a closed wooden treasure chest with gold trim"
+    },
+    {
+      "id": "RPG_P_chestopen",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95625,
+      "title": "P_chestopen",
+      "prompt": "an open empty wooden treasure chest with gold trim"
+    },
+    {
+      "id": "RPG_P_up",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95662,
+      "title": "P_up",
+      "prompt": "a short stone staircase going up"
+    },
+    {
+      "id": "RPG_P_down",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95699,
+      "title": "P_down",
+      "prompt": "a dark stone stairwell opening going down"
+    },
+    {
+      "id": "RPG_P_seal",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95736,
+      "title": "P_seal",
+      "prompt": "a round stone seal slab carved with earth runes"
+    },
+    {
+      "id": "RPG_P_altar",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95773,
+      "title": "P_altar",
+      "prompt": "an ancient stone altar with four empty crystal sockets"
+    },
+    {
+      "id": "RPG_P_warp",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95810,
+      "title": "P_warp",
+      "prompt": "a glowing blue teleport warp circle"
+    },
+    {
+      "id": "RPG_P_tree",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95847,
+      "title": "P_tree",
+      "prompt": "a round leafy green tree"
+    },
+    {
+      "id": "RPG_P_door",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95884,
+      "title": "P_door",
+      "prompt": "a wooden house door with iron hinges"
+    },
+    {
+      "id": "RPG_P_fence",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95921,
+      "title": "P_fence",
+      "prompt": "a short wooden picket fence section"
+    },
+    {
+      "id": "RPG_P_fountain",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95958,
+      "title": "P_fountain",
+      "prompt": "a stone town fountain with sparkling water"
+    },
+    {
+      "id": "RPG_P_bed",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 95995,
+      "title": "P_bed",
+      "prompt": "a simple wooden bed with white pillow and blue blanket"
+    },
+    {
+      "id": "RPG_P_locked",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 96032,
+      "title": "P_locked",
+      "prompt": "a heavy iron-banded vault door with a glowing arcane lock"
+    },
+    {
+      "id": "RPG_P_counter",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 96069,
+      "title": "P_counter",
+      "prompt": "a wooden shop counter"
+    },
+    {
+      "id": "RPG_P_forest",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 96106,
+      "title": "P_forest",
+      "prompt": "a cluster of dark green pine and oak trees"
+    },
+    {
+      "id": "RPG_P_mountain",
+      "mode": "icon",
+      "style": "rpgprop",
+      "seed": 96143,
+      "title": "P_mountain",
+      "prompt": "a rocky brown mountain peak with snow on top"
+    }
+  ]
+}

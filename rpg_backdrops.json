@@ -1,0 +1,150 @@
+{
+  "batch": "rpg_backdrops",
+  "note": "Nov 29 2026 (Sean): Legend RPG HD-2D art. Monster frames idle/attack/cast/hit; heroes + KO + walk; same seed per character.",
+  "jobs": [
+    {
+      "id": "RPG_B_plains",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 97697,
+      "title": "plains",
+      "prompt": "rolling green grassland plains under a bright blue sky with white clouds"
+    },
+    {
+      "id": "RPG_B_forest",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 97734,
+      "title": "forest",
+      "prompt": "a sunlit dense green forest clearing"
+    },
+    {
+      "id": "RPG_B_sea",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 97771,
+      "title": "sea",
+      "prompt": "the deck view of open blue sea with waves and distant horizon"
+    },
+    {
+      "id": "RPG_B_desert",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 97808,
+      "title": "desert",
+      "prompt": "golden sand dunes under a hot sky"
+    },
+    {
+      "id": "RPG_B_swamp",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 97845,
+      "title": "swamp",
+      "prompt": "a misty green swamp with twisted trees"
+    },
+    {
+      "id": "RPG_B_river",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 97882,
+      "title": "river",
+      "prompt": "a riverbank with reeds and flowing water"
+    },
+    {
+      "id": "RPG_B_tundra",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 97919,
+      "title": "tundra",
+      "prompt": "snowy northern tundra with pine trees and mountains"
+    },
+    {
+      "id": "RPG_B_crypt",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 97956,
+      "title": "crypt",
+      "prompt": "a dark stone crypt hall with candles and tombs"
+    },
+    {
+      "id": "RPG_B_cave",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 97993,
+      "title": "cave",
+      "prompt": "a natural underground cave with stalactites"
+    },
+    {
+      "id": "RPG_B_fire",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 98030,
+      "title": "fire",
+      "prompt": "a volcanic cavern with rivers of lava"
+    },
+    {
+      "id": "RPG_B_ice",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 98067,
+      "title": "ice",
+      "prompt": "a glittering ice cavern with blue crystals"
+    },
+    {
+      "id": "RPG_B_tower",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 98104,
+      "title": "tower",
+      "prompt": "inside an enchanted violet stone tower with arcane lights"
+    },
+    {
+      "id": "RPG_B_sunken",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 98141,
+      "title": "sunken",
+      "prompt": "a sunken underwater temple with shafts of light and bubbles"
+    },
+    {
+      "id": "RPG_B_sky",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 98178,
+      "title": "sky",
+      "prompt": "a floating metal sky fortress above the clouds"
+    },
+    {
+      "id": "RPG_B_void",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 98215,
+      "title": "void",
+      "prompt": "a dark cosmic void temple with floating stone and stars"
+    },
+    {
+      "id": "RPG_B_keep",
+      "style": "backdrop",
+      "w": 1536,
+      "h": 768,
+      "seed": 98252,
+      "title": "keep",
+      "prompt": "a gloomy castle keep throne hall with banners"
+    }
+  ]
+}

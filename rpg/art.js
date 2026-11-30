@@ -218,7 +218,7 @@ function signArt(letter) {
 
 /* ---------------- HD art (garage-box PNGs in rpg/art, listed in rpg/art/manifest.json) ----------------
    Anything missing falls back to the code-drawn art above. The ART switch in the menu flips HD on/off. */
-const ART_V = 1;
+const ART_V = 2;
 let HD_ON = true; try { HD_ON = localStorage.getItem('rpgArt') !== 'classic'; } catch (e) {}
 const HD = { list: null, img: {} };
 fetch('art/manifest.json?v=' + Date.now()).then(r => r.ok ? r.json() : []).then(l => { HD.list = new Set(l); }).catch(() => { HD.list = new Set(); });

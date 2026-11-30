@@ -1,0 +1,375 @@
+{
+  "batch": "rpg_tiles",
+  "note": "Nov 29 2026 (Sean): Legend RPG HD-2D art. Monster frames idle/attack/cast/hit; heroes + KO + walk; same seed per character.",
+  "jobs": [
+    {
+      "id": "RPG_T_ocean",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96180,
+      "title": "ocean",
+      "prompt": "deep blue ocean water with gentle waves"
+    },
+    {
+      "id": "RPG_T_ocean2",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96217,
+      "title": "ocean2",
+      "prompt": "deep blue ocean water with gentle waves, slightly shifted wave pattern"
+    },
+    {
+      "id": "RPG_T_river",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96254,
+      "title": "river",
+      "prompt": "clear light blue flowing river water"
+    },
+    {
+      "id": "RPG_T_grass",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96291,
+      "title": "grass",
+      "prompt": "lush vibrant green grass meadow"
+    },
+    {
+      "id": "RPG_T_desert",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96328,
+      "title": "desert",
+      "prompt": "warm golden desert sand with ripples"
+    },
+    {
+      "id": "RPG_T_swamp",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96365,
+      "title": "swamp",
+      "prompt": "murky green swamp mud with moss patches"
+    },
+    {
+      "id": "RPG_T_bridge",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96402,
+      "title": "bridge",
+      "prompt": "wooden plank bridge deck"
+    },
+    {
+      "id": "RPG_T_dock",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96439,
+      "title": "dock",
+      "prompt": "wooden pier dock planks"
+    },
+    {
+      "id": "RPG_T_canal",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96476,
+      "title": "canal",
+      "prompt": "cracked brown rock rubble"
+    },
+    {
+      "id": "RPG_T_tgrass",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96513,
+      "title": "tgrass",
+      "prompt": "short trimmed town lawn grass"
+    },
+    {
+      "id": "RPG_T_path",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96550,
+      "title": "path",
+      "prompt": "packed tan dirt road with small pebbles"
+    },
+    {
+      "id": "RPG_T_roof",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96587,
+      "title": "roof",
+      "prompt": "red clay roof shingles"
+    },
+    {
+      "id": "RPG_T_hwall",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96624,
+      "title": "hwall",
+      "prompt": "cream plaster house wall with wooden beams"
+    },
+    {
+      "id": "RPG_T_twater",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96661,
+      "title": "twater",
+      "prompt": "clear blue pond water"
+    },
+    {
+      "id": "RPG_T_cwall",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96698,
+      "title": "cwall",
+      "prompt": "grey castle stone brick wall"
+    },
+    {
+      "id": "RPG_T_cfloor",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96735,
+      "title": "cfloor",
+      "prompt": "polished beige castle stone floor tiles"
+    },
+    {
+      "id": "RPG_T_carpet",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96772,
+      "title": "carpet",
+      "prompt": "royal red carpet with gold trim pattern"
+    },
+    {
+      "id": "RPG_T_lava",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96809,
+      "title": "lava",
+      "prompt": "glowing molten lava with dark crust"
+    },
+    {
+      "id": "RPG_T_lava2",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96846,
+      "title": "lava2",
+      "prompt": "glowing molten lava with dark crust, shifted pattern"
+    },
+    {
+      "id": "RPG_T_wall_crypt",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96883,
+      "title": "wall_crypt",
+      "prompt": "grey crypt stone dungeon wall bricks"
+    },
+    {
+      "id": "RPG_T_floor_crypt",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96920,
+      "title": "floor_crypt",
+      "prompt": "grey crypt stone dungeon floor flagstones"
+    },
+    {
+      "id": "RPG_T_wall_marsh",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96957,
+      "title": "wall_marsh",
+      "prompt": "mossy green swamp cave stone dungeon wall bricks"
+    },
+    {
+      "id": "RPG_T_floor_marsh",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 96994,
+      "title": "floor_marsh",
+      "prompt": "mossy green swamp cave stone dungeon floor flagstones"
+    },
+    {
+      "id": "RPG_T_wall_keep",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97031,
+      "title": "wall_keep",
+      "prompt": "dark red keep brick dungeon wall bricks"
+    },
+    {
+      "id": "RPG_T_floor_keep",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97068,
+      "title": "floor_keep",
+      "prompt": "dark red keep brick dungeon floor flagstones"
+    },
+    {
+      "id": "RPG_T_wall_earth",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97105,
+      "title": "wall_earth",
+      "prompt": "brown earthen cave rock dungeon wall bricks"
+    },
+    {
+      "id": "RPG_T_floor_earth",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97142,
+      "title": "floor_earth",
+      "prompt": "brown earthen cave rock dungeon floor flagstones"
+    },
+    {
+      "id": "RPG_T_wall_fire",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97179,
+      "title": "wall_fire",
+      "prompt": "scorched red volcanic rock dungeon wall bricks"
+    },
+    {
+      "id": "RPG_T_floor_fire",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97216,
+      "title": "floor_fire",
+      "prompt": "scorched red volcanic rock dungeon floor flagstones"
+    },
+    {
+      "id": "RPG_T_wall_ice",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97253,
+      "title": "wall_ice",
+      "prompt": "pale blue ice cave crystal dungeon wall bricks"
+    },
+    {
+      "id": "RPG_T_floor_ice",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97290,
+      "title": "floor_ice",
+      "prompt": "pale blue ice cave crystal dungeon floor flagstones"
+    },
+    {
+      "id": "RPG_T_wall_tower",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97327,
+      "title": "wall_tower",
+      "prompt": "violet enchanted tower stone dungeon wall bricks"
+    },
+    {
+      "id": "RPG_T_floor_tower",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97364,
+      "title": "floor_tower",
+      "prompt": "violet enchanted tower stone dungeon floor flagstones"
+    },
+    {
+      "id": "RPG_T_wall_sunken",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97401,
+      "title": "wall_sunken",
+      "prompt": "wet blue sunken temple stone with barnacles dungeon wall bricks"
+    },
+    {
+      "id": "RPG_T_floor_sunken",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97438,
+      "title": "floor_sunken",
+      "prompt": "wet blue sunken temple stone with barnacles dungeon floor flagstones"
+    },
+    {
+      "id": "RPG_T_wall_sky",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97475,
+      "title": "wall_sky",
+      "prompt": "silver metal sky fortress plating dungeon wall bricks"
+    },
+    {
+      "id": "RPG_T_floor_sky",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97512,
+      "title": "floor_sky",
+      "prompt": "silver metal sky fortress plating dungeon floor flagstones"
+    },
+    {
+      "id": "RPG_T_wall_void",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97549,
+      "title": "wall_void",
+      "prompt": "black-violet void stone with faint stars dungeon wall bricks"
+    },
+    {
+      "id": "RPG_T_floor_void",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97586,
+      "title": "floor_void",
+      "prompt": "black-violet void stone with faint stars dungeon floor flagstones"
+    },
+    {
+      "id": "RPG_T_wall_cave",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97623,
+      "title": "wall_cave",
+      "prompt": "tan natural cave rock dungeon wall bricks"
+    },
+    {
+      "id": "RPG_T_floor_cave",
+      "style": "rpgtile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 97660,
+      "title": "floor_cave",
+      "prompt": "tan natural cave rock dungeon floor flagstones"
+    }
+  ]
+}

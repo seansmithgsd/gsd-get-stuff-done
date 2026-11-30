@@ -1,0 +1,1062 @@
+{
+  "batch": "rpg_heroes",
+  "note": "Nov 29 2026 (Sean): Legend RPG HD-2D art. Monster frames idle/attack/cast/hit; heroes + KO + walk; same seed per character.",
+  "jobs": [
+    {
+      "id": "RPG_H_WAR_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94145,
+      "title": "Warrior idle",
+      "prompt": "a young warrior in red tunic and steel plate pauldrons with a grey steel helmet and a broadsword, cute classic JRPG chibi proportions with a large head and small body, side view facing left, standing in a battle-ready idle pose"
+    },
+    {
+      "id": "RPG_H_WAR_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94145,
+      "title": "Warrior attack",
+      "prompt": "a young warrior in red tunic and steel plate pauldrons with a grey steel helmet and a broadsword, cute classic JRPG chibi proportions with a large head and small body, side view facing left, swinging their weapon in a forward attack"
+    },
+    {
+      "id": "RPG_H_WAR_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94145,
+      "title": "Warrior cast",
+      "prompt": "a young warrior in red tunic and steel plate pauldrons with a grey steel helmet and a broadsword, cute classic JRPG chibi proportions with a large head and small body, side view facing left, arms raised casting a spell with glowing magic"
+    },
+    {
+      "id": "RPG_H_WAR_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94145,
+      "title": "Warrior hit",
+      "prompt": "a young warrior in red tunic and steel plate pauldrons with a grey steel helmet and a broadsword, cute classic JRPG chibi proportions with a large head and small body, side view facing left, recoiling backward from a hit"
+    },
+    {
+      "id": "RPG_H_WAR_ko",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94145,
+      "title": "Warrior ko",
+      "prompt": "a young warrior in red tunic and steel plate pauldrons with a grey steel helmet and a broadsword, cute classic JRPG chibi proportions with a large head and small body, lying collapsed on the ground knocked out, side view"
+    },
+    {
+      "id": "RPG_H_WAR_walk_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94145,
+      "title": "Warrior walk_down",
+      "prompt": "a young warrior in red tunic and steel plate pauldrons with a grey steel helmet and a broadsword, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking pose"
+    },
+    {
+      "id": "RPG_H_WAR_walk_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94145,
+      "title": "Warrior walk_down2",
+      "prompt": "a young warrior in red tunic and steel plate pauldrons with a grey steel helmet and a broadsword, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, the other foot forward mid-step"
+    },
+    {
+      "id": "RPG_H_WAR_walk_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94145,
+      "title": "Warrior walk_up",
+      "prompt": "a young warrior in red tunic and steel plate pauldrons with a grey steel helmet and a broadsword, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, mid-step"
+    },
+    {
+      "id": "RPG_H_WAR_walk_up2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94145,
+      "title": "Warrior walk_up2",
+      "prompt": "a young warrior in red tunic and steel plate pauldrons with a grey steel helmet and a broadsword, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, the other foot forward"
+    },
+    {
+      "id": "RPG_H_WAR_walk_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94145,
+      "title": "Warrior walk_side",
+      "prompt": "a young warrior in red tunic and steel plate pauldrons with a grey steel helmet and a broadsword, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, mid-step"
+    },
+    {
+      "id": "RPG_H_WAR_walk_side2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94145,
+      "title": "Warrior walk_side2",
+      "prompt": "a young warrior in red tunic and steel plate pauldrons with a grey steel helmet and a broadsword, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, legs together"
+    },
+    {
+      "id": "RPG_H_WARP_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94182,
+      "title": "Paladin idle",
+      "prompt": "a noble paladin in shining white and blue full plate armor with a winged helm and a radiant longsword, cute classic JRPG chibi proportions with a large head and small body, side view facing left, standing in a battle-ready idle pose"
+    },
+    {
+      "id": "RPG_H_WARP_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94182,
+      "title": "Paladin attack",
+      "prompt": "a noble paladin in shining white and blue full plate armor with a winged helm and a radiant longsword, cute classic JRPG chibi proportions with a large head and small body, side view facing left, swinging their weapon in a forward attack"
+    },
+    {
+      "id": "RPG_H_WARP_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94182,
+      "title": "Paladin cast",
+      "prompt": "a noble paladin in shining white and blue full plate armor with a winged helm and a radiant longsword, cute classic JRPG chibi proportions with a large head and small body, side view facing left, arms raised casting a spell with glowing magic"
+    },
+    {
+      "id": "RPG_H_WARP_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94182,
+      "title": "Paladin hit",
+      "prompt": "a noble paladin in shining white and blue full plate armor with a winged helm and a radiant longsword, cute classic JRPG chibi proportions with a large head and small body, side view facing left, recoiling backward from a hit"
+    },
+    {
+      "id": "RPG_H_WARP_ko",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94182,
+      "title": "Paladin ko",
+      "prompt": "a noble paladin in shining white and blue full plate armor with a winged helm and a radiant longsword, cute classic JRPG chibi proportions with a large head and small body, lying collapsed on the ground knocked out, side view"
+    },
+    {
+      "id": "RPG_H_WARP_walk_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94182,
+      "title": "Paladin walk_down",
+      "prompt": "a noble paladin in shining white and blue full plate armor with a winged helm and a radiant longsword, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking pose"
+    },
+    {
+      "id": "RPG_H_WARP_walk_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94182,
+      "title": "Paladin walk_down2",
+      "prompt": "a noble paladin in shining white and blue full plate armor with a winged helm and a radiant longsword, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, the other foot forward mid-step"
+    },
+    {
+      "id": "RPG_H_WARP_walk_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94182,
+      "title": "Paladin walk_up",
+      "prompt": "a noble paladin in shining white and blue full plate armor with a winged helm and a radiant longsword, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, mid-step"
+    },
+    {
+      "id": "RPG_H_WARP_walk_up2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94182,
+      "title": "Paladin walk_up2",
+      "prompt": "a noble paladin in shining white and blue full plate armor with a winged helm and a radiant longsword, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, the other foot forward"
+    },
+    {
+      "id": "RPG_H_WARP_walk_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94182,
+      "title": "Paladin walk_side",
+      "prompt": "a noble paladin in shining white and blue full plate armor with a winged helm and a radiant longsword, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, mid-step"
+    },
+    {
+      "id": "RPG_H_WARP_walk_side2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94182,
+      "title": "Paladin walk_side2",
+      "prompt": "a noble paladin in shining white and blue full plate armor with a winged helm and a radiant longsword, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, legs together"
+    },
+    {
+      "id": "RPG_H_MNK_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94219,
+      "title": "Brawler idle",
+      "prompt": "a martial artist brawler in a cream gi with a red belt, black hair, bare fists, cute classic JRPG chibi proportions with a large head and small body, side view facing left, standing in a battle-ready idle pose"
+    },
+    {
+      "id": "RPG_H_MNK_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94219,
+      "title": "Brawler attack",
+      "prompt": "a martial artist brawler in a cream gi with a red belt, black hair, bare fists, cute classic JRPG chibi proportions with a large head and small body, side view facing left, swinging their weapon in a forward attack"
+    },
+    {
+      "id": "RPG_H_MNK_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94219,
+      "title": "Brawler cast",
+      "prompt": "a martial artist brawler in a cream gi with a red belt, black hair, bare fists, cute classic JRPG chibi proportions with a large head and small body, side view facing left, arms raised casting a spell with glowing magic"
+    },
+    {
+      "id": "RPG_H_MNK_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94219,
+      "title": "Brawler hit",
+      "prompt": "a martial artist brawler in a cream gi with a red belt, black hair, bare fists, cute classic JRPG chibi proportions with a large head and small body, side view facing left, recoiling backward from a hit"
+    },
+    {
+      "id": "RPG_H_MNK_ko",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94219,
+      "title": "Brawler ko",
+      "prompt": "a martial artist brawler in a cream gi with a red belt, black hair, bare fists, cute classic JRPG chibi proportions with a large head and small body, lying collapsed on the ground knocked out, side view"
+    },
+    {
+      "id": "RPG_H_MNK_walk_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94219,
+      "title": "Brawler walk_down",
+      "prompt": "a martial artist brawler in a cream gi with a red belt, black hair, bare fists, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking pose"
+    },
+    {
+      "id": "RPG_H_MNK_walk_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94219,
+      "title": "Brawler walk_down2",
+      "prompt": "a martial artist brawler in a cream gi with a red belt, black hair, bare fists, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, the other foot forward mid-step"
+    },
+    {
+      "id": "RPG_H_MNK_walk_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94219,
+      "title": "Brawler walk_up",
+      "prompt": "a martial artist brawler in a cream gi with a red belt, black hair, bare fists, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, mid-step"
+    },
+    {
+      "id": "RPG_H_MNK_walk_up2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94219,
+      "title": "Brawler walk_up2",
+      "prompt": "a martial artist brawler in a cream gi with a red belt, black hair, bare fists, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, the other foot forward"
+    },
+    {
+      "id": "RPG_H_MNK_walk_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94219,
+      "title": "Brawler walk_side",
+      "prompt": "a martial artist brawler in a cream gi with a red belt, black hair, bare fists, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, mid-step"
+    },
+    {
+      "id": "RPG_H_MNK_walk_side2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94219,
+      "title": "Brawler walk_side2",
+      "prompt": "a martial artist brawler in a cream gi with a red belt, black hair, bare fists, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, legs together"
+    },
+    {
+      "id": "RPG_H_MNKP_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94256,
+      "title": "Grandmaster idle",
+      "prompt": "a grandmaster martial artist in a white gi with a blue sash and headband, fists glowing with ki, cute classic JRPG chibi proportions with a large head and small body, side view facing left, standing in a battle-ready idle pose"
+    },
+    {
+      "id": "RPG_H_MNKP_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94256,
+      "title": "Grandmaster attack",
+      "prompt": "a grandmaster martial artist in a white gi with a blue sash and headband, fists glowing with ki, cute classic JRPG chibi proportions with a large head and small body, side view facing left, swinging their weapon in a forward attack"
+    },
+    {
+      "id": "RPG_H_MNKP_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94256,
+      "title": "Grandmaster cast",
+      "prompt": "a grandmaster martial artist in a white gi with a blue sash and headband, fists glowing with ki, cute classic JRPG chibi proportions with a large head and small body, side view facing left, arms raised casting a spell with glowing magic"
+    },
+    {
+      "id": "RPG_H_MNKP_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94256,
+      "title": "Grandmaster hit",
+      "prompt": "a grandmaster martial artist in a white gi with a blue sash and headband, fists glowing with ki, cute classic JRPG chibi proportions with a large head and small body, side view facing left, recoiling backward from a hit"
+    },
+    {
+      "id": "RPG_H_MNKP_ko",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94256,
+      "title": "Grandmaster ko",
+      "prompt": "a grandmaster martial artist in a white gi with a blue sash and headband, fists glowing with ki, cute classic JRPG chibi proportions with a large head and small body, lying collapsed on the ground knocked out, side view"
+    },
+    {
+      "id": "RPG_H_MNKP_walk_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94256,
+      "title": "Grandmaster walk_down",
+      "prompt": "a grandmaster martial artist in a white gi with a blue sash and headband, fists glowing with ki, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking pose"
+    },
+    {
+      "id": "RPG_H_MNKP_walk_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94256,
+      "title": "Grandmaster walk_down2",
+      "prompt": "a grandmaster martial artist in a white gi with a blue sash and headband, fists glowing with ki, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, the other foot forward mid-step"
+    },
+    {
+      "id": "RPG_H_MNKP_walk_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94256,
+      "title": "Grandmaster walk_up",
+      "prompt": "a grandmaster martial artist in a white gi with a blue sash and headband, fists glowing with ki, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, mid-step"
+    },
+    {
+      "id": "RPG_H_MNKP_walk_up2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94256,
+      "title": "Grandmaster walk_up2",
+      "prompt": "a grandmaster martial artist in a white gi with a blue sash and headband, fists glowing with ki, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, the other foot forward"
+    },
+    {
+      "id": "RPG_H_MNKP_walk_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94256,
+      "title": "Grandmaster walk_side",
+      "prompt": "a grandmaster martial artist in a white gi with a blue sash and headband, fists glowing with ki, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, mid-step"
+    },
+    {
+      "id": "RPG_H_MNKP_walk_side2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94256,
+      "title": "Grandmaster walk_side2",
+      "prompt": "a grandmaster martial artist in a white gi with a blue sash and headband, fists glowing with ki, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, legs together"
+    },
+    {
+      "id": "RPG_H_ROG_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94293,
+      "title": "Rogue idle",
+      "prompt": "a nimble rogue in a green hood and leather tunic with a dagger, cute classic JRPG chibi proportions with a large head and small body, side view facing left, standing in a battle-ready idle pose"
+    },
+    {
+      "id": "RPG_H_ROG_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94293,
+      "title": "Rogue attack",
+      "prompt": "a nimble rogue in a green hood and leather tunic with a dagger, cute classic JRPG chibi proportions with a large head and small body, side view facing left, swinging their weapon in a forward attack"
+    },
+    {
+      "id": "RPG_H_ROG_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94293,
+      "title": "Rogue cast",
+      "prompt": "a nimble rogue in a green hood and leather tunic with a dagger, cute classic JRPG chibi proportions with a large head and small body, side view facing left, arms raised casting a spell with glowing magic"
+    },
+    {
+      "id": "RPG_H_ROG_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94293,
+      "title": "Rogue hit",
+      "prompt": "a nimble rogue in a green hood and leather tunic with a dagger, cute classic JRPG chibi proportions with a large head and small body, side view facing left, recoiling backward from a hit"
+    },
+    {
+      "id": "RPG_H_ROG_ko",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94293,
+      "title": "Rogue ko",
+      "prompt": "a nimble rogue in a green hood and leather tunic with a dagger, cute classic JRPG chibi proportions with a large head and small body, lying collapsed on the ground knocked out, side view"
+    },
+    {
+      "id": "RPG_H_ROG_walk_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94293,
+      "title": "Rogue walk_down",
+      "prompt": "a nimble rogue in a green hood and leather tunic with a dagger, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking pose"
+    },
+    {
+      "id": "RPG_H_ROG_walk_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94293,
+      "title": "Rogue walk_down2",
+      "prompt": "a nimble rogue in a green hood and leather tunic with a dagger, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, the other foot forward mid-step"
+    },
+    {
+      "id": "RPG_H_ROG_walk_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94293,
+      "title": "Rogue walk_up",
+      "prompt": "a nimble rogue in a green hood and leather tunic with a dagger, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, mid-step"
+    },
+    {
+      "id": "RPG_H_ROG_walk_up2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94293,
+      "title": "Rogue walk_up2",
+      "prompt": "a nimble rogue in a green hood and leather tunic with a dagger, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, the other foot forward"
+    },
+    {
+      "id": "RPG_H_ROG_walk_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94293,
+      "title": "Rogue walk_side",
+      "prompt": "a nimble rogue in a green hood and leather tunic with a dagger, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, mid-step"
+    },
+    {
+      "id": "RPG_H_ROG_walk_side2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94293,
+      "title": "Rogue walk_side2",
+      "prompt": "a nimble rogue in a green hood and leather tunic with a dagger, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, legs together"
+    },
+    {
+      "id": "RPG_H_ROGP_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94330,
+      "title": "Shadow idle",
+      "prompt": "a shadow ninja-like assassin in dark grey garb with a red scarf and a curved blade, cute classic JRPG chibi proportions with a large head and small body, side view facing left, standing in a battle-ready idle pose"
+    },
+    {
+      "id": "RPG_H_ROGP_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94330,
+      "title": "Shadow attack",
+      "prompt": "a shadow ninja-like assassin in dark grey garb with a red scarf and a curved blade, cute classic JRPG chibi proportions with a large head and small body, side view facing left, swinging their weapon in a forward attack"
+    },
+    {
+      "id": "RPG_H_ROGP_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94330,
+      "title": "Shadow cast",
+      "prompt": "a shadow ninja-like assassin in dark grey garb with a red scarf and a curved blade, cute classic JRPG chibi proportions with a large head and small body, side view facing left, arms raised casting a spell with glowing magic"
+    },
+    {
+      "id": "RPG_H_ROGP_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94330,
+      "title": "Shadow hit",
+      "prompt": "a shadow ninja-like assassin in dark grey garb with a red scarf and a curved blade, cute classic JRPG chibi proportions with a large head and small body, side view facing left, recoiling backward from a hit"
+    },
+    {
+      "id": "RPG_H_ROGP_ko",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94330,
+      "title": "Shadow ko",
+      "prompt": "a shadow ninja-like assassin in dark grey garb with a red scarf and a curved blade, cute classic JRPG chibi proportions with a large head and small body, lying collapsed on the ground knocked out, side view"
+    },
+    {
+      "id": "RPG_H_ROGP_walk_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94330,
+      "title": "Shadow walk_down",
+      "prompt": "a shadow ninja-like assassin in dark grey garb with a red scarf and a curved blade, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking pose"
+    },
+    {
+      "id": "RPG_H_ROGP_walk_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94330,
+      "title": "Shadow walk_down2",
+      "prompt": "a shadow ninja-like assassin in dark grey garb with a red scarf and a curved blade, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, the other foot forward mid-step"
+    },
+    {
+      "id": "RPG_H_ROGP_walk_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94330,
+      "title": "Shadow walk_up",
+      "prompt": "a shadow ninja-like assassin in dark grey garb with a red scarf and a curved blade, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, mid-step"
+    },
+    {
+      "id": "RPG_H_ROGP_walk_up2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94330,
+      "title": "Shadow walk_up2",
+      "prompt": "a shadow ninja-like assassin in dark grey garb with a red scarf and a curved blade, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, the other foot forward"
+    },
+    {
+      "id": "RPG_H_ROGP_walk_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94330,
+      "title": "Shadow walk_side",
+      "prompt": "a shadow ninja-like assassin in dark grey garb with a red scarf and a curved blade, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, mid-step"
+    },
+    {
+      "id": "RPG_H_ROGP_walk_side2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94330,
+      "title": "Shadow walk_side2",
+      "prompt": "a shadow ninja-like assassin in dark grey garb with a red scarf and a curved blade, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, legs together"
+    },
+    {
+      "id": "RPG_H_SPB_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94367,
+      "title": "Spellblade idle",
+      "prompt": "a spellblade in a crimson coat and a wide-brimmed red hat with a white feather and a rapier, cute classic JRPG chibi proportions with a large head and small body, side view facing left, standing in a battle-ready idle pose"
+    },
+    {
+      "id": "RPG_H_SPB_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94367,
+      "title": "Spellblade attack",
+      "prompt": "a spellblade in a crimson coat and a wide-brimmed red hat with a white feather and a rapier, cute classic JRPG chibi proportions with a large head and small body, side view facing left, swinging their weapon in a forward attack"
+    },
+    {
+      "id": "RPG_H_SPB_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94367,
+      "title": "Spellblade cast",
+      "prompt": "a spellblade in a crimson coat and a wide-brimmed red hat with a white feather and a rapier, cute classic JRPG chibi proportions with a large head and small body, side view facing left, arms raised casting a spell with glowing magic"
+    },
+    {
+      "id": "RPG_H_SPB_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94367,
+      "title": "Spellblade hit",
+      "prompt": "a spellblade in a crimson coat and a wide-brimmed red hat with a white feather and a rapier, cute classic JRPG chibi proportions with a large head and small body, side view facing left, recoiling backward from a hit"
+    },
+    {
+      "id": "RPG_H_SPB_ko",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94367,
+      "title": "Spellblade ko",
+      "prompt": "a spellblade in a crimson coat and a wide-brimmed red hat with a white feather and a rapier, cute classic JRPG chibi proportions with a large head and small body, lying collapsed on the ground knocked out, side view"
+    },
+    {
+      "id": "RPG_H_SPB_walk_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94367,
+      "title": "Spellblade walk_down",
+      "prompt": "a spellblade in a crimson coat and a wide-brimmed red hat with a white feather and a rapier, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking pose"
+    },
+    {
+      "id": "RPG_H_SPB_walk_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94367,
+      "title": "Spellblade walk_down2",
+      "prompt": "a spellblade in a crimson coat and a wide-brimmed red hat with a white feather and a rapier, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, the other foot forward mid-step"
+    },
+    {
+      "id": "RPG_H_SPB_walk_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94367,
+      "title": "Spellblade walk_up",
+      "prompt": "a spellblade in a crimson coat and a wide-brimmed red hat with a white feather and a rapier, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, mid-step"
+    },
+    {
+      "id": "RPG_H_SPB_walk_up2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94367,
+      "title": "Spellblade walk_up2",
+      "prompt": "a spellblade in a crimson coat and a wide-brimmed red hat with a white feather and a rapier, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, the other foot forward"
+    },
+    {
+      "id": "RPG_H_SPB_walk_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94367,
+      "title": "Spellblade walk_side",
+      "prompt": "a spellblade in a crimson coat and a wide-brimmed red hat with a white feather and a rapier, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, mid-step"
+    },
+    {
+      "id": "RPG_H_SPB_walk_side2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94367,
+      "title": "Spellblade walk_side2",
+      "prompt": "a spellblade in a crimson coat and a wide-brimmed red hat with a white feather and a rapier, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, legs together"
+    },
+    {
+      "id": "RPG_H_SPBP_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94404,
+      "title": "Battlemage idle",
+      "prompt": "a battlemage in a flowing orange-red coat and plumed hat, rapier in one hand and fire magic in the other, cute classic JRPG chibi proportions with a large head and small body, side view facing left, standing in a battle-ready idle pose"
+    },
+    {
+      "id": "RPG_H_SPBP_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94404,
+      "title": "Battlemage attack",
+      "prompt": "a battlemage in a flowing orange-red coat and plumed hat, rapier in one hand and fire magic in the other, cute classic JRPG chibi proportions with a large head and small body, side view facing left, swinging their weapon in a forward attack"
+    },
+    {
+      "id": "RPG_H_SPBP_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94404,
+      "title": "Battlemage cast",
+      "prompt": "a battlemage in a flowing orange-red coat and plumed hat, rapier in one hand and fire magic in the other, cute classic JRPG chibi proportions with a large head and small body, side view facing left, arms raised casting a spell with glowing magic"
+    },
+    {
+      "id": "RPG_H_SPBP_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94404,
+      "title": "Battlemage hit",
+      "prompt": "a battlemage in a flowing orange-red coat and plumed hat, rapier in one hand and fire magic in the other, cute classic JRPG chibi proportions with a large head and small body, side view facing left, recoiling backward from a hit"
+    },
+    {
+      "id": "RPG_H_SPBP_ko",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94404,
+      "title": "Battlemage ko",
+      "prompt": "a battlemage in a flowing orange-red coat and plumed hat, rapier in one hand and fire magic in the other, cute classic JRPG chibi proportions with a large head and small body, lying collapsed on the ground knocked out, side view"
+    },
+    {
+      "id": "RPG_H_SPBP_walk_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94404,
+      "title": "Battlemage walk_down",
+      "prompt": "a battlemage in a flowing orange-red coat and plumed hat, rapier in one hand and fire magic in the other, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking pose"
+    },
+    {
+      "id": "RPG_H_SPBP_walk_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94404,
+      "title": "Battlemage walk_down2",
+      "prompt": "a battlemage in a flowing orange-red coat and plumed hat, rapier in one hand and fire magic in the other, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, the other foot forward mid-step"
+    },
+    {
+      "id": "RPG_H_SPBP_walk_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94404,
+      "title": "Battlemage walk_up",
+      "prompt": "a battlemage in a flowing orange-red coat and plumed hat, rapier in one hand and fire magic in the other, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, mid-step"
+    },
+    {
+      "id": "RPG_H_SPBP_walk_up2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94404,
+      "title": "Battlemage walk_up2",
+      "prompt": "a battlemage in a flowing orange-red coat and plumed hat, rapier in one hand and fire magic in the other, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, the other foot forward"
+    },
+    {
+      "id": "RPG_H_SPBP_walk_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94404,
+      "title": "Battlemage walk_side",
+      "prompt": "a battlemage in a flowing orange-red coat and plumed hat, rapier in one hand and fire magic in the other, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, mid-step"
+    },
+    {
+      "id": "RPG_H_SPBP_walk_side2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94404,
+      "title": "Battlemage walk_side2",
+      "prompt": "a battlemage in a flowing orange-red coat and plumed hat, rapier in one hand and fire magic in the other, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, legs together"
+    },
+    {
+      "id": "RPG_H_CLR_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94441,
+      "title": "Cleric idle",
+      "prompt": "a cleric in a white hooded robe with red trim holding a mallet, cute classic JRPG chibi proportions with a large head and small body, side view facing left, standing in a battle-ready idle pose"
+    },
+    {
+      "id": "RPG_H_CLR_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94441,
+      "title": "Cleric attack",
+      "prompt": "a cleric in a white hooded robe with red trim holding a mallet, cute classic JRPG chibi proportions with a large head and small body, side view facing left, swinging their weapon in a forward attack"
+    },
+    {
+      "id": "RPG_H_CLR_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94441,
+      "title": "Cleric cast",
+      "prompt": "a cleric in a white hooded robe with red trim holding a mallet, cute classic JRPG chibi proportions with a large head and small body, side view facing left, arms raised casting a spell with glowing magic"
+    },
+    {
+      "id": "RPG_H_CLR_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94441,
+      "title": "Cleric hit",
+      "prompt": "a cleric in a white hooded robe with red trim holding a mallet, cute classic JRPG chibi proportions with a large head and small body, side view facing left, recoiling backward from a hit"
+    },
+    {
+      "id": "RPG_H_CLR_ko",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94441,
+      "title": "Cleric ko",
+      "prompt": "a cleric in a white hooded robe with red trim holding a mallet, cute classic JRPG chibi proportions with a large head and small body, lying collapsed on the ground knocked out, side view"
+    },
+    {
+      "id": "RPG_H_CLR_walk_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94441,
+      "title": "Cleric walk_down",
+      "prompt": "a cleric in a white hooded robe with red trim holding a mallet, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking pose"
+    },
+    {
+      "id": "RPG_H_CLR_walk_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94441,
+      "title": "Cleric walk_down2",
+      "prompt": "a cleric in a white hooded robe with red trim holding a mallet, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, the other foot forward mid-step"
+    },
+    {
+      "id": "RPG_H_CLR_walk_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94441,
+      "title": "Cleric walk_up",
+      "prompt": "a cleric in a white hooded robe with red trim holding a mallet, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, mid-step"
+    },
+    {
+      "id": "RPG_H_CLR_walk_up2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94441,
+      "title": "Cleric walk_up2",
+      "prompt": "a cleric in a white hooded robe with red trim holding a mallet, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, the other foot forward"
+    },
+    {
+      "id": "RPG_H_CLR_walk_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94441,
+      "title": "Cleric walk_side",
+      "prompt": "a cleric in a white hooded robe with red trim holding a mallet, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, mid-step"
+    },
+    {
+      "id": "RPG_H_CLR_walk_side2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94441,
+      "title": "Cleric walk_side2",
+      "prompt": "a cleric in a white hooded robe with red trim holding a mallet, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, legs together"
+    },
+    {
+      "id": "RPG_H_CLRP_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94478,
+      "title": "Hierarch idle",
+      "prompt": "a hierarch priest in gold-trimmed white robes with a golden hood and a holy staff, cute classic JRPG chibi proportions with a large head and small body, side view facing left, standing in a battle-ready idle pose"
+    },
+    {
+      "id": "RPG_H_CLRP_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94478,
+      "title": "Hierarch attack",
+      "prompt": "a hierarch priest in gold-trimmed white robes with a golden hood and a holy staff, cute classic JRPG chibi proportions with a large head and small body, side view facing left, swinging their weapon in a forward attack"
+    },
+    {
+      "id": "RPG_H_CLRP_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94478,
+      "title": "Hierarch cast",
+      "prompt": "a hierarch priest in gold-trimmed white robes with a golden hood and a holy staff, cute classic JRPG chibi proportions with a large head and small body, side view facing left, arms raised casting a spell with glowing magic"
+    },
+    {
+      "id": "RPG_H_CLRP_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94478,
+      "title": "Hierarch hit",
+      "prompt": "a hierarch priest in gold-trimmed white robes with a golden hood and a holy staff, cute classic JRPG chibi proportions with a large head and small body, side view facing left, recoiling backward from a hit"
+    },
+    {
+      "id": "RPG_H_CLRP_ko",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94478,
+      "title": "Hierarch ko",
+      "prompt": "a hierarch priest in gold-trimmed white robes with a golden hood and a holy staff, cute classic JRPG chibi proportions with a large head and small body, lying collapsed on the ground knocked out, side view"
+    },
+    {
+      "id": "RPG_H_CLRP_walk_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94478,
+      "title": "Hierarch walk_down",
+      "prompt": "a hierarch priest in gold-trimmed white robes with a golden hood and a holy staff, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking pose"
+    },
+    {
+      "id": "RPG_H_CLRP_walk_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94478,
+      "title": "Hierarch walk_down2",
+      "prompt": "a hierarch priest in gold-trimmed white robes with a golden hood and a holy staff, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, the other foot forward mid-step"
+    },
+    {
+      "id": "RPG_H_CLRP_walk_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94478,
+      "title": "Hierarch walk_up",
+      "prompt": "a hierarch priest in gold-trimmed white robes with a golden hood and a holy staff, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, mid-step"
+    },
+    {
+      "id": "RPG_H_CLRP_walk_up2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94478,
+      "title": "Hierarch walk_up2",
+      "prompt": "a hierarch priest in gold-trimmed white robes with a golden hood and a holy staff, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, the other foot forward"
+    },
+    {
+      "id": "RPG_H_CLRP_walk_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94478,
+      "title": "Hierarch walk_side",
+      "prompt": "a hierarch priest in gold-trimmed white robes with a golden hood and a holy staff, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, mid-step"
+    },
+    {
+      "id": "RPG_H_CLRP_walk_side2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94478,
+      "title": "Hierarch walk_side2",
+      "prompt": "a hierarch priest in gold-trimmed white robes with a golden hood and a holy staff, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, legs together"
+    },
+    {
+      "id": "RPG_H_SOR_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94515,
+      "title": "Sorcerer idle",
+      "prompt": "a sorcerer in a tall pointed blue wizard hat and blue robes with a shadowed face and glowing eyes, cute classic JRPG chibi proportions with a large head and small body, side view facing left, standing in a battle-ready idle pose"
+    },
+    {
+      "id": "RPG_H_SOR_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94515,
+      "title": "Sorcerer attack",
+      "prompt": "a sorcerer in a tall pointed blue wizard hat and blue robes with a shadowed face and glowing eyes, cute classic JRPG chibi proportions with a large head and small body, side view facing left, swinging their weapon in a forward attack"
+    },
+    {
+      "id": "RPG_H_SOR_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94515,
+      "title": "Sorcerer cast",
+      "prompt": "a sorcerer in a tall pointed blue wizard hat and blue robes with a shadowed face and glowing eyes, cute classic JRPG chibi proportions with a large head and small body, side view facing left, arms raised casting a spell with glowing magic"
+    },
+    {
+      "id": "RPG_H_SOR_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94515,
+      "title": "Sorcerer hit",
+      "prompt": "a sorcerer in a tall pointed blue wizard hat and blue robes with a shadowed face and glowing eyes, cute classic JRPG chibi proportions with a large head and small body, side view facing left, recoiling backward from a hit"
+    },
+    {
+      "id": "RPG_H_SOR_ko",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94515,
+      "title": "Sorcerer ko",
+      "prompt": "a sorcerer in a tall pointed blue wizard hat and blue robes with a shadowed face and glowing eyes, cute classic JRPG chibi proportions with a large head and small body, lying collapsed on the ground knocked out, side view"
+    },
+    {
+      "id": "RPG_H_SOR_walk_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94515,
+      "title": "Sorcerer walk_down",
+      "prompt": "a sorcerer in a tall pointed blue wizard hat and blue robes with a shadowed face and glowing eyes, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking pose"
+    },
+    {
+      "id": "RPG_H_SOR_walk_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94515,
+      "title": "Sorcerer walk_down2",
+      "prompt": "a sorcerer in a tall pointed blue wizard hat and blue robes with a shadowed face and glowing eyes, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, the other foot forward mid-step"
+    },
+    {
+      "id": "RPG_H_SOR_walk_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94515,
+      "title": "Sorcerer walk_up",
+      "prompt": "a sorcerer in a tall pointed blue wizard hat and blue robes with a shadowed face and glowing eyes, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, mid-step"
+    },
+    {
+      "id": "RPG_H_SOR_walk_up2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94515,
+      "title": "Sorcerer walk_up2",
+      "prompt": "a sorcerer in a tall pointed blue wizard hat and blue robes with a shadowed face and glowing eyes, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, the other foot forward"
+    },
+    {
+      "id": "RPG_H_SOR_walk_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94515,
+      "title": "Sorcerer walk_side",
+      "prompt": "a sorcerer in a tall pointed blue wizard hat and blue robes with a shadowed face and glowing eyes, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, mid-step"
+    },
+    {
+      "id": "RPG_H_SOR_walk_side2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94515,
+      "title": "Sorcerer walk_side2",
+      "prompt": "a sorcerer in a tall pointed blue wizard hat and blue robes with a shadowed face and glowing eyes, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, legs together"
+    },
+    {
+      "id": "RPG_H_SORP_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94552,
+      "title": "Archsorcerer idle",
+      "prompt": "an archsorcerer in a tall purple wizard hat and purple robes covered in stars, holding a crystal staff, cute classic JRPG chibi proportions with a large head and small body, side view facing left, standing in a battle-ready idle pose"
+    },
+    {
+      "id": "RPG_H_SORP_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94552,
+      "title": "Archsorcerer attack",
+      "prompt": "an archsorcerer in a tall purple wizard hat and purple robes covered in stars, holding a crystal staff, cute classic JRPG chibi proportions with a large head and small body, side view facing left, swinging their weapon in a forward attack"
+    },
+    {
+      "id": "RPG_H_SORP_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94552,
+      "title": "Archsorcerer cast",
+      "prompt": "an archsorcerer in a tall purple wizard hat and purple robes covered in stars, holding a crystal staff, cute classic JRPG chibi proportions with a large head and small body, side view facing left, arms raised casting a spell with glowing magic"
+    },
+    {
+      "id": "RPG_H_SORP_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94552,
+      "title": "Archsorcerer hit",
+      "prompt": "an archsorcerer in a tall purple wizard hat and purple robes covered in stars, holding a crystal staff, cute classic JRPG chibi proportions with a large head and small body, side view facing left, recoiling backward from a hit"
+    },
+    {
+      "id": "RPG_H_SORP_ko",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94552,
+      "title": "Archsorcerer ko",
+      "prompt": "an archsorcerer in a tall purple wizard hat and purple robes covered in stars, holding a crystal staff, cute classic JRPG chibi proportions with a large head and small body, lying collapsed on the ground knocked out, side view"
+    },
+    {
+      "id": "RPG_H_SORP_walk_down",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94552,
+      "title": "Archsorcerer walk_down",
+      "prompt": "an archsorcerer in a tall purple wizard hat and purple robes covered in stars, holding a crystal staff, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, mid-step walking pose"
+    },
+    {
+      "id": "RPG_H_SORP_walk_down2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94552,
+      "title": "Archsorcerer walk_down2",
+      "prompt": "an archsorcerer in a tall purple wizard hat and purple robes covered in stars, holding a crystal staff, cute classic JRPG chibi proportions with a large head and small body, front view facing the viewer, the other foot forward mid-step"
+    },
+    {
+      "id": "RPG_H_SORP_walk_up",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94552,
+      "title": "Archsorcerer walk_up",
+      "prompt": "an archsorcerer in a tall purple wizard hat and purple robes covered in stars, holding a crystal staff, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, mid-step"
+    },
+    {
+      "id": "RPG_H_SORP_walk_up2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94552,
+      "title": "Archsorcerer walk_up2",
+      "prompt": "an archsorcerer in a tall purple wizard hat and purple robes covered in stars, holding a crystal staff, cute classic JRPG chibi proportions with a large head and small body, back view walking away from the viewer, the other foot forward"
+    },
+    {
+      "id": "RPG_H_SORP_walk_side",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94552,
+      "title": "Archsorcerer walk_side",
+      "prompt": "an archsorcerer in a tall purple wizard hat and purple robes covered in stars, holding a crystal staff, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, mid-step"
+    },
+    {
+      "id": "RPG_H_SORP_walk_side2",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94552,
+      "title": "Archsorcerer walk_side2",
+      "prompt": "an archsorcerer in a tall purple wizard hat and purple robes covered in stars, holding a crystal staff, cute classic JRPG chibi proportions with a large head and small body, side view walking to the left, legs together"
+    }
+  ]
+}

@@ -1,0 +1,2694 @@
+{
+  "batch": "rpg_monsters",
+  "note": "Nov 29 2026 (Sean): Legend RPG HD-2D art. Monster frames idle/attack/cast/hit; heroes + KO + walk; same seed per character.",
+  "jobs": [
+    {
+      "id": "RPG_M_gob_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91037,
+      "title": "Gobbler idle",
+      "prompt": "a small green-skinned goblin with pointed ears, crude leather scraps and a wooden club, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_gob_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91037,
+      "title": "Gobbler attack",
+      "prompt": "a small green-skinned goblin with pointed ears, crude leather scraps and a wooden club, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_gob_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91037,
+      "title": "Gobbler cast",
+      "prompt": "a small green-skinned goblin with pointed ears, crude leather scraps and a wooden club, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_gob_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91037,
+      "title": "Gobbler hit",
+      "prompt": "a small green-skinned goblin with pointed ears, crude leather scraps and a wooden club, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_slm_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91074,
+      "title": "Mire Slime idle",
+      "prompt": "a round translucent green slime blob monster with two beady eyes, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_slm_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91074,
+      "title": "Mire Slime attack",
+      "prompt": "a round translucent green slime blob monster with two beady eyes, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_slm_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91074,
+      "title": "Mire Slime cast",
+      "prompt": "a round translucent green slime blob monster with two beady eyes, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_slm_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91074,
+      "title": "Mire Slime hit",
+      "prompt": "a round translucent green slime blob monster with two beady eyes, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_pup_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91111,
+      "title": "Wild Pup idle",
+      "prompt": "a scrappy brown wild dog pup with bared fangs, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_pup_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91111,
+      "title": "Wild Pup attack",
+      "prompt": "a scrappy brown wild dog pup with bared fangs, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_pup_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91111,
+      "title": "Wild Pup cast",
+      "prompt": "a scrappy brown wild dog pup with bared fangs, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_pup_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91111,
+      "title": "Wild Pup hit",
+      "prompt": "a scrappy brown wild dog pup with bared fangs, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_bat_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91148,
+      "title": "Cave Bat idle",
+      "prompt": "a purple cave bat with wide leathery wings and glowing eyes, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_bat_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91148,
+      "title": "Cave Bat attack",
+      "prompt": "a purple cave bat with wide leathery wings and glowing eyes, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_bat_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91148,
+      "title": "Cave Bat cast",
+      "prompt": "a purple cave bat with wide leathery wings and glowing eyes, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_bat_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91148,
+      "title": "Cave Bat hit",
+      "prompt": "a purple cave bat with wide leathery wings and glowing eyes, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_ggob_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91185,
+      "title": "Grey Goblin idle",
+      "prompt": "a grey-skinned goblin brute with a rusty iron helmet and a jagged knife, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_ggob_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91185,
+      "title": "Grey Goblin attack",
+      "prompt": "a grey-skinned goblin brute with a rusty iron helmet and a jagged knife, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_ggob_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91185,
+      "title": "Grey Goblin cast",
+      "prompt": "a grey-skinned goblin brute with a rusty iron helmet and a jagged knife, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_ggob_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91185,
+      "title": "Grey Goblin hit",
+      "prompt": "a grey-skinned goblin brute with a rusty iron helmet and a jagged knife, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_skel_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91222,
+      "title": "Bonewalker idle",
+      "prompt": "a skeleton warrior in rotting rags holding a chipped sword, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_skel_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91222,
+      "title": "Bonewalker attack",
+      "prompt": "a skeleton warrior in rotting rags holding a chipped sword, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_skel_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91222,
+      "title": "Bonewalker cast",
+      "prompt": "a skeleton warrior in rotting rags holding a chipped sword, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_skel_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91222,
+      "title": "Bonewalker hit",
+      "prompt": "a skeleton warrior in rotting rags holding a chipped sword, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_brig_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91259,
+      "title": "Brigand idle",
+      "prompt": "a human brigand bandit with a red bandana, black vest and a cutlass, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_brig_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91259,
+      "title": "Brigand attack",
+      "prompt": "a human brigand bandit with a red bandana, black vest and a cutlass, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_brig_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91259,
+      "title": "Brigand cast",
+      "prompt": "a human brigand bandit with a red bandana, black vest and a cutlass, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_brig_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91259,
+      "title": "Brigand hit",
+      "prompt": "a human brigand bandit with a red bandana, black vest and a cutlass, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_twolf_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91296,
+      "title": "Thorn Wolf idle",
+      "prompt": "an olive-green wolf with thorny bramble spines along its back, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_twolf_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91296,
+      "title": "Thorn Wolf attack",
+      "prompt": "an olive-green wolf with thorny bramble spines along its back, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_twolf_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91296,
+      "title": "Thorn Wolf cast",
+      "prompt": "an olive-green wolf with thorny bramble spines along its back, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_twolf_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91296,
+      "title": "Thorn Wolf hit",
+      "prompt": "an olive-green wolf with thorny bramble spines along its back, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_hornet_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91333,
+      "title": "Hornet idle",
+      "prompt": "a giant yellow and black hornet with a long stinger, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_hornet_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91333,
+      "title": "Hornet attack",
+      "prompt": "a giant yellow and black hornet with a long stinger, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_hornet_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91333,
+      "title": "Hornet cast",
+      "prompt": "a giant yellow and black hornet with a long stinger, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_hornet_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91333,
+      "title": "Hornet hit",
+      "prompt": "a giant yellow and black hornet with a long stinger, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_viper_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91370,
+      "title": "Viper idle",
+      "prompt": "a coiled green viper snake with red eyes, ready to strike, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_viper_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91370,
+      "title": "Viper attack",
+      "prompt": "a coiled green viper snake with red eyes, ready to strike, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_viper_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91370,
+      "title": "Viper cast",
+      "prompt": "a coiled green viper snake with red eyes, ready to strike, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_viper_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91370,
+      "title": "Viper hit",
+      "prompt": "a coiled green viper snake with red eyes, ready to strike, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_crab_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91407,
+      "title": "Reef Crab idle",
+      "prompt": "a giant orange reef crab with huge pincers, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_crab_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91407,
+      "title": "Reef Crab attack",
+      "prompt": "a giant orange reef crab with huge pincers, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_crab_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91407,
+      "title": "Reef Crab cast",
+      "prompt": "a giant orange reef crab with huge pincers, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_crab_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91407,
+      "title": "Reef Crab hit",
+      "prompt": "a giant orange reef crab with huge pincers, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_serp_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91444,
+      "title": "Sea Serpent idle",
+      "prompt": "a blue sea serpent rising out of water with a frilled head, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_serp_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91444,
+      "title": "Sea Serpent attack",
+      "prompt": "a blue sea serpent rising out of water with a frilled head, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_serp_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91444,
+      "title": "Sea Serpent cast",
+      "prompt": "a blue sea serpent rising out of water with a frilled head, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_serp_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91444,
+      "title": "Sea Serpent hit",
+      "prompt": "a blue sea serpent rising out of water with a frilled head, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_brine_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91481,
+      "title": "Brinekin idle",
+      "prompt": "a teal fish-man warrior with webbed hands, gills and a coral spear, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_brine_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91481,
+      "title": "Brinekin attack",
+      "prompt": "a teal fish-man warrior with webbed hands, gills and a coral spear, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_brine_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91481,
+      "title": "Brinekin cast",
+      "prompt": "a teal fish-man warrior with webbed hands, gills and a coral spear, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_brine_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91481,
+      "title": "Brinekin hit",
+      "prompt": "a teal fish-man warrior with webbed hands, gills and a coral spear, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_fin_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91518,
+      "title": "Razorfin idle",
+      "prompt": "a grey razor-finned sea serpent with saw-like fins, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_fin_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91518,
+      "title": "Razorfin attack",
+      "prompt": "a grey razor-finned sea serpent with saw-like fins, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_fin_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91518,
+      "title": "Razorfin cast",
+      "prompt": "a grey razor-finned sea serpent with saw-like fins, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_fin_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91518,
+      "title": "Razorfin hit",
+      "prompt": "a grey razor-finned sea serpent with saw-like fins, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_sap_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91555,
+      "title": "Thornling idle",
+      "prompt": "a small walking thorn bush plant monster with a pink flower head, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_sap_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91555,
+      "title": "Thornling attack",
+      "prompt": "a small walking thorn bush plant monster with a pink flower head, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_sap_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91555,
+      "title": "Thornling cast",
+      "prompt": "a small walking thorn bush plant monster with a pink flower head, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_sap_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91555,
+      "title": "Thornling hit",
+      "prompt": "a small walking thorn bush plant monster with a pink flower head, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_ogre_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91592,
+      "title": "Ogre idle",
+      "prompt": "a hulking tan ogre with a wooden club and a loincloth, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_ogre_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91592,
+      "title": "Ogre attack",
+      "prompt": "a hulking tan ogre with a wooden club and a loincloth, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_ogre_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91592,
+      "title": "Ogre cast",
+      "prompt": "a hulking tan ogre with a wooden club and a loincloth, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_ogre_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91592,
+      "title": "Ogre hit",
+      "prompt": "a hulking tan ogre with a wooden club and a loincloth, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_dusk_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91629,
+      "title": "Duskhound idle",
+      "prompt": "a shadowy violet hound wreathed in dusk mist, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_dusk_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91629,
+      "title": "Duskhound attack",
+      "prompt": "a shadowy violet hound wreathed in dusk mist, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_dusk_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91629,
+      "title": "Duskhound cast",
+      "prompt": "a shadowy violet hound wreathed in dusk mist, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_dusk_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91629,
+      "title": "Duskhound hit",
+      "prompt": "a shadowy violet hound wreathed in dusk mist, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_toad_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91666,
+      "title": "Bog Toad idle",
+      "prompt": "a fat warty swamp toad monster with a dripping mouth, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_toad_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91666,
+      "title": "Bog Toad attack",
+      "prompt": "a fat warty swamp toad monster with a dripping mouth, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_toad_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91666,
+      "title": "Bog Toad cast",
+      "prompt": "a fat warty swamp toad monster with a dripping mouth, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_toad_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91666,
+      "title": "Bog Toad hit",
+      "prompt": "a fat warty swamp toad monster with a dripping mouth, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_ghoul_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91703,
+      "title": "Ghoul idle",
+      "prompt": "a pale green ghoul undead with long claws and hollow eyes, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_ghoul_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91703,
+      "title": "Ghoul attack",
+      "prompt": "a pale green ghoul undead with long claws and hollow eyes, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_ghoul_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91703,
+      "title": "Ghoul cast",
+      "prompt": "a pale green ghoul undead with long claws and hollow eyes, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_ghoul_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91703,
+      "title": "Ghoul hit",
+      "prompt": "a pale green ghoul undead with long claws and hollow eyes, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_lurk_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91740,
+      "title": "Bog Lurker idle",
+      "prompt": "a purple poisonous swamp slime lurking with bubbles, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_lurk_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91740,
+      "title": "Bog Lurker attack",
+      "prompt": "a purple poisonous swamp slime lurking with bubbles, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_lurk_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91740,
+      "title": "Bog Lurker cast",
+      "prompt": "a purple poisonous swamp slime lurking with bubbles, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_lurk_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91740,
+      "title": "Bog Lurker hit",
+      "prompt": "a purple poisonous swamp slime lurking with bubbles, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_gghoul_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91777,
+      "title": "Grave Ghoul idle",
+      "prompt": "a lilac grave ghoul in a tattered burial shroud, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_gghoul_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91777,
+      "title": "Grave Ghoul attack",
+      "prompt": "a lilac grave ghoul in a tattered burial shroud, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_gghoul_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91777,
+      "title": "Grave Ghoul cast",
+      "prompt": "a lilac grave ghoul in a tattered burial shroud, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_gghoul_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91777,
+      "title": "Grave Ghoul hit",
+      "prompt": "a lilac grave ghoul in a tattered burial shroud, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_crawl_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91814,
+      "title": "Crawler idle",
+      "prompt": "a pale giant centipede crawler with many legs and mandibles, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_crawl_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91814,
+      "title": "Crawler attack",
+      "prompt": "a pale giant centipede crawler with many legs and mandibles, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_crawl_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91814,
+      "title": "Crawler cast",
+      "prompt": "a pale giant centipede crawler with many legs and mandibles, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_crawl_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91814,
+      "title": "Crawler hit",
+      "prompt": "a pale giant centipede crawler with many legs and mandibles, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_wraith_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91851,
+      "title": "Marsh Wraith idle",
+      "prompt": "a ghostly green marsh wraith with trailing wisps and a hood, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_wraith_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91851,
+      "title": "Marsh Wraith attack",
+      "prompt": "a ghostly green marsh wraith with trailing wisps and a hood, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_wraith_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91851,
+      "title": "Marsh Wraith cast",
+      "prompt": "a ghostly green marsh wraith with trailing wisps and a hood, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_wraith_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91851,
+      "title": "Marsh Wraith hit",
+      "prompt": "a ghostly green marsh wraith with trailing wisps and a hood, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_bog_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91888,
+      "title": "Bog Horror idle",
+      "prompt": "a towering swamp horror made of mud, reeds and roots, wearing a crown of reeds, glowing yellow-green eyes, facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_bog_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91888,
+      "title": "Bog Horror attack",
+      "prompt": "a towering swamp horror made of mud, reeds and roots, wearing a crown of reeds, glowing yellow-green eyes, facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_bog_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91888,
+      "title": "Bog Horror cast",
+      "prompt": "a towering swamp horror made of mud, reeds and roots, wearing a crown of reeds, glowing yellow-green eyes, facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_bog_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91888,
+      "title": "Bog Horror hit",
+      "prompt": "a towering swamp horror made of mud, reeds and roots, wearing a crown of reeds, glowing yellow-green eyes, facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_archer_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91925,
+      "title": "Dark Archer idle",
+      "prompt": "a hooded dark elf archer in midnight blue cloak with a longbow, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_archer_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91925,
+      "title": "Dark Archer attack",
+      "prompt": "a hooded dark elf archer in midnight blue cloak with a longbow, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_archer_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91925,
+      "title": "Dark Archer cast",
+      "prompt": "a hooded dark elf archer in midnight blue cloak with a longbow, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_archer_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91925,
+      "title": "Dark Archer hit",
+      "prompt": "a hooded dark elf archer in midnight blue cloak with a longbow, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_garg_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91962,
+      "title": "Gargoyle idle",
+      "prompt": "a grey stone gargoyle with bat wings and horns, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_garg_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91962,
+      "title": "Gargoyle attack",
+      "prompt": "a grey stone gargoyle with bat wings and horns, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_garg_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91962,
+      "title": "Gargoyle cast",
+      "prompt": "a grey stone gargoyle with bat wings and horns, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_garg_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91962,
+      "title": "Gargoyle hit",
+      "prompt": "a grey stone gargoyle with bat wings and horns, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_vaelis_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91999,
+      "title": "Vaelis, Dark Elf idle",
+      "prompt": "a regal dark elf sorcerer-king in violet robes and a thin gold circlet, crackling with magic, facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_vaelis_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91999,
+      "title": "Vaelis, Dark Elf attack",
+      "prompt": "a regal dark elf sorcerer-king in violet robes and a thin gold circlet, crackling with magic, facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_vaelis_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91999,
+      "title": "Vaelis, Dark Elf cast",
+      "prompt": "a regal dark elf sorcerer-king in violet robes and a thin gold circlet, crackling with magic, facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_vaelis_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 91999,
+      "title": "Vaelis, Dark Elf hit",
+      "prompt": "a regal dark elf sorcerer-king in violet robes and a thin gold circlet, crackling with magic, facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_rlizard_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92036,
+      "title": "Rock Lizard idle",
+      "prompt": "a grey-brown rock lizard with a craggy stone hide, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_rlizard_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92036,
+      "title": "Rock Lizard attack",
+      "prompt": "a grey-brown rock lizard with a craggy stone hide, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_rlizard_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92036,
+      "title": "Rock Lizard cast",
+      "prompt": "a grey-brown rock lizard with a craggy stone hide, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_rlizard_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92036,
+      "title": "Rock Lizard hit",
+      "prompt": "a grey-brown rock lizard with a craggy stone hide, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_hogre_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92073,
+      "title": "Hill Ogre idle",
+      "prompt": "a reddish-brown hill ogre with a spiked club and fur pelts, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_hogre_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92073,
+      "title": "Hill Ogre attack",
+      "prompt": "a reddish-brown hill ogre with a spiked club and fur pelts, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_hogre_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92073,
+      "title": "Hill Ogre cast",
+      "prompt": "a reddish-brown hill ogre with a spiked club and fur pelts, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_hogre_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92073,
+      "title": "Hill Ogre hit",
+      "prompt": "a reddish-brown hill ogre with a spiked club and fur pelts, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_rgolem_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92110,
+      "title": "Rubble Golem idle",
+      "prompt": "a lumbering golem made of rubble and boulders, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_rgolem_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92110,
+      "title": "Rubble Golem attack",
+      "prompt": "a lumbering golem made of rubble and boulders, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_rgolem_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92110,
+      "title": "Rubble Golem cast",
+      "prompt": "a lumbering golem made of rubble and boulders, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_rgolem_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92110,
+      "title": "Rubble Golem hit",
+      "prompt": "a lumbering golem made of rubble and boulders, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_petr_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92147,
+      "title": "Petrifier idle",
+      "prompt": "a green serpent-woman gorgon-like creature with a petrifying golden gaze (no nudity, armored scales), facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_petr_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92147,
+      "title": "Petrifier attack",
+      "prompt": "a green serpent-woman gorgon-like creature with a petrifying golden gaze (no nudity, armored scales), facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_petr_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92147,
+      "title": "Petrifier cast",
+      "prompt": "a green serpent-woman gorgon-like creature with a petrifying golden gaze (no nudity, armored scales), facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_petr_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92147,
+      "title": "Petrifier hit",
+      "prompt": "a green serpent-woman gorgon-like creature with a petrifying golden gaze (no nudity, armored scales), facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_mummy_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92184,
+      "title": "Mummy idle",
+      "prompt": "a bandaged mummy shambling with outstretched arms, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_mummy_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92184,
+      "title": "Mummy attack",
+      "prompt": "a bandaged mummy shambling with outstretched arms, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_mummy_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92184,
+      "title": "Mummy cast",
+      "prompt": "a bandaged mummy shambling with outstretched arms, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_mummy_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92184,
+      "title": "Mummy hit",
+      "prompt": "a bandaged mummy shambling with outstretched arms, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_wyvern_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92221,
+      "title": "Wyvern idle",
+      "prompt": "a green two-legged wyvern dragon with leathery wings, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_wyvern_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92221,
+      "title": "Wyvern attack",
+      "prompt": "a green two-legged wyvern dragon with leathery wings, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_wyvern_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92221,
+      "title": "Wyvern cast",
+      "prompt": "a green two-legged wyvern dragon with leathery wings, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_wyvern_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92221,
+      "title": "Wyvern hit",
+      "prompt": "a green two-legged wyvern dragon with leathery wings, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_eelem_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92258,
+      "title": "Earth Elemental idle",
+      "prompt": "an earth elemental made of brown rock and soil with glowing amber cracks, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_eelem_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92258,
+      "title": "Earth Elemental attack",
+      "prompt": "an earth elemental made of brown rock and soil with glowing amber cracks, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_eelem_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92258,
+      "title": "Earth Elemental cast",
+      "prompt": "an earth elemental made of brown rock and soil with glowing amber cracks, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_eelem_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92258,
+      "title": "Earth Elemental hit",
+      "prompt": "an earth elemental made of brown rock and soil with glowing amber cracks, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_worm_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92295,
+      "title": "Cave Worm idle",
+      "prompt": "a giant pink-brown cave worm with a ring of teeth, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_worm_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92295,
+      "title": "Cave Worm attack",
+      "prompt": "a giant pink-brown cave worm with a ring of teeth, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_worm_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92295,
+      "title": "Cave Worm cast",
+      "prompt": "a giant pink-brown cave worm with a ring of teeth, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_worm_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92295,
+      "title": "Cave Worm hit",
+      "prompt": "a giant pink-brown cave worm with a ring of teeth, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_basil_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92332,
+      "title": "Basilisk idle",
+      "prompt": "an olive green basilisk lizard with a crest and red eyes, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_basil_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92332,
+      "title": "Basilisk attack",
+      "prompt": "an olive green basilisk lizard with a crest and red eyes, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_basil_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92332,
+      "title": "Basilisk cast",
+      "prompt": "an olive green basilisk lizard with a crest and red eyes, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_basil_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92332,
+      "title": "Basilisk hit",
+      "prompt": "an olive green basilisk lizard with a crest and red eyes, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_shade_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92369,
+      "title": "Shade idle",
+      "prompt": "a dark grey shade spirit with long ghostly arms, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_shade_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92369,
+      "title": "Shade attack",
+      "prompt": "a dark grey shade spirit with long ghostly arms, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_shade_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92369,
+      "title": "Shade cast",
+      "prompt": "a dark grey shade spirit with long ghostly arms, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_shade_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92369,
+      "title": "Shade hit",
+      "prompt": "a dark grey shade spirit with long ghostly arms, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_ogrem_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92406,
+      "title": "Ogre Mage idle",
+      "prompt": "a purple-skinned ogre mage in robes holding a staff topped with a skull, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_ogrem_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92406,
+      "title": "Ogre Mage attack",
+      "prompt": "a purple-skinned ogre mage in robes holding a staff topped with a skull, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_ogrem_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92406,
+      "title": "Ogre Mage cast",
+      "prompt": "a purple-skinned ogre mage in robes holding a staff topped with a skull, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_ogrem_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92406,
+      "title": "Ogre Mage hit",
+      "prompt": "a purple-skinned ogre mage in robes holding a staff topped with a skull, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_baron_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92443,
+      "title": "Night Baron idle",
+      "prompt": "an elegant vampire lord in a black and crimson high-collared cape, pale skin, red eyes, facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_baron_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92443,
+      "title": "Night Baron attack",
+      "prompt": "an elegant vampire lord in a black and crimson high-collared cape, pale skin, red eyes, facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_baron_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92443,
+      "title": "Night Baron cast",
+      "prompt": "an elegant vampire lord in a black and crimson high-collared cape, pale skin, red eyes, facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_baron_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92443,
+      "title": "Night Baron hit",
+      "prompt": "an elegant vampire lord in a black and crimson high-collared cape, pale skin, red eyes, facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_morthis_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92480,
+      "title": "Morthis, Fiend of Earth idle",
+      "prompt": "a lich sorcerer, a crowned skeleton in rotting green and gold robes holding a gnarled staff, Fiend of Earth, dark earthy aura, facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_morthis_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92480,
+      "title": "Morthis, Fiend of Earth attack",
+      "prompt": "a lich sorcerer, a crowned skeleton in rotting green and gold robes holding a gnarled staff, Fiend of Earth, dark earthy aura, facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_morthis_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92480,
+      "title": "Morthis, Fiend of Earth cast",
+      "prompt": "a lich sorcerer, a crowned skeleton in rotting green and gold robes holding a gnarled staff, Fiend of Earth, dark earthy aura, facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_morthis_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92480,
+      "title": "Morthis, Fiend of Earth hit",
+      "prompt": "a lich sorcerer, a crowned skeleton in rotting green and gold robes holding a gnarled staff, Fiend of Earth, dark earthy aura, facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_saber_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92517,
+      "title": "Sabercat idle",
+      "prompt": "a yellow sabertooth great cat with long fangs, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_saber_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92517,
+      "title": "Sabercat attack",
+      "prompt": "a yellow sabertooth great cat with long fangs, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_saber_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92517,
+      "title": "Sabercat cast",
+      "prompt": "a yellow sabertooth great cat with long fangs, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_saber_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92517,
+      "title": "Sabercat hit",
+      "prompt": "a yellow sabertooth great cat with long fangs, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_troll_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92554,
+      "title": "Troll idle",
+      "prompt": "a green regenerating troll with long arms and tusks, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_troll_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92554,
+      "title": "Troll attack",
+      "prompt": "a green regenerating troll with long arms and tusks, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_troll_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92554,
+      "title": "Troll cast",
+      "prompt": "a green regenerating troll with long arms and tusks, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_troll_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92554,
+      "title": "Troll hit",
+      "prompt": "a green regenerating troll with long arms and tusks, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_mant_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92591,
+      "title": "Manticore idle",
+      "prompt": "a manticore with a lion body, bat wings and a scorpion tail, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_mant_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92591,
+      "title": "Manticore attack",
+      "prompt": "a manticore with a lion body, bat wings and a scorpion tail, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_mant_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92591,
+      "title": "Manticore cast",
+      "prompt": "a manticore with a lion body, bat wings and a scorpion tail, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_mant_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92591,
+      "title": "Manticore hit",
+      "prompt": "a manticore with a lion body, bat wings and a scorpion tail, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_snap_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92628,
+      "title": "Snapjaw idle",
+      "prompt": "a teal giant snapping river crab, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_snap_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92628,
+      "title": "Snapjaw attack",
+      "prompt": "a teal giant snapping river crab, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_snap_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92628,
+      "title": "Snapjaw cast",
+      "prompt": "a teal giant snapping river crab, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_snap_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92628,
+      "title": "Snapjaw hit",
+      "prompt": "a teal giant snapping river crab, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_naga_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92665,
+      "title": "River Naga idle",
+      "prompt": "a blue river naga serpent-woman warrior with a trident (armored, no nudity), facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_naga_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92665,
+      "title": "River Naga attack",
+      "prompt": "a blue river naga serpent-woman warrior with a trident (armored, no nudity), facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_naga_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92665,
+      "title": "River Naga cast",
+      "prompt": "a blue river naga serpent-woman warrior with a trident (armored, no nudity), facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_naga_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92665,
+      "title": "River Naga hit",
+      "prompt": "a blue river naga serpent-woman warrior with a trident (armored, no nudity), facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_flizard_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92702,
+      "title": "Fire Lizard idle",
+      "prompt": "a red fire salamander lizard with flames along its back, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_flizard_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92702,
+      "title": "Fire Lizard attack",
+      "prompt": "a red fire salamander lizard with flames along its back, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_flizard_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92702,
+      "title": "Fire Lizard cast",
+      "prompt": "a red fire salamander lizard with flames along its back, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_flizard_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92702,
+      "title": "Fire Lizard hit",
+      "prompt": "a red fire salamander lizard with flames along its back, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_hhound_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92739,
+      "title": "Hellhound idle",
+      "prompt": "a red hellhound with burning mane and smoking jaws, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_hhound_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92739,
+      "title": "Hellhound attack",
+      "prompt": "a red hellhound with burning mane and smoking jaws, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_hhound_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92739,
+      "title": "Hellhound cast",
+      "prompt": "a red hellhound with burning mane and smoking jaws, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_hhound_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92739,
+      "title": "Hellhound hit",
+      "prompt": "a red hellhound with burning mane and smoking jaws, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_mgolem_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92776,
+      "title": "Magma Golem idle",
+      "prompt": "a golem of cooling black rock with glowing orange magma seams, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_mgolem_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92776,
+      "title": "Magma Golem attack",
+      "prompt": "a golem of cooling black rock with glowing orange magma seams, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_mgolem_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92776,
+      "title": "Magma Golem cast",
+      "prompt": "a golem of cooling black rock with glowing orange magma seams, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_mgolem_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92776,
+      "title": "Magma Golem hit",
+      "prompt": "a golem of cooling black rock with glowing orange magma seams, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_felem_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92813,
+      "title": "Fire Elemental idle",
+      "prompt": "a fire elemental, a living pillar of orange flame with a fierce face, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_felem_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92813,
+      "title": "Fire Elemental attack",
+      "prompt": "a fire elemental, a living pillar of orange flame with a fierce face, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_felem_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92813,
+      "title": "Fire Elemental cast",
+      "prompt": "a fire elemental, a living pillar of orange flame with a fierce face, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_felem_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92813,
+      "title": "Fire Elemental hit",
+      "prompt": "a fire elemental, a living pillar of orange flame with a fierce face, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_rwyrm_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92850,
+      "title": "Red Wyrm idle",
+      "prompt": "a huge red dragon wyrm with curling horns breathing smoke, facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_rwyrm_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92850,
+      "title": "Red Wyrm attack",
+      "prompt": "a huge red dragon wyrm with curling horns breathing smoke, facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_rwyrm_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92850,
+      "title": "Red Wyrm cast",
+      "prompt": "a huge red dragon wyrm with curling horns breathing smoke, facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_rwyrm_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92850,
+      "title": "Red Wyrm hit",
+      "prompt": "a huge red dragon wyrm with curling horns breathing smoke, facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_pyrrha_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92887,
+      "title": "Pyrrha, Fiend of Fire idle",
+      "prompt": "a six-armed serpent-bodied fire demoness wielding six blades, wreathed in flame, Fiend of Fire (armored, no nudity), facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_pyrrha_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92887,
+      "title": "Pyrrha, Fiend of Fire attack",
+      "prompt": "a six-armed serpent-bodied fire demoness wielding six blades, wreathed in flame, Fiend of Fire (armored, no nudity), facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_pyrrha_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92887,
+      "title": "Pyrrha, Fiend of Fire cast",
+      "prompt": "a six-armed serpent-bodied fire demoness wielding six blades, wreathed in flame, Fiend of Fire (armored, no nudity), facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_pyrrha_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92887,
+      "title": "Pyrrha, Fiend of Fire hit",
+      "prompt": "a six-armed serpent-bodied fire demoness wielding six blades, wreathed in flame, Fiend of Fire (armored, no nudity), facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_fwolf_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92924,
+      "title": "Frost Wolf idle",
+      "prompt": "a white and ice-blue frost wolf with frozen breath, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_fwolf_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92924,
+      "title": "Frost Wolf attack",
+      "prompt": "a white and ice-blue frost wolf with frozen breath, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_fwolf_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92924,
+      "title": "Frost Wolf cast",
+      "prompt": "a white and ice-blue frost wolf with frozen breath, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_fwolf_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92924,
+      "title": "Frost Wolf hit",
+      "prompt": "a white and ice-blue frost wolf with frozen breath, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_igolem_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92961,
+      "title": "Ice Golem idle",
+      "prompt": "a golem carved of pale blue ice crystals, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_igolem_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92961,
+      "title": "Ice Golem attack",
+      "prompt": "a golem carved of pale blue ice crystals, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_igolem_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92961,
+      "title": "Ice Golem cast",
+      "prompt": "a golem carved of pale blue ice crystals, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_igolem_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92961,
+      "title": "Ice Golem hit",
+      "prompt": "a golem carved of pale blue ice crystals, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_fwraith_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92998,
+      "title": "Frost Wraith idle",
+      "prompt": "a pale icy wraith with a frost-covered cloak, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_fwraith_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92998,
+      "title": "Frost Wraith attack",
+      "prompt": "a pale icy wraith with a frost-covered cloak, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_fwraith_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92998,
+      "title": "Frost Wraith cast",
+      "prompt": "a pale icy wraith with a frost-covered cloak, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_fwraith_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 92998,
+      "title": "Frost Wraith hit",
+      "prompt": "a pale icy wraith with a frost-covered cloak, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_geye_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93035,
+      "title": "Glacial Eye idle",
+      "prompt": "a giant floating eyeball encased in ice with frozen tendrils, facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_geye_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93035,
+      "title": "Glacial Eye attack",
+      "prompt": "a giant floating eyeball encased in ice with frozen tendrils, facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_geye_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93035,
+      "title": "Glacial Eye cast",
+      "prompt": "a giant floating eyeball encased in ice with frozen tendrils, facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_geye_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93035,
+      "title": "Glacial Eye hit",
+      "prompt": "a giant floating eyeball encased in ice with frozen tendrils, facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_sworm_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93072,
+      "title": "Sand Worm idle",
+      "prompt": "a huge tan desert sandworm bursting out of the sand, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_sworm_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93072,
+      "title": "Sand Worm attack",
+      "prompt": "a huge tan desert sandworm bursting out of the sand, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_sworm_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93072,
+      "title": "Sand Worm cast",
+      "prompt": "a huge tan desert sandworm bursting out of the sand, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_sworm_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93072,
+      "title": "Sand Worm hit",
+      "prompt": "a huge tan desert sandworm bursting out of the sand, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_scorp_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93109,
+      "title": "Scorpion idle",
+      "prompt": "a giant copper-red desert scorpion, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_scorp_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93109,
+      "title": "Scorpion attack",
+      "prompt": "a giant copper-red desert scorpion, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_scorp_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93109,
+      "title": "Scorpion cast",
+      "prompt": "a giant copper-red desert scorpion, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_scorp_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93109,
+      "title": "Scorpion hit",
+      "prompt": "a giant copper-red desert scorpion, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_sknight_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93146,
+      "title": "Spire Knight idle",
+      "prompt": "a silver armored spectral knight with a tower shield, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_sknight_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93146,
+      "title": "Spire Knight attack",
+      "prompt": "a silver armored spectral knight with a tower shield, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_sknight_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93146,
+      "title": "Spire Knight cast",
+      "prompt": "a silver armored spectral knight with a tower shield, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_sknight_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93146,
+      "title": "Spire Knight hit",
+      "prompt": "a silver armored spectral knight with a tower shield, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_drake_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93183,
+      "title": "Rotted Drake idle",
+      "prompt": "a rotting undead dragon with exposed bones and tattered wings, facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_drake_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93183,
+      "title": "Rotted Drake attack",
+      "prompt": "a rotting undead dragon with exposed bones and tattered wings, facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_drake_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93183,
+      "title": "Rotted Drake cast",
+      "prompt": "a rotting undead dragon with exposed bones and tattered wings, facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_drake_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93183,
+      "title": "Rotted Drake hit",
+      "prompt": "a rotting undead dragon with exposed bones and tattered wings, facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_rzomb_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93220,
+      "title": "Grave Drake idle",
+      "prompt": "a grey-green zombie drake, decayed and skeletal, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_rzomb_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93220,
+      "title": "Grave Drake attack",
+      "prompt": "a grey-green zombie drake, decayed and skeletal, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_rzomb_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93220,
+      "title": "Grave Drake cast",
+      "prompt": "a grey-green zombie drake, decayed and skeletal, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_rzomb_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93220,
+      "title": "Grave Drake hit",
+      "prompt": "a grey-green zombie drake, decayed and skeletal, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_fogre_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93257,
+      "title": "Frost Ogre idle",
+      "prompt": "a white-furred frost ogre with an ice club, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_fogre_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93257,
+      "title": "Frost Ogre attack",
+      "prompt": "a white-furred frost ogre with an ice club, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_fogre_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93257,
+      "title": "Frost Ogre cast",
+      "prompt": "a white-furred frost ogre with an ice club, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_fogre_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93257,
+      "title": "Frost Ogre hit",
+      "prompt": "a white-furred frost ogre with an ice club, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_griff_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93294,
+      "title": "Griffon idle",
+      "prompt": "a golden griffon with eagle head and lion body, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_griff_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93294,
+      "title": "Griffon attack",
+      "prompt": "a golden griffon with eagle head and lion body, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_griff_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93294,
+      "title": "Griffon cast",
+      "prompt": "a golden griffon with eagle head and lion body, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_griff_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93294,
+      "title": "Griffon hit",
+      "prompt": "a golden griffon with eagle head and lion body, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_bear_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93331,
+      "title": "Dire Bear idle",
+      "prompt": "a huge dark brown dire bear rearing up, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_bear_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93331,
+      "title": "Dire Bear attack",
+      "prompt": "a huge dark brown dire bear rearing up, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_bear_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93331,
+      "title": "Dire Bear cast",
+      "prompt": "a huge dark brown dire bear rearing up, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_bear_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93331,
+      "title": "Dire Bear hit",
+      "prompt": "a huge dark brown dire bear rearing up, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_deep_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93368,
+      "title": "Deepkin idle",
+      "prompt": "a deep sea fish-man in blue scaled armor with a golden trident, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_deep_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93368,
+      "title": "Deepkin attack",
+      "prompt": "a deep sea fish-man in blue scaled armor with a golden trident, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_deep_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93368,
+      "title": "Deepkin cast",
+      "prompt": "a deep sea fish-man in blue scaled armor with a golden trident, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_deep_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93368,
+      "title": "Deepkin hit",
+      "prompt": "a deep sea fish-man in blue scaled armor with a golden trident, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_welem_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93405,
+      "title": "Water Elemental idle",
+      "prompt": "a water elemental, a swirling humanoid wave with glowing eyes, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_welem_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93405,
+      "title": "Water Elemental attack",
+      "prompt": "a water elemental, a swirling humanoid wave with glowing eyes, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_welem_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93405,
+      "title": "Water Elemental cast",
+      "prompt": "a water elemental, a swirling humanoid wave with glowing eyes, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_welem_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93405,
+      "title": "Water Elemental hit",
+      "prompt": "a water elemental, a swirling humanoid wave with glowing eyes, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_eel_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93442,
+      "title": "Giant Eel idle",
+      "prompt": "a giant grey-green electric eel, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_eel_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93442,
+      "title": "Giant Eel attack",
+      "prompt": "a giant grey-green electric eel, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_eel_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93442,
+      "title": "Giant Eel cast",
+      "prompt": "a giant grey-green electric eel, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_eel_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93442,
+      "title": "Giant Eel hit",
+      "prompt": "a giant grey-green electric eel, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_aeye_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93479,
+      "title": "Abyss Eye idle",
+      "prompt": "a dark blue floating abyssal eye with tentacles, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_aeye_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93479,
+      "title": "Abyss Eye attack",
+      "prompt": "a dark blue floating abyssal eye with tentacles, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_aeye_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93479,
+      "title": "Abyss Eye cast",
+      "prompt": "a dark blue floating abyssal eye with tentacles, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_aeye_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93479,
+      "title": "Abyss Eye hit",
+      "prompt": "a dark blue floating abyssal eye with tentacles, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_krovath_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93516,
+      "title": "Krovath, Fiend of Water idle",
+      "prompt": "a colossal blue kraken-crab sea monster with giant tentacles and armored claws, Fiend of Water, facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_krovath_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93516,
+      "title": "Krovath, Fiend of Water attack",
+      "prompt": "a colossal blue kraken-crab sea monster with giant tentacles and armored claws, Fiend of Water, facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_krovath_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93516,
+      "title": "Krovath, Fiend of Water cast",
+      "prompt": "a colossal blue kraken-crab sea monster with giant tentacles and armored claws, Fiend of Water, facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_krovath_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93516,
+      "title": "Krovath, Fiend of Water hit",
+      "prompt": "a colossal blue kraken-crab sea monster with giant tentacles and armored claws, Fiend of Water, facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_sentry_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93553,
+      "title": "Clockwork Sentry idle",
+      "prompt": "an ancient clockwork guardian robot of brass and steel with a single glowing eye, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_sentry_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93553,
+      "title": "Clockwork Sentry attack",
+      "prompt": "an ancient clockwork guardian robot of brass and steel with a single glowing eye, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_sentry_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93553,
+      "title": "Clockwork Sentry cast",
+      "prompt": "an ancient clockwork guardian robot of brass and steel with a single glowing eye, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_sentry_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93553,
+      "title": "Clockwork Sentry hit",
+      "prompt": "an ancient clockwork guardian robot of brass and steel with a single glowing eye, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_meye_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93590,
+      "title": "Mind Eater idle",
+      "prompt": "a purple floating brain-eye creature with psychic sparks, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_meye_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93590,
+      "title": "Mind Eater attack",
+      "prompt": "a purple floating brain-eye creature with psychic sparks, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_meye_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93590,
+      "title": "Mind Eater cast",
+      "prompt": "a purple floating brain-eye creature with psychic sparks, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_meye_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93590,
+      "title": "Mind Eater hit",
+      "prompt": "a purple floating brain-eye creature with psychic sparks, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_chim_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93627,
+      "title": "Chimera idle",
+      "prompt": "a chimera with lion, goat and dragon heads, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_chim_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93627,
+      "title": "Chimera attack",
+      "prompt": "a chimera with lion, goat and dragon heads, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_chim_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93627,
+      "title": "Chimera cast",
+      "prompt": "a chimera with lion, goat and dragon heads, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_chim_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93627,
+      "title": "Chimera hit",
+      "prompt": "a chimera with lion, goat and dragon heads, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_acol_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93664,
+      "title": "Lich Acolyte idle",
+      "prompt": "a hooded undead lich acolyte with glowing green hands, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_acol_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93664,
+      "title": "Lich Acolyte attack",
+      "prompt": "a hooded undead lich acolyte with glowing green hands, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_acol_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93664,
+      "title": "Lich Acolyte cast",
+      "prompt": "a hooded undead lich acolyte with glowing green hands, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_acol_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93664,
+      "title": "Lich Acolyte hit",
+      "prompt": "a hooded undead lich acolyte with glowing green hands, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_bwyrm_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93701,
+      "title": "Blue Wyrm idle",
+      "prompt": "a huge blue lightning dragon crackling with electricity, facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_bwyrm_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93701,
+      "title": "Blue Wyrm attack",
+      "prompt": "a huge blue lightning dragon crackling with electricity, facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_bwyrm_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93701,
+      "title": "Blue Wyrm cast",
+      "prompt": "a huge blue lightning dragon crackling with electricity, facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_bwyrm_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93701,
+      "title": "Blue Wyrm hit",
+      "prompt": "a huge blue lightning dragon crackling with electricity, facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_ssent_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93738,
+      "title": "Sky Sentinel idle",
+      "prompt": "a white and silver sky sentinel automaton with cyan lights, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_ssent_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93738,
+      "title": "Sky Sentinel attack",
+      "prompt": "a white and silver sky sentinel automaton with cyan lights, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_ssent_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93738,
+      "title": "Sky Sentinel cast",
+      "prompt": "a white and silver sky sentinel automaton with cyan lights, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_ssent_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93738,
+      "title": "Sky Sentinel hit",
+      "prompt": "a white and silver sky sentinel automaton with cyan lights, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_selem_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93775,
+      "title": "Storm Elemental idle",
+      "prompt": "a storm elemental of swirling clouds and lightning, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_selem_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93775,
+      "title": "Storm Elemental attack",
+      "prompt": "a storm elemental of swirling clouds and lightning, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_selem_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93775,
+      "title": "Storm Elemental cast",
+      "prompt": "a storm elemental of swirling clouds and lightning, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_selem_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93775,
+      "title": "Storm Elemental hit",
+      "prompt": "a storm elemental of swirling clouds and lightning, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_veye_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93812,
+      "title": "Void Eye idle",
+      "prompt": "a black-violet void eye with gold iris floating in darkness, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_veye_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93812,
+      "title": "Void Eye attack",
+      "prompt": "a black-violet void eye with gold iris floating in darkness, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_veye_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93812,
+      "title": "Void Eye cast",
+      "prompt": "a black-violet void eye with gold iris floating in darkness, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_veye_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93812,
+      "title": "Void Eye hit",
+      "prompt": "a black-violet void eye with gold iris floating in darkness, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_warden_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93849,
+      "title": "Ironwarden idle",
+      "prompt": "a massive dark iron war machine walker with red glowing eye and cannons, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_warden_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93849,
+      "title": "Ironwarden attack",
+      "prompt": "a massive dark iron war machine walker with red glowing eye and cannons, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_warden_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93849,
+      "title": "Ironwarden cast",
+      "prompt": "a massive dark iron war machine walker with red glowing eye and cannons, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_warden_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93849,
+      "title": "Ironwarden hit",
+      "prompt": "a massive dark iron war machine walker with red glowing eye and cannons, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_zephyrax_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93886,
+      "title": "Zephyrax, Fiend of Air idle",
+      "prompt": "a multi-headed sky dragon of pale cyan scales with feathered wings, Fiend of Air, surrounded by wind, facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_zephyrax_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93886,
+      "title": "Zephyrax, Fiend of Air attack",
+      "prompt": "a multi-headed sky dragon of pale cyan scales with feathered wings, Fiend of Air, surrounded by wind, facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_zephyrax_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93886,
+      "title": "Zephyrax, Fiend of Air cast",
+      "prompt": "a multi-headed sky dragon of pale cyan scales with feathered wings, Fiend of Air, surrounded by wind, facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_zephyrax_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93886,
+      "title": "Zephyrax, Fiend of Air hit",
+      "prompt": "a multi-headed sky dragon of pale cyan scales with feathered wings, Fiend of Air, surrounded by wind, facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_dknight_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93923,
+      "title": "Demon Knight idle",
+      "prompt": "a demon knight in black spiked armor with a red glowing visor, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_dknight_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93923,
+      "title": "Demon Knight attack",
+      "prompt": "a demon knight in black spiked armor with a red glowing visor, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_dknight_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93923,
+      "title": "Demon Knight cast",
+      "prompt": "a demon knight in black spiked armor with a red glowing visor, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_dknight_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93923,
+      "title": "Demon Knight hit",
+      "prompt": "a demon knight in black spiked armor with a red glowing visor, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_nmare_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93960,
+      "title": "Nightmare idle",
+      "prompt": "a black nightmare horse-wolf with red eyes and smoke, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_nmare_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93960,
+      "title": "Nightmare attack",
+      "prompt": "a black nightmare horse-wolf with red eyes and smoke, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_nmare_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93960,
+      "title": "Nightmare cast",
+      "prompt": "a black nightmare horse-wolf with red eyes and smoke, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_nmare_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93960,
+      "title": "Nightmare hit",
+      "prompt": "a black nightmare horse-wolf with red eyes and smoke, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_vwraith_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93997,
+      "title": "Void Wraith idle",
+      "prompt": "a violet void wraith with a hollow hood and red eyes, facing right in a menacing battle-ready idle pose"
+    },
+    {
+      "id": "RPG_M_vwraith_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93997,
+      "title": "Void Wraith attack",
+      "prompt": "a violet void wraith with a hollow hood and red eyes, facing right, lunging forward mid-attack with claws, fangs or weapon striking"
+    },
+    {
+      "id": "RPG_M_vwraith_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93997,
+      "title": "Void Wraith cast",
+      "prompt": "a violet void wraith with a hollow hood and red eyes, facing right, casting a spell with glowing magical energy swirling around it"
+    },
+    {
+      "id": "RPG_M_vwraith_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 93997,
+      "title": "Void Wraith hit",
+      "prompt": "a violet void wraith with a hollow hood and red eyes, facing right, recoiling backward from a hit, flinching in pain"
+    },
+    {
+      "id": "RPG_M_corvane_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94034,
+      "title": "Sir Corvane idle",
+      "prompt": "a fallen knight in dark grey plate armor with a red tattered cape and a greatsword, facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_corvane_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94034,
+      "title": "Sir Corvane attack",
+      "prompt": "a fallen knight in dark grey plate armor with a red tattered cape and a greatsword, facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_corvane_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94034,
+      "title": "Sir Corvane cast",
+      "prompt": "a fallen knight in dark grey plate armor with a red tattered cape and a greatsword, facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_corvane_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94034,
+      "title": "Sir Corvane hit",
+      "prompt": "a fallen knight in dark grey plate armor with a red tattered cape and a greatsword, facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_brisk_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94071,
+      "title": "Captain Brisk idle",
+      "prompt": "a swaggering pirate captain with a black tricorn hat, red coat and a cutlass, facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_brisk_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94071,
+      "title": "Captain Brisk attack",
+      "prompt": "a swaggering pirate captain with a black tricorn hat, red coat and a cutlass, facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_brisk_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94071,
+      "title": "Captain Brisk cast",
+      "prompt": "a swaggering pirate captain with a black tricorn hat, red coat and a cutlass, facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_brisk_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94071,
+      "title": "Captain Brisk hit",
+      "prompt": "a swaggering pirate captain with a black tricorn hat, red coat and a cutlass, facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_nullith_idle",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94108,
+      "title": "Nullith, the Endless idle",
+      "prompt": "an otherworldly dark god, a tall robed figure of pure shadow and starlight with a pale mask and crimson eyes, final boss, facing right in a menacing battle-ready idle pose, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_nullith_attack",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94108,
+      "title": "Nullith, the Endless attack",
+      "prompt": "an otherworldly dark god, a tall robed figure of pure shadow and starlight with a pale mask and crimson eyes, final boss, facing right, lunging forward mid-attack with claws, fangs or weapon striking, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_nullith_cast",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94108,
+      "title": "Nullith, the Endless cast",
+      "prompt": "an otherworldly dark god, a tall robed figure of pure shadow and starlight with a pale mask and crimson eyes, final boss, facing right, casting a spell with glowing magical energy swirling around it, large imposing boss monster"
+    },
+    {
+      "id": "RPG_M_nullith_hit",
+      "mode": "icon",
+      "style": "rpgsprite",
+      "seed": 94108,
+      "title": "Nullith, the Endless hit",
+      "prompt": "an otherworldly dark god, a tall robed figure of pure shadow and starlight with a pale mask and crimson eyes, final boss, facing right, recoiling backward from a hit, flinching in pain, large imposing boss monster"
+    }
+  ]
+}
