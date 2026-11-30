@@ -239,3 +239,129 @@ const ITEM_DESC = {
   sagerobe: 'Woven by the sages', dragonmail: 'Scales of a red wyrm', shadowgarb: 'Silent black garb', diamondplate: 'Plate of cut diamond', gi: 'A grandmaster\'s gi',
   flameshield: 'Cool to the touch', iceshield: 'Warm to the touch', aegisshield: 'The legendary shield', ribbon: 'A charm against all harm', circlet: 'A light silver circlet',
 };
+
+/* ---------------- COLOSSEUM (post-game) ----------------
+   New gear: anyone can wear it, no level limits, cannot be sold.
+   powers: dbl = attacks twice, dcast = casts twice for 1 charge, hst = Haste, bers = Berserk (4 auto-attacks, no magic/items),
+           proc = [spell, chance] cast for free when the wearer attacks.
+   set = one of COLO_SETS; wearing all 4 pieces adds the set bonus. */
+const COLO_SETS = {
+  ronin: { n: 'Ronin', bonus: { hst: 1 }, d: 'HASTE' },
+  echo: { n: 'Echo', bonus: { mpow: 1.5 }, d: 'SPELLS +50%' },
+  gale: { n: 'Gale', bonus: { dbl: 1 }, d: 'DOUBLE ATTACK' },
+  ravager: { n: 'Ravager', bonus: { steal: .25 }, d: 'DRAIN 25% OF HITS' },
+  saint: { n: 'Saint', bonus: { immune: 1 }, d: 'BLOCKS ALL STATUS' },
+  jester: { n: 'Jester', bonus: { procx: 2 }, d: 'DOUBLE PROC CHANCE' },
+};
+const COLO_ITEMS = {
+  // Ronin set — twin strikes
+  roninblade: { n: 'Ronin Blade', t: 'w', atk: 84, acc: 40, set: 'ronin' }, roninmail: { n: 'Ronin Mail', t: 'a', def: 44, set: 'ronin' },
+  twinfang: { n: 'Twinfang Bracer', t: 's', def: 15, dbl: 1, set: 'ronin' }, roninhelm: { n: 'Ronin Kabuto', t: 'h', def: 12, set: 'ronin' },
+  // Echo set — double magic
+  echorod: { n: 'Echo Rod', t: 'w', atk: 48, acc: 20, proc: ['tempest', .15], set: 'echo' }, echorobe: { n: 'Echo Robe', t: 'a', def: 30, res: 'all', set: 'echo' },
+  echoprism: { n: 'Echo Prism', t: 's', def: 10, dcast: 1, set: 'echo' }, echocrown: { n: 'Echo Crown', t: 'h', def: 10, set: 'echo' },
+  // Gale set — speed
+  galedagger: { n: 'Gale Dagger', t: 'w', atk: 74, acc: 60, set: 'gale' }, galegarb: { n: 'Gale Garb', t: 'a', def: 34, set: 'gale' },
+  galebuckler: { n: 'Gale Buckler', t: 's', def: 13, set: 'gale' }, wingedcap: { n: 'Winged Cap', t: 'h', def: 9, hst: 1, set: 'gale' },
+  // Ravager set — berserk
+  ravageraxe: { n: 'Ravager Axe', t: 'w', atk: 98, acc: 20, set: 'ravager' }, ravagerhide: { n: 'Ravager Hide', t: 'a', def: 46, set: 'ravager' },
+  ravagerspikes: { n: 'Ravager Spikes', t: 's', def: 16, set: 'ravager' }, ravagermask: { n: 'Ravager Mask', t: 'h', def: 12, bers: 1, set: 'ravager' },
+  // Saint set — strike and heal
+  mercyblade: { n: 'Mercy Blade', t: 'w', atk: 78, acc: 35, proc: ['mend3', .3], set: 'saint' }, saintmail: { n: 'Saint Mail', t: 'a', def: 42, set: 'saint' },
+  sanctumshield: { n: 'Sanctum Shield', t: 's', def: 17, proc: ['bless', .2], set: 'saint' }, halo: { n: 'Halo', t: 'h', def: 10, proc: ['restore', .15], set: 'saint' },
+  // Jester set — tricks
+  jesterknife: { n: 'Jester Knife', t: 'w', atk: 72, acc: 60, proc: ['doom', .15], set: 'jester' }, motley: { n: 'Motley', t: 'a', def: 30, proc: ['weaken', .2], set: 'jester' },
+  jestermirror: { n: 'Jester Mirror', t: 's', def: 12, proc: ['hush', .2], set: 'jester' }, bellcap: { n: 'Bell Cap', t: 'h', def: 8, proc: ['lull', .2], set: 'jester' },
+  // single pieces
+  emberfang: { n: 'Emberfang', t: 'w', atk: 70, acc: 30, proc: ['inferno', .15] }, frostfang: { n: 'Frostfang', t: 'w', atk: 70, acc: 30, proc: ['glacier', .15] },
+  stormfang: { n: 'Stormfang', t: 'w', atk: 70, acc: 30, proc: ['tempest', .12] }, quakemaul: { n: 'Quake Maul', t: 'w', atk: 76, acc: 10, proc: ['quake', .15] },
+  mendermace: { n: 'Mender Mace', t: 'w', atk: 60, acc: 20, proc: ['mend3', .35] }, pilgrimstaff: { n: 'Pilgrim Staff', t: 'w', atk: 52, acc: 15, proc: ['bless2', .2] },
+  starsaber: { n: 'Star Saber', t: 'w', atk: 80, acc: 35, proc: ['starfall', .1] }, doomreaver: { n: 'Doomreaver', t: 'w', atk: 76, acc: 25, proc: ['doom', .12] },
+  holyavenger: { n: 'Holy Avenger', t: 'w', atk: 82, acc: 35, proc: ['holy', .2] }, twinblades: { n: 'Twin Blades', t: 'w', atk: 58, acc: 40, dbl: 1 },
+  twinstar: { n: 'Twinstar Orb', t: 's', def: 10, dcast: 1 }, phoenixguard: { n: 'Phoenix Guard', t: 's', def: 15, proc: ['revive', .1] },
+  mirrorhelm: { n: 'Mirror Helm', t: 'h', def: 11, proc: ['veil', .2] }, swifthood: { n: 'Swiftwind Hood', t: 'h', def: 8, hst: 1 },
+};
+for (const k in COLO_ITEMS) ITEMS[k] = Object.assign({ who: 'WMRSCB', p: 0, colo: 1 }, COLO_ITEMS[k]);
+Object.assign(ITEM_DESC, {
+  roninblade: 'Blade of a masterless knight', roninmail: 'Lacquered ronin armor', twinfang: 'Lets the wearer strike twice', roninhelm: 'Horned ronin helmet',
+  echorod: 'Its spells ring twice', echorobe: 'Shimmers with echoes', echoprism: 'Every spell comes twice', echocrown: 'Hums with old magic',
+  galedagger: 'Light as the wind', galegarb: 'Woven from storm silk', galebuckler: 'Barely there at all', wingedcap: 'Feathered cap of the wind',
+  ravageraxe: 'Hungry iron axe', ravagerhide: 'Hide of a mad beast', ravagerspikes: 'A shield made to hit', ravagermask: 'Fills the wearer with rage',
+  mercyblade: 'Wounds foes, mends friends', saintmail: 'Blessed white mail', sanctumshield: 'Glows with soft light', halo: 'A ring of holy light',
+  jesterknife: 'A cruel little joke', motley: 'Patchwork of a thousand colors', jestermirror: 'Laughs back at you', bellcap: 'Jingles sleepily',
+  emberfang: 'Bursts into flame', frostfang: 'Freezes what it cuts', stormfang: 'Calls down the storm', quakemaul: 'Shakes the ground',
+  mendermace: 'Heals as it smashes', pilgrimstaff: 'Staff of a holy pilgrim', starsaber: 'Pulls stars from the sky', doomreaver: 'Reaps souls',
+  holyavenger: 'Burns with holy fire', twinblades: 'A matched pair of blades', twinstar: 'Every spell comes twice', phoenixguard: 'Raises the fallen',
+  mirrorhelm: 'Wraps the party in a veil', swifthood: 'Light as a breeze',
+});
+// the colosseum shop sells every existing item; the end-game items that can't be found in shops cost 50,000
+const COLO_ENDGAME = ['kagero', 'dawnblade', 'ribbon', 'aegisshield', 'dragonmail', 'diamondplate', 'sagerobe'];
+const COLO_PRICE = id => COLO_ENDGAME.includes(id) ? 50000 : ITEMS[id].p;
+const COLO_SHOP = (() => {
+  const base = Object.keys(ITEMS).filter(k => !ITEMS[k].colo && ITEMS[k].t !== 'key');
+  const byP = (a, b) => COLO_PRICE(a) - COLO_PRICE(b);
+  return {
+    w: base.filter(k => ITEMS[k].t === 'w').sort(byP), a: base.filter(k => 'ash'.includes(ITEMS[k].t)).sort(byP),
+    i: base.filter(k => ['use', 'camp', 'warp'].includes(ITEMS[k].t)).sort(byP),
+  };
+})();
+SHOPS.colosseum = { w: COLO_SHOP.w, a: COLO_SHOP.a, i: COLO_SHOP.i, wm: [], bm: [], inn: 0, price: COLO_PRICE };
+
+/* ---- wagers: every item has a fixed prize and a fixed opponent; 5% of wagers hit a jackpot (a random set piece) ---- */
+const COLO_JACKPOT = .05;
+const COLO_SET_PIECES = Object.keys(COLO_ITEMS).filter(k => COLO_ITEMS[k].set);
+const COLO_PRIZE = {
+  // end-game treasures -> set pieces
+  kagero: 'roninblade', dawnblade: 'ravageraxe', ribbon: 'halo', aegisshield: 'twinfang', dragonmail: 'roninmail', diamondplate: 'ravagerhide', sagerobe: 'echorobe',
+  // top shop gear -> single colosseum pieces
+  thunderblade: 'stormfang', moonblade: 'starsaber', holymace: 'mendermace', archstaff: 'pilgrimstaff', flamesword: 'emberfang', frostsword: 'frostfang',
+  dragonlance: 'holyavenger', sagestaff: 'twinstar', greataxe: 'quakemaul', falchion: 'twinblades', runeblade: 'doomreaver',
+  knightplate: 'galegarb', shadowgarb: 'motley', flameshield: 'phoenixguard', iceshield: 'phoenixguard', greathelm: 'mirrorhelm', circlet: 'swifthood',
+  feather: 'phoenixguard',
+  // single colosseum pieces -> set pieces
+  emberfang: 'roninhelm', frostfang: 'echoprism', stormfang: 'echocrown', quakemaul: 'ravagerspikes', mendermace: 'saintmail', pilgrimstaff: 'echorod',
+  starsaber: 'galedagger', doomreaver: 'jesterknife', holyavenger: 'mercyblade', twinblades: 'galebuckler', twinstar: 'echoprism', phoenixguard: 'sanctumshield',
+  mirrorhelm: 'wingedcap', swifthood: 'wingedcap',
+  // set pieces -> other set pieces (every piece can be chased)
+  roninblade: 'ravagermask', roninmail: 'galebuckler', twinfang: 'galedagger', roninhelm: 'bellcap',
+  echorod: 'motley', echorobe: 'jestermirror', echoprism: 'twinfang', echocrown: 'halo',
+  galedagger: 'roninblade', galegarb: 'saintmail', galebuckler: 'ravagerspikes', wingedcap: 'swifthood',
+  ravageraxe: 'mercyblade', ravagerhide: 'roninmail', ravagerspikes: 'sanctumshield', ravagermask: 'ravageraxe',
+  mercyblade: 'holyavenger', saintmail: 'galegarb', sanctumshield: 'echoprism', halo: 'echocrown',
+  jesterknife: 'doomreaver', motley: 'bellcap', jestermirror: 'jesterknife', bellcap: 'motley',
+};
+// everything else: the item two steps up in its own group (by price); the top of a group falls back to a colosseum piece
+(() => {
+  const groups = { w: [], a: [], s: [], h: [], use: [] };
+  for (const k in ITEMS) {
+    const it = ITEMS[k]; if (it.colo || it.t === 'key' || COLO_ENDGAME.includes(k)) continue;
+    (groups[['use', 'camp', 'warp'].includes(it.t) ? 'use' : it.t] || []).push(k);
+  }
+  const top = { w: 'twinblades', a: 'galegarb', s: 'twinstar', h: 'swifthood', use: 'phoenixguard' };
+  for (const gk in groups) {
+    const list = groups[gk].sort((a, b) => ITEMS[a].p - ITEMS[b].p);
+    list.forEach((k, i) => { if (!COLO_PRIZE[k]) COLO_PRIZE[k] = list[i + 2] || top[gk]; });
+  }
+})();
+// opponent strength follows the wager's value: cheap items = weak foes (good for leveling recruits), set pieces = fiend-class foes
+const coloValue = id => ITEMS[id].colo ? (ITEMS[id].set ? 100000 : 80000) : COLO_ENDGAME.includes(id) ? 60000 : ITEMS[id].p;
+const COLO_FOE = {};
+(() => {
+  const ids = Object.keys(COLO_PRIZE).sort((a, b) => coloValue(a) - coloValue(b) || (a < b ? -1 : 1));
+  const tpl = Object.values(MONSTERS).filter(m => !m.final && m.id !== 'corvane' && m.id !== 'brisk').sort((a, b) => a.lv - b.lv);
+  ids.forEach((id, i) => {
+    const CL = Math.round(1 + 49 * Math.pow(i / (ids.length - 1), 1.15));
+    const near = tpl.filter(m => Math.abs(m.lv - Math.min(CL, 32)) <= 2), pickT = near.length ? near : [tpl[tpl.length - 1]];
+    const m = pickT[(id.length * 7 + id.charCodeAt(0)) % pickT.length];
+    COLO_FOE[id] = { tpl: m.id, lv: CL };
+  });
+})();
+// past level 25 the foes get much tougher (the set-piece fights are meant to need colosseum gear)
+const COLO_TUNE = { hp: .07, atk: .012 };
+function coloMonster(id) {
+  const f = COLO_FOE[id], T = MONSTERS[f.tpl], L = f.lv;
+  return Object.assign({}, T, {
+    lv: L, name: T.name.split(',')[0], hp: Math.round((6 + 3 * L + 1.1 * L * L) * (1.5 + Math.max(0, L - 25) * COLO_TUNE.hp)), atk: Math.round((6 + 3 * L) * (1.1 + Math.max(0, L - 25) * COLO_TUNE.atk)), def: Math.round((1 + L) * 1.1), agi: Math.round(5 + L),
+    xp: Math.round(19 * Math.pow(L, 1.6)), gil: 0, boss: false, fiend: false, final: false,
+  });
+}

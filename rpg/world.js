@@ -41,7 +41,12 @@ const LOCS = {
   falls: { n: 'Veilfall Cave', tile: 'F', x: 61, y: 5, kind: 'dungeon' },
   skyhold: { n: 'Skyhold', tile: 'T', x: 10, y: 6, kind: 'town', shop: 'skyhold' },
   mirage: { n: 'Mirage Spire', tile: 'W', x: 70, y: 15, kind: 'dungeon' },
+  // post-game: rises from the sea southeast of Aldenmoor after the credits (hidden until G.flags.done)
+  colosseum: { n: 'Colosseum', tile: 'X', x: 56, y: 54, kind: 'house', hidden: 'done' },
 };
+// the colosseum island: 3x3 grass (airship can land) + a dock on the south side (ship can park)
+const COLO_ISLAND = { x: 56, y: 54, dock: [56, 56] };
+function coloIsland(x, y) { const I = COLO_ISLAND; return (Math.abs(x - I.x) <= 1 && Math.abs(y - I.y) <= 1) || (x === I.dock[0] && y === I.dock[1]); }
 const REGIONS = [  // nearest seed decides the encounter table
   [45, 46, 'c1'], [37, 46, 'c1'], [52, 45, 'c1'], [47, 28, 'c1n'], [40, 62, 'c2'], [22, 44, 'c3'], [8, 22, 'c3'], [24, 18, 'c3'], [15, 31, 'bay'], [15, 17, 'bay'],
   [68, 46, 'c4'], [78, 40, 'c4'], [76, 56, 'c4'], [84, 53, 'fire'], [85, 38, 'ice'], [71, 54, 'desert'], [88, 66, 'desert'], [70, 15, 'desert'],
@@ -133,6 +138,9 @@ function buildWorld() {
   docks.grevmoor = dock(18, 32, -1, 0);
   docks.hammerdeep = dock(25, 41, 1, 0);
   docks.lunaris = dock(66, 47, -1, 0);
+  // colosseum island (shown in game only after the credits)
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) set(COLO_ISLAND.x + dx, COLO_ISLAND.y + dy, 'g');
+  set(COLO_ISLAND.dock[0], COLO_ISLAND.dock[1], 'D'); docks.colosseum = COLO_ISLAND.dock.slice();
   // place location tiles last
   for (const k in LOCS) { const l = LOCS[k]; set(l.x, l.y, l.tile); }
   // waterfall sits in the mountains at the river head
@@ -151,7 +159,7 @@ function worldTable(G, x, y) {
 }
 
 /* ---------------- passability ---------------- */
-const FOOT = 'gfdsbDTCKVWSOAUY';
+const FOOT = 'gfdsbDTCKVWSOAUYX';
 // mode: foot / canoe (foot + rivers) / ship / air
 function canEnter(t, mode, flags) {
   if (t === 'B') t = flags.bridge ? 'b' : '~';
@@ -330,4 +338,4 @@ function bfs(M, sx, sy) {
   }
   return d;
 }
-if (typeof module !== 'undefined') module.exports = { WW, WH, LOCS, buildWorld, canEnter, worldTable, DUNGEONS, buildFloor, bfs, buildTown, buildCastle };
+if (typeof module !== 'undefined') module.exports = { COLO_ISLAND, coloIsland, WW, WH, LOCS, buildWorld, canEnter, worldTable, DUNGEONS, buildFloor, bfs, buildTown, buildCastle };

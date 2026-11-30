@@ -178,6 +178,8 @@ function drawTile(g, key, f) {
     case 'summon': px(g, '#e8c870', 0, 0, 16, 16); dots(g, '#c8a048', 10, 5); g.strokeStyle = f ? '#f8f8f8' : '#a8e8f8'; g.strokeRect(2.5, 2.5, 11, 11); px(g, f ? '#a8e8f8' : '#f8f8f8', 7, 7, 2, 2); break;
     case 'spring': grassBase(g, 10); px(g, '#000', 2, 3, 12, 10); px(g, '#2878d8', 3, 4, 10, 8); g.strokeStyle = '#a8d8f8'; g.beginPath(); g.arc(8, 8, f ? 2.5 : 3.5, 0, 6.3); g.stroke(); break;
     case 'falls': px(g, '#3878f0', 0, 0, 16, 16); for (let x = 1; x < 16; x += 3) px(g, '#e8f0f8', x, (f * 4 + x) % 16, 1, 6); px(g, '#000', 4, 10, 8, 6); break;
+    case 'colosseum': grassBase(g, 14); px(g, '#000', 0, 4, 16, 12); px(g, '#d8c8a0', 1, 5, 14, 10); px(g, '#b8a478', 1, 8, 14, 1); px(g, '#b8a478', 1, 12, 14, 1);
+      for (let x = 2; x < 15; x += 3) { px(g, '#000', x, 9, 2, 3); px(g, '#000', x, 13, 2, 2); } px(g, '#000', 6, 2, 1, 3); px(g, f ? '#f8d838' : '#c83020', 7, 2, 3, 2); break;
     case 'caravan': px(g, '#e8c870', 0, 0, 16, 16); dots(g, '#c8a048', 10, 5); px(g, '#000', 2, 5, 12, 9); px(g, '#f8f0d8', 3, 6, 10, 4); px(g, '#c83020', 3, 6, 10, 1); px(g, '#583010', 4, 13, 2, 2); px(g, '#583010', 10, 13, 2, 2); break;
     // ---- dungeon ----
     case 'wall': px(g, th.w2, 0, 0, 16, 16); for (let y = 0; y < 16; y += 4) { const o = (y / 4) % 2 ? 4 : 0; for (let x = -o; x < 16; x += 8) px(g, th.w, x + 1, y + 1, 6, 2); } break;
@@ -257,6 +259,7 @@ function hdTileParts(k, f) {
     case 'spring': return [T('grass'), P('L_spring')];
     case 'falls': return [T('river'), P('L_falls')];
     case 'caravan': return [T('desert'), P('L_caravan')];
+    case 'colosseum': return [T('grass'), P('L_colosseum')];
     case 'wall': return [T('wall_' + th)];
     case 'floor': return [T('floor_' + th)];
     case 'up': case 'down': case 'seal': case 'altar': case 'warp': return [T('floor_' + th), P('P_' + kind)];

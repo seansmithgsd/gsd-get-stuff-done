@@ -186,7 +186,24 @@ function resOf(c) {
   for (const s of ['a', 's', 'h']) { const it = c.eq[s] && ITEMS[c.eq[s]]; if (it && it.res) { if (it.res === 'all') ['fire', 'ice', 'bolt', 'earth'].forEach(x => r.add(x)); else if (it.res === 'fireice') { r.add('fire'); r.add('ice'); } else r.add(it.res); } }
   return r;
 }
-function immune(c) { return c.eq.h === 'ribbon'; }
+function immune(c) { return c.eq.h === 'ribbon' || hasPow(c, 'immune'); }
+// ---- colosseum gear powers (see COLO_ITEMS in data.js) ----
+function eqList(c) { return c.eq ? ['w', 'a', 's', 'h'].map(s => c.eq[s] && ITEMS[c.eq[s]]).filter(Boolean) : []; }
+function fullSet(c) { const L = eqList(c); if (L.length < 4) return null; const s = L[0].set; return s && L.every(it => it.set === s) ? s : null; }
+function hasPow(c, k) { if (eqList(c).some(it => it[k])) return true; const s = fullSet(c); return !!(s && COLO_SETS[s].bonus[k]); }
+function setBonus(c, k, def) { const s = fullSet(c); return s && COLO_SETS[s].bonus[k] !== undefined ? COLO_SETS[s].bonus[k] : def; }
+function hasted(c) { return !!(c.buf && c.buf.haste) || hasPow(c, 'hst'); }
+function berserk(c) { return hasPow(c, 'bers'); }
+function attackReps(c) { return berserk(c) ? 4 : hasPow(c, 'dbl') ? 2 : 1; }      // haste doubles the hits inside each attack
+function castReps(c) { return (hasPow(c, 'dcast') ? 2 : 1) * (hasted(c) ? 2 : 1); }
+function spellMult(c) { return setBonus(c, 'mpow', 1); }
+function procList(c) { const x = setBonus(c, 'procx', 1); return eqList(c).filter(it => it.proc).map(it => [it.proc[0], Math.min(.9, it.proc[1] * x), it.n]); }
+function powText(it) {
+  const p = [];
+  if (it.dbl) p.push('DOUBLE ATTACK'); if (it.dcast) p.push('DOUBLE CAST'); if (it.hst) p.push('HASTE'); if (it.bers) p.push('BERSERK');
+  if (it.proc) p.push(`${Math.round(it.proc[1] * 100)}% ${SPELLS[it.proc[0]].n.toUpperCase()}`);
+  return p.join(' ');
+}
 function gainLevel(c) {
   const C = CLASSES[c.cls];
   c.lv++; const hp = Math.max(2, Math.round(C.hpg * (.7 + rnd() * .6) + c.vit / 8));
@@ -335,7 +352,8 @@ function createDraw() {
 }
 
 /* =============================== MAPS =============================== */
-function migrate() { G.earned = G.earned || {}; G.crystals = G.crystals || {}; G.opened = G.opened || {}; }
+function migrate() { G.earned = G.earned || {}; G.crystals = G.crystals || {}; G.opened = G.opened || {}; G.bench = G.bench || []; if (G.nextUid === undefined) G.nextUid = Math.max(3, ...G.party.concat(G.bench).map(c => c.uid | 0)) + 1; }
+function locShown(l) { return !l.hidden || !!G.flags[l.hidden]; }
 function enterSaved() { MODE = 'map'; loadMap(G.pos.m, G.pos.f, true); resendRewards(); toast('WELCOME BACK'); }
 function locDun(id) { return LOCS[id] && (LOCS[id].dun || (LOCS[id].kind === 'dungeon' ? id : null)); }
 function loadMap(m, f = 0, keepPos) {
@@ -350,7 +368,7 @@ function loadMap(m, f = 0, keepPos) {
 }
 function tileAt(x, y) {
   const M = R.map;
-  if (M.kind === 'world') return (x < 0 || y < 0 || x >= WW || y >= WH) ? '~' : R.world[y][x];
+  if (M.kind === 'world') return (x < 0 || y < 0 || x >= WW || y >= WH) ? '~' : (!G.flags.done && coloIsland(x, y)) ? '~' : R.world[y][x];
   if (x < 0 || y < 0 || x >= M.W || y >= M.H) return M.kind === 'dungeon' ? '#' : 'EXIT';
   let t = M.M[y][x];
   if (M.kind === 'dungeon') {
@@ -362,7 +380,7 @@ function tileAt(x, y) {
   if (M.kind === 'castle' && t === 'L' && G.flags.vault) t = 'k';
   return t;
 }
-const WT = { '~': 'ocean', g: 'grass', f: 'forest', m: 'mountain', d: 'desert', s: 'swamp', r: 'river', b: 'bridge', D: 'dock', T: 'town', C: 'castle', K: 'keep', V: 'cave', W: 'tower', S: 'shrine', O: 'volcano', A: 'summon', U: 'spring', F: 'falls', Y: 'caravan' };
+const WT = { '~': 'ocean', g: 'grass', f: 'forest', m: 'mountain', d: 'desert', s: 'swamp', r: 'river', b: 'bridge', D: 'dock', T: 'town', C: 'castle', K: 'keep', V: 'cave', W: 'tower', S: 'shrine', O: 'volcano', A: 'summon', U: 'spring', F: 'falls', Y: 'caravan', X: 'colosseum' };
 const TT = { ',': 'tgrass', '.': 'path', t: 'tree', f: 'fence', R: 'roof', H: 'hwall', D: 'door', w: 'twater', o: 'fountain', K: 'cwall', k: 'cfloor', '|': 'carpet', $: 'chest|crypt', _: 'chestopen|crypt', L: 'locked', b: 'bed', EXIT: 'tgrass' };
 function tileKey(t, x, y) {
   const M = R.map;
@@ -375,7 +393,7 @@ function tileKey(t, x, y) {
   if (M.kind === 'castle' && (t === '$' || t === '_')) return (t === '$' ? 'chest' : 'chestopen') + '|keep';
   return TT[t] || 'tgrass';
 }
-function anyTileAnim(k) { return /ocean|river|bridge|dock|lava|twater|fountain|summon|spring|falls|warp|dwater|volcano/.test(k); }
+function anyTileAnim(k) { return /ocean|river|bridge|dock|lava|twater|fountain|summon|spring|falls|warp|dwater|volcano|colosseum/.test(k); }
 function camera() {
   let px = G.pos.x * 16, py = G.pos.y * 16;
   if (R.mv) { const p = R.mv.t / R.mv.n; px = (R.mv.fx + (G.pos.x - R.mv.fx) * p) * 16; py = (R.mv.fy + (G.pos.y - R.mv.fy) * p) * 16; }
@@ -436,7 +454,7 @@ function drawMap() {
   if (R.fadeIn > 0) { g.fillStyle = `rgba(0,0,0,${R.fadeIn / 12})`; g.fillRect(0, 0, SW, SH); R.fadeIn--; }
   // location name strip in world
   if (M.kind === 'world' && !UI.length) {
-    const here = Object.values(LOCS).find(l => l.x === G.pos.x && l.y === G.pos.y);
+    const here = Object.values(LOCS).find(l => l.x === G.pos.x && l.y === G.pos.y && locShown(l));
     if (G.veh === 'air') { win(4, 216, 248, 20); txt(g, 'Z: LAND (GRASS OR SAND)', 14, 222, '#f8d838'); }
     else if (here) { win(4, 4, here.n.length * 6 + 20, 20); txt(g, here.n, 14, 10); }
   }
@@ -537,7 +555,7 @@ function afterStep() {
   const M = R.map;
   if (M.kind === 'world') {
     if (G.veh === 'air') return;
-    const here = Object.entries(LOCS).find(([, l]) => l.x === G.pos.x && l.y === G.pos.y);
+    const here = Object.entries(LOCS).find(([, l]) => l.x === G.pos.x && l.y === G.pos.y && locShown(l));
     if (here) { enterLoc(here[0]); return; }
     stepPoison();
     if (--R.enc <= 0) { R.enc = ri(14, 34); const tb = worldTable(R.world, G.pos.x, G.pos.y); if (tb && !(G.air && G.air.x === G.pos.x && G.air.y === G.pos.y)) startRandomBattle(tb); }
@@ -705,7 +723,7 @@ function bossWon(id) {
 /* ---------------- houses and specials ---------------- */
 let SCENE = null;
 function houseScene(id) {
-  MODE = 'scene'; SCENE = { id, npc: { witch: 'witch', hammerdeep: 'dwarf', sage: 'sage', dragonking: 'king', caravan: 'merchant' }[id] };
+  MODE = 'scene'; SCENE = { id, npc: { witch: 'witch', hammerdeep: 'dwarf', sage: 'sage', dragonking: 'king', caravan: 'merchant', colosseum: 'merchant' }[id] };
   playMusic('town');
   const done = () => { MODE = 'map'; SCENE = null; stepWorldOff(); playMusic('world'); };
   const H = HOUSES[id]; H(done);
@@ -713,6 +731,7 @@ function houseScene(id) {
 function sceneDraw() {
   g.fillStyle = '#000'; g.fillRect(0, 0, SW, SH);
   const id = SCENE.id;
+  if (id === 'colosseum') { coloSceneDraw(); return; }
   const th = id === 'caravan' ? '#c8a050' : id === 'dragonking' ? '#a8a0d8' : '#584830';
   for (let y = 0; y < 10; y++) for (let x = 0; x < 16; x++) g.drawImage(tileArt(id === 'caravan' ? 'desert' : (y < 3 ? 'wall|cave' : 'floor|cave')), x * 16, y * 16);
   if (id === 'dragonking') { g.drawImage(monSprite('dragon', ['#f8d838', '#a87818', '#f8f8f8'], 4), 96, 40); }
@@ -746,11 +765,13 @@ const HOUSES = {
     else say('OSKAR: Break the seal in Rotroot Cavern and restore the Earth Crystal. Then visit the sages of Lunaris, to the east.', done);
   },
   dragonking: done => {
-    if (G.keys.sigil) { delete G.keys.sigil; G.flags.promote = 1; G.party.forEach(promote); reward('q:promote', 'quest', QUESTS.promote); sfx('level'); save(true);
-      sayAll(['AURELION: The Proof Sigil. You walked the Spire and lived. Kneel, warriors.', 'A blinding light pours over the party...', ...G.party.map(c => `${c.name} became a ${clsName(c)}!`)], done); }
+    if (G.keys.sigil) { delete G.keys.sigil; G.flags.promote = 1; const up = G.party.concat(G.bench || []).filter(c => !c.promo); up.forEach(promote); reward('q:promote', 'quest', QUESTS.promote); sfx('level'); save(true);
+      sayAll(['AURELION: The Proof Sigil. You walked the Spire and lived. Kneel, warriors.', 'A blinding light pours over the party...', ...up.map(c => `${c.name} became a ${clsName(c)}!`)], done); }
+    else if (G.flags.promote && G.party.concat(G.bench || []).some(c => !c.promo)) say('AURELION: New blood, untested. The rotted drakes have risen in the Spire of Proof once more. Bring me a new sigil and your recruits will be raised too.', done);
     else if (G.flags.promote) say('AURELION: Go, warriors. The skies and seas still need their crystals.', done);
     else say('AURELION: I am Aurelion, king of dragons. Climb the Spire of Proof to the northeast and bring me its sigil. Then I will grant you true power.', done);
   },
+  colosseum: done => coloEnter(done),
   caravan: done => { say('MERCHANT: Welcome, welcome! Rare goods from every desert. Have a look!', () => openShopSpec('caravan', 'i', done)); },
 };
 function specialTile(id) {
@@ -894,7 +915,11 @@ function openMainMenu() {
   const panel = { update() {}, draw() { partyPanel(4, 4, 168, panel.sel, UI.some(u => u !== panel && u.y === 120 && u.w === 248)); win(4, 176, 168, 60); txt(g, 'GIL ' + G.gil, 14, 184, '#f8d838'); txt(g, 'CRYSTALS ' + Object.keys(G.crystals).length + '/4', 14, 196); txt(g, 'TIME ' + fmtTime(G.time), 14, 208); txt(g, 'LEVELS ' + G.party.map(c => c.lv).join('/'), 14, 220, '#a8b8f8'); } };
   push(panel);
   const items = [{ t: 'ITEMS' }, { t: 'MAGIC' }, { t: 'EQUIP' }, { t: 'STATUS' }, { t: 'ORDER' }, { t: 'SAVE', dis: R.map.kind !== 'world' && R.map.kind !== 'town' }, { t: 'SOUND' }, { t: 'KEY ITEMS' }, { t: 'ART' }, { t: 'QUIT' }];
-  const m = menu({ x: 176, y: 4, w: 76, h: 122, items, onCancel: () => pop(panel), onSel: (i) => {
+  if (G.bench && G.bench.length) items.splice(5, 0, { t: 'ROSTER' });
+  const IDX = ['ITEMS', 'MAGIC', 'EQUIP', 'STATUS', 'ORDER', 'SAVE', 'SOUND', 'KEY ITEMS', 'ART', 'QUIT'];
+  const m = menu({ x: 176, y: 4, w: 76, h: items.length * 10 + 22, items, onCancel: () => pop(panel), onSel: (k) => {
+    if (items[k].t === 'ROSTER') { rosterSwap(panel); return; }
+    const i = IDX.indexOf(items[k].t);
     if (i === 0) itemMenu(panel);
     if (i === 1) choosePartner(panel, c => magicMenu(c, panel));
     if (i === 2) choosePartner(panel, c => equipMenu(c, panel));
@@ -928,6 +953,7 @@ function itemDesc(id) {
     const stat = it.t === 'w' ? `ATK ${it.atk}  ACC ${it.acc}` : `DEF ${it.def}`;
     const extra = it.slay ? (it.slay === 'all' ? ' STRONG VS ALL' : ' STRONG VS ' + it.slay.toUpperCase()) : it.el ? ' ' + it.el.toUpperCase() + ' DAMAGE' : it.res ? ' RESIST ' + (it.res === 'fireice' ? 'FIRE+ICE' : it.res.toUpperCase()) : it.immune ? ' BLOCKS ALL STATUS' : '';
     const who = it.promoOnly ? 'PALADIN ONLY' : it.who.length >= 6 ? 'ANYONE CAN EQUIP' : [...it.who].map(l => WHO_NAME[l]).join(' ');
+    if (it.colo) return [flavor || kind, stat + extra, powText(it) || who, it.set ? `${COLO_SETS[it.set].n.toUpperCase()} SET: ${COLO_SETS[it.set].d}` : who];
     return [flavor || kind, stat + extra, who];
   }
   if (it.t === 'warp') return [flavor || 'Field item', 'Leaves a dungeon and returns', 'you to the world map.'];
@@ -990,7 +1016,7 @@ function equipMenu(c, panel) {
     const slot = SL[i][0];
     const opts = Object.keys(G.inv).filter(k => G.inv[k] > 0 && ITEMS[k].t === slot && canEquip(c, k));
     const items = [{ t: '(REMOVE)', id: null }].concat(opts.map(k => ({ t: ITEMS[k].n, r: G.inv[k], id: k })));
-    const preview = mm => { const id = mm.items[mm.sel].id; if (!id) { info.msg = 'TAKE OFF'; info.msg2 = ''; return; } const it = ITEMS[id]; const old = c.eq[slot]; c.eq[slot] = id; const a = atkOf(c), d = defOf(c); c.eq[slot] = old; info.msg = it.t === 'w' ? `ATK ${atkOf(c)} > ${a}` : `DEF ${defOf(c)} > ${d}`; info.msg2 = it.res ? 'RESISTS ' + it.res.toUpperCase() : it.slay ? 'STRONG VS ' + it.slay.toUpperCase() : it.immune ? 'BLOCKS ALL STATUS' : ''; };
+    const preview = mm => { const id = mm.items[mm.sel].id; if (!id) { info.msg = 'TAKE OFF'; info.msg2 = ''; return; } const it = ITEMS[id]; const old = c.eq[slot]; c.eq[slot] = id; const a = atkOf(c), d = defOf(c); c.eq[slot] = old; info.msg = it.t === 'w' ? `ATK ${atkOf(c)} > ${a}` : `DEF ${defOf(c)} > ${d}`; info.msg2 = it.colo && powText(it) ? powText(it) : it.res ? 'RESISTS ' + it.res.toUpperCase() : it.slay ? 'STRONG VS ' + it.slay.toUpperCase() : it.immune ? 'BLOCKS ALL STATUS' : it.set ? COLO_SETS[it.set].n.toUpperCase() + ' SET' : ''; };
     const sub = menu({ x: 4, y: 4, w: 248, h: 114, cols: 2, title: SL[i][1], items, onSel: (j) => {
       const id = sub.items[j].id, old = c.eq[slot];
       if (old) G.inv[old] = (G.inv[old] || 0) + 1;
@@ -1052,17 +1078,17 @@ function openShopSpec(shopId, kind, done) {
     const up = m.update; m.update = () => { up(); who.sp = m.items[m.sel] && m.items[m.sel].id; };
     return;
   }
-  const list = sh[kind] || [];
+  const list = sh[kind] || [], price = id => sh.price ? sh.price(id) : ITEMS[id].p;
   const who = { update() {}, draw() { if (!who.id || !'wash'.includes(ITEMS[who.id].t)) return; win(4, 168, 248, 68); G.party.forEach((c, i) => { const ok = canEquip(c, who.id); txt(g, c.name, 14 + (i % 2) * 120, 176 + Math.floor(i / 2) * 12, ok ? '#fff' : '#8890b8'); txt(g, ok ? 'OK' : '--', 80 + (i % 2) * 120, 176 + Math.floor(i / 2) * 12, ok ? '#f8d838' : '#8890b8'); });
     const it = ITEMS[who.id]; txt(g, it.t === 'w' ? `ATTACK ${it.atk}  ACC ${it.acc}` : `DEFENSE ${it.def}`, 14, 204); txt(g, it.res ? 'RESISTS ' + it.res.toUpperCase() : it.slay ? 'STRONG VS ' + it.slay.toUpperCase() : it.immune ? 'BLOCKS ALL STATUS' : '', 14, 216, '#a8b8f8'); } };
   push(who);
   const top = menu({ x: 4, y: 4, w: 96, h: 52, items: [{ t: 'BUY' }, { t: 'SELL' }, { t: 'EXIT' }], onCancel: () => { pop(who); close(); }, onSel: (i, tm) => {
     if (i === 2) { pop(tm); pop(who); close(); return; }
     if (i === 0) {
-      const bm = menu({ x: 4, y: 58, w: 248, h: 108, title: 'BUY', items: list.map(k => ({ t: ITEMS[k].n, r: ITEMS[k].p, id: k })), onSel: (j) => {
+      const bm = menu({ x: 4, y: 58, w: 248, h: 108, title: 'BUY', items: list.map(k => ({ t: ITEMS[k].n, r: price(k), id: k })), onSel: (j) => {
         const id = bm.items[j].id, it = ITEMS[id];
         if (it.t === 'key') { if (G.keys[it.key] || G.flags.spriteBought) { say('MERCHANT: Only one to a customer!'); return; } if (G.gil < it.p) { say('MERCHANT: Come back with more gil, friend.'); return; } G.gil -= it.p; G.keys[it.key] = 1; G.flags.spriteBought = 1; sfx('coin'); say('Received the Jarred Sprite! It glows and buzzes inside the glass.'); return; }
-        qtyPick(it.p, n => { G.gil -= it.p * n; G.inv[id] = (G.inv[id] || 0) + n; sfx('coin'); });
+        const pr = price(id); qtyPick(pr, n => { G.gil -= pr * n; G.inv[id] = (G.inv[id] || 0) + n; sfx('coin'); });
       }, onCancel: () => { who.id = null; } });
       const up = bm.update; bm.update = () => { up(); who.id = bm.items[bm.sel] && bm.items[bm.sel].id; };
     }
@@ -1140,11 +1166,18 @@ function beginRound() {
   BT.phase = 'cmd'; BT.cmds = []; BT.ci = -1; nextChar(1);
 }
 function nextChar(dir) {
+  const P = G.party, n = P.length, needs = j => able(P[j]) && !autoCmd(j);   // berserk heroes and colosseum fighters pick their own action
   let i = BT.ci + dir;
-  while (i >= 0 && i < 4 && !able(G.party[i])) i += dir;
-  if (i >= 4) { buildQueue(); return; }
-  if (i < 0) { i = BT.ci; if (i < 0 || !able(G.party[i])) { i = 0; while (i < 4 && !able(G.party[i])) i++; } }
+  while (i >= 0 && i < n && !needs(i)) i += dir;
+  if (i >= n) { buildQueue(); return; }
+  if (i < 0) { i = BT.ci; if (i < 0 || !needs(i)) { i = 0; while (i < n && !needs(i)) i++; if (i >= n) { buildQueue(); return; } } }
   BT.ci = i; BT.cmds[i] = null; openCmd();
+}
+function autoCmd(j) {
+  const c = G.party[j];
+  if (BT.opt.colo) { BT.cmds[j] = coloAI(c); return true; }
+  if (berserk(c)) { BT.cmds[j] = { k: 'fight', t: pick(bAliveE()) }; return true; }
+  return false;
 }
 function openCmd() {
   const c = G.party[BT.ci];
@@ -1220,6 +1253,7 @@ function endRoundTick() {
 function checkEnd() {
   if (BT.phase === 'end') return true;
   if (BT.fled) { BT.phase = 'end'; BT.t = 0; BT.msg = ['Escaped!']; BT.endCb = endBattle; for (const c of G.party) { for (const k of ['sleep', 'para', 'silence']) delete c.st[k]; c.buf = {}; } return true; }
+  if (BT.opt.colo) { if (!bAliveE().length) { coloEnd(true); return true; } if (!G.party.some(alive)) { coloEnd(false); return true; } return false; }
   if (!bAliveE().length) { victory(); return true; }
   if (!G.party.some(alive)) { defeat(); return true; }
   return false;
@@ -1250,10 +1284,28 @@ function doAction(a) {
     if (cmd.k === 'fight') {
       const t = retargetE(cmd.t); if (!t) return L;
       const r = physPvE(c, t);
-      L.push({ s: `${c.name} attacks ${t.name}`, fx: step, wait: 18 });
+      L.push({ s: `${c.name} attacks ${cmd.again ? 'again' : t.name}`, fx: step, wait: 18 });
       L.push(r.miss ? { s: 'Miss!', sfx: 'miss', wait: 22 } : { s: `${r.hits > 1 ? r.hits + ' hits! ' : ''}${r.crit ? 'Critical! ' : ''}${r.dmg} damage`, sfx: r.crit ? 'crit' : 'hit', fx: () => { t.flash = 10; dmgFx(t, r.dmg); applyEDmg(t, r.dmg); } });
       if (r.status) L.push({ s: `${t.name} is ${STNAME[r.status]}!` });
+      const steal = r.miss ? 0 : Math.floor(r.dmg * setBonus(c, 'steal', 0));
+      if (steal > 0) L.push({ s: `${c.name} drains ${steal} HP`, sfx: 'heal', fx: () => { c.hp = Math.min(c.mhp, c.hp + steal); spark(c, '#e83030'); }, wait: 22 });
+      // follow-ups run as their own actions so each one sees the result of the last: gear procs, then the next swing
+      const more = [];
+      if (!r.miss) for (const [sp, ch, src] of procList(c)) if (rnd() < ch) more.push({ who: c, side: 'p', cmd: { k: 'proc', sp, src, t } });
+      const left = cmd.left !== undefined ? cmd.left : attackReps(c) - 1;
+      if (left > 0) more.push({ who: c, side: 'p', cmd: { k: 'fight', t, again: 1, left: left - 1 } });
+      BT.queue.unshift(...more);
       return L.concat(killLines(t, r.dmg));
+    }
+    if (cmd.k === 'proc') {
+      const S = SPELLS[cmd.sp]; let t;
+      if (S.tgt === 'eA') t = 'allE'; else if (S.tgt === 'aA') t = 'allA';
+      else if (S.tgt === 'e1') { t = retargetE(cmd.t); if (!t) return L; }
+      else if (S.eff === 'revive') { t = G.party.find(x => x.hp <= 0); if (!t) return L; }
+      else if (S.eff === 'cure') { t = G.party.find(x => alive(x) && S.st.some(k => x.st[k])); if (!t) return L; }
+      else { const live = G.party.filter(alive); if (!live.length) return L; t = live.reduce((a, b) => b.hp / b.mhp < a.hp / a.mhp ? b : a); }
+      L.push({ s: `${cmd.src} casts ${S.n}!`, sfx: 'magic', fx: () => step('cast'), wait: 22 });
+      return L.concat(castSpell(S, c, t));
     }
     if (cmd.k === 'item') {
       const it = ITEMS[cmd.id], t = cmd.t;
@@ -1265,10 +1317,15 @@ function doAction(a) {
     }
     if (cmd.k === 'magic') {
       const S = SPELLS[cmd.sp];
-      if (c.ch[S.lv] <= 0) return [{ s: `${c.name} is out of L${S.lv} magic.` }];
+      if (!cmd.free && c.ch[S.lv] <= 0) return [{ s: `${c.name} is out of L${S.lv} magic.` }];
       if (c.st.silence) return [{ s: `${c.name} is silenced!` }];
-      c.ch[S.lv]--;
-      L.push({ s: `${c.name} casts ${S.n}`, sfx: 'magic', fx: () => step('cast'), wait: 22 });
+      if (!cmd.free) {
+        c.ch[S.lv]--;
+        // double cast / haste: extra casts of the same spell for the same single charge
+        const extra = []; for (let k = 1; k < castReps(c); k++) extra.push({ who: c, side: 'p', cmd: { k: 'magic', sp: cmd.sp, t: cmd.t, free: 1 } });
+        BT.queue.unshift(...extra);
+      }
+      L.push({ s: `${c.name} casts ${S.n}${cmd.free ? ' again' : ''}`, sfx: 'magic', fx: () => step('cast'), wait: 22 });
       return L.concat(castSpell(S, c, cmd.t));
     }
   } else {
@@ -1306,7 +1363,7 @@ function doAction(a) {
 }
 const STNAME = { poison: 'poisoned', stone: 'turned to stone', sleep: 'asleep', para: 'paralyzed', silence: 'silenced' };
 function physPvE(c, t) {
-  const hits = hitsOf(c) * (c.buf.haste ? 2 : 1), it = c.eq.w ? ITEMS[c.eq.w] : null;
+  const hits = hitsOf(c) * (hasted(c) ? 2 : 1), it = c.eq.w ? ITEMS[c.eq.w] : null;
   let dmg = 0, landed = 0, crit = false, status = null;
   for (let h = 0; h < hits; h++) {
     const chance = clamp(70 + accOf(c) - Math.floor(t.m.agi / 2) + (t.st.sleep || t.st.para ? 40 : 0), 20, 99);
@@ -1339,7 +1396,7 @@ function castSpell(S, c, tsel) {
   if (S.eff === 'dmg' || S.eff === 'undead') {
     for (const t of ens) {
       if (S.eff === 'undead' && !t.m.undead) { L.push({ s: `${t.name}: no effect`, wait: 18 }); continue; }
-      let d = Math.round((S.pow * (1 + rnd() * .6) + c.int * .6) * elemMult(S.el, t));
+      let d = Math.round((S.pow * (1 + rnd() * .6) + c.int * .6) * elemMult(S.el, t) * spellMult(c));
       L.push({ s: `${t.name} takes ${d}`, sfx: 'hit', fx: () => { t.flash = 10; spark(t, S.el === 'fire' ? '#f86818' : S.el === 'ice' ? '#a8e8f8' : S.el === 'bolt' ? '#f8f858' : '#f8f8f8'); dmgFx(t, d); applyEDmg(t, d); }, wait: 26 });
       L.push(...killLines(t, d).map(l => Object.assign(l, { s: l.s })));
       fixKill(L, t, d);
@@ -1357,7 +1414,7 @@ function castSpell(S, c, tsel) {
       } else L.push({ s: `${t.name}: missed`, wait: 18 });
     }
   } else if (S.eff === 'heal') {
-    for (const t of als) { if (t.hp <= 0 || t.st.stone) continue; const h = Math.round(S.pow * (1 + rnd() * .5) + c.int / 2); L.push({ s: `${t.name} recovers ${Math.min(h, t.mhp - t.hp)} HP`, sfx: 'heal', fx: () => { t.hp = Math.min(t.mhp, t.hp + h); spark(t, '#78f8a8'); }, wait: 22 }); }
+    for (const t of als) { if (t.hp <= 0 || t.st.stone) continue; const h = Math.round((S.pow * (1 + rnd() * .5) + c.int / 2) * spellMult(c)); L.push({ s: `${t.name} recovers ${Math.min(h, t.mhp - t.hp)} HP`, sfx: 'heal', fx: () => { t.hp = Math.min(t.mhp, t.hp + h); spark(t, '#78f8a8'); }, wait: 22 }); }
   } else if (S.eff === 'cure') {
     for (const t of als) L.push({ s: `${t.name} is cured`, sfx: 'heal', fx: () => { for (const s of S.st) delete t.st[s]; spark(t, '#78f8a8'); } });
   } else if (S.eff === 'revive') {
@@ -1415,7 +1472,7 @@ function victory() {
     while (c.lv < MAX_LV && c.xp >= xpFor(c.lv + 1)) {
       const r = gainLevel(c), slot = c.uid !== undefined ? c.uid : G.party.indexOf(c);
       lines.push(`${c.name} reached level ${c.lv}! HP +${r.hp}${r.up.length ? ', ' + r.up.map(s => s.toUpperCase()).join(' ') + ' up' : ''}`);
-      reward(`lv:${slot}:${c.lv}`, 'level', `${c.name} reached level ${c.lv}`);
+      if (!c.recruit) reward(`lv:${slot}:${c.lv}`, 'level', `${c.name} reached level ${c.lv}`);   // colosseum recruits pay no village rewards
     }
   }
   for (const id of rollDrops(BT.enemies.length)) { G.inv[id] = (G.inv[id] || 0) + 1; lines.push(`Found ${ITEMS[id].n}!`); }
@@ -1520,10 +1577,19 @@ function battleDraw() {
 /* =============================== ENDING =============================== */
 let END = null;
 function startEnding() {
-  MODE = 'ending'; END = { t: 0 }; playMusic('title'); G.flags.done = 1; save(true);
+  MODE = 'ending'; END = { t: 0 }; playMusic('title'); G.flags.done = 1;
+  // after the credits the party stands beside the airship on the world map, with the colosseum risen
+  G.pos = { m: 'world', x: G.air ? G.air.x : LOCS.aldenmoor.x, y: G.air ? G.air.y : LOCS.aldenmoor.y + 1, f: 0 }; G.veh = 'foot';
+  save(true);
 }
-const CREDITS = ['THE FOUR CRYSTALS SHINE', '', 'THE LOOP IS BROKEN.', 'THE FIENDS WILL NOT RETURN.', '', 'NO ONE IN ALDENMOOR', 'REMEMBERS THE WARRIORS', 'WHO SAVED THEM...', '', '...BUT THE VILLAGE OF GSD', 'GAINED A LOT OF NEW WORKERS.', '', '', 'LEGEND OF THE FOUR CRYSTALS', 'A GSD CONSULTANTS GAME', '', 'THANK YOU FOR PLAYING', '', '', 'THE END'];
-function endingUpdate() { END.t++; if (END.t > 1500 && (A() || B())) { MODE = 'title'; titleMenu = null; } }
+const CREDITS = ['THE FOUR CRYSTALS SHINE', '', 'THE LOOP IS BROKEN.', 'THE FIENDS WILL NOT RETURN.', '', 'NO ONE IN ALDENMOOR', 'REMEMBERS THE WARRIORS', 'WHO SAVED THEM...', '', '...BUT THE VILLAGE OF GSD', 'GAINED A LOT OF NEW WORKERS.', '', '', 'LEGEND OF THE FOUR CRYSTALS', 'A GSD CONSULTANTS GAME', '', 'THANK YOU FOR PLAYING', '', '', 'A LETTER SEALED IN GOLD', 'FINDS THE PARTY...', '', 'THE COLOSSEUM HAS RISEN', 'FROM THE SEA, SOUTHEAST', 'OF ALDENMOOR.', '', 'CHAMPIONS, BRING YOUR', 'TREASURES. THE ARENA AWAITS.', '', '', 'THE END?'];
+function endingUpdate() {
+  END.t++;
+  if (END.t > 2100 && (A() || B())) {
+    MODE = 'map'; loadMap('world', 0, true);
+    sayAll(['A gold-sealed letter: "Champions of the Four Crystals! The COLOSSEUM has risen from the sea southeast of Aldenmoor."', '"Wager your treasures, win legendary gear, and meet new fighters who want to join you. Sail or fly in. -- The Arena Master"']);
+  }
+}
 function endingDraw() {
   g.fillStyle = '#000'; g.fillRect(0, 0, SW, SH); drawStars();
   CREDITS.forEach((l, i) => { const y = 250 + i * 16 - END.t * .35; const yy = i === CREDITS.length - 1 ? Math.max(112, y) : y; if (yy > -10 && yy < 250) txt(g, l, 128 - l.length * 3, yy, i === CREDITS.length - 1 ? '#f8d838' : '#fff'); });
