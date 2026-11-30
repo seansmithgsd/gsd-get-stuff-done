@@ -1449,8 +1449,10 @@ function boardShape(n, hard) {
   let pool = open; if (hard && open.some(s => s.split) && r() < .7) pool = open.filter(s => s.split);
   const sh = pool[(r() * pool.length) | 0].k;
   const sizes = n < 21 ? [7, 8] : [7, 8, 9];
-  let bw = sizes[(r() * sizes.length) | 0], bh = sizes[(r() * sizes.length) | 0];
-  if (sh === 'splitV' || sh === 'islands' || sh === 'plus' || sh === 'diamond') bw = 9;
+  // width is capped at 8 columns so the tiles stay big on a phone; height can still reach 9
+  let bw = [7, 8][(r() * 2) | 0], bh = sizes[(r() * sizes.length) | 0];
+  if (sh === 'splitV' || sh === 'islands') bw = 7;   // 7 wide keeps the vertical gap centered (3 | gap | 3)
+  if (sh === 'plus' || sh === 'diamond') bw = 8;
   if (sh === 'splitH' || sh === 'islands' || sh === 'plus' || sh === 'diamond') bh = 9;
   return { shape: sh, bw, bh };
 }
