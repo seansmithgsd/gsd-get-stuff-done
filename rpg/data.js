@@ -243,14 +243,14 @@ const ITEM_DESC = {
 /* ---------------- COLOSSEUM (post-game) ----------------
    New gear: anyone can wear it, no level limits, cannot be sold.
    powers: dbl = attacks twice, dcast = casts twice for 1 charge, hst = Haste, bers = Berserk (4 auto-attacks, no magic/items),
-           proc = [spell, chance] cast for free when the wearer attacks.
+           proc = [spell, chance] cast for free when the wearer attacks. Set bonus guard = damage taken multiplier.
    set = one of COLO_SETS; wearing all 4 pieces adds the set bonus. */
 const COLO_SETS = {
   ronin: { n: 'Ronin', bonus: { hst: 1 }, d: 'HASTE' },
-  echo: { n: 'Echo', bonus: { mpow: 1.5 }, d: 'SPELLS +50%' },
+  echo: { n: 'Echo', bonus: { mpow: 1.5, hst: 1, guard: .5 }, d: 'SPELLS +50%, HASTE, HALF DMG' },
   gale: { n: 'Gale', bonus: { dbl: 1 }, d: 'DOUBLE ATTACK' },
   ravager: { n: 'Ravager', bonus: { steal: .25 }, d: 'DRAIN 25% OF HITS' },
-  saint: { n: 'Saint', bonus: { immune: 1 }, d: 'BLOCKS ALL STATUS' },
+  saint: { n: 'Saint', bonus: { immune: 1, guard: .5 }, d: 'NO STATUS, HALF DMG' },
   jester: { n: 'Jester', bonus: { procx: 2 }, d: 'DOUBLE PROC CHANCE' },
 };
 const COLO_ITEMS = {

@@ -197,6 +197,7 @@ function berserk(c) { return hasPow(c, 'bers'); }
 function attackReps(c) { return berserk(c) ? 4 : hasPow(c, 'dbl') ? 2 : 1; }      // haste doubles the hits inside each attack
 function castReps(c) { return (hasPow(c, 'dcast') ? 2 : 1) * (hasted(c) ? 2 : 1); }
 function spellMult(c) { return setBonus(c, 'mpow', 1); }
+function guardOf(c) { return setBonus(c, 'guard', 1); }   // damage taken multiplier (caster sets)
 function procList(c) { const x = setBonus(c, 'procx', 1); return eqList(c).filter(it => it.proc).map(it => [it.proc[0], Math.min(.9, it.proc[1] * x), it.n]); }
 function powText(it) {
   const p = [];
@@ -1345,7 +1346,7 @@ function doAction(a) {
     for (let h = 0; h < hits; h++) {
       const chance = clamp(68 + e.m.lv - evaOf(t) - (t.buf.eva || 0) + (t.st.sleep || t.st.para ? 40 : 0), 20, 98);
       if (rnd() * 100 >= chance) { miss++; continue; }
-      let d = Math.round(e.m.atk * (1 + rnd() * .5) - (defOf(t) + (t.buf.def || 0)) / 2 - (e.buf.weak || 0)); d = Math.max(1, d);
+      let d = Math.round(e.m.atk * (1 + rnd() * .5) - (defOf(t) + (t.buf.def || 0)) / 2 - (e.buf.weak || 0)); d = Math.max(1, Math.round(d * guardOf(t)));
       total += d;
       if (e.m.status && !immune(t) && rnd() < .22) status = e.m.status;
     }
@@ -1434,7 +1435,7 @@ function monSpell(S, e) {
   const L = [];
   if (S.eff === 'dmg') {
     const ts = S.tgt === 'eA' ? G.party.filter(alive) : [pick(partyWeights())].filter(Boolean);
-    for (const t of ts) { const d = Math.max(1, Math.round(S.pow * (.7 + rnd() * .4) * elemMult(S.el, t, true))); L.push(partyHit(t, d, S.el)); }
+    for (const t of ts) { const d = Math.max(1, Math.round(S.pow * (.7 + rnd() * .4) * elemMult(S.el, t, true) * guardOf(t))); L.push(partyHit(t, d, S.el)); }
   } else if (S.eff === 'stat' || S.eff === 'kill') {
     const ts = S.tgt === 'eA' ? G.party.filter(alive) : [pick(partyWeights())].filter(Boolean);
     for (const t of ts) {
@@ -1451,7 +1452,7 @@ function monSkill(K, e) {
   const ts = K.tgt === 'aA' ? G.party.filter(alive) : [pick(partyWeights())].filter(Boolean);
   for (const t of ts) {
     if (K.st) { if (immune(t) || rnd() * 100 > K.ch) { L.push({ s: `${t.name} resists`, wait: 18 }); continue; } L.push({ s: `${t.name} is ${STNAME[K.st]}!`, fx: () => { t.st[K.st] = 1; } }); continue; }
-    const d = Math.max(1, Math.round(e.m.atk * K.pow * (.6 + rnd() * .3) * elemMult(K.el, t, true) - (K.el ? 0 : defOf(t) / 4)));
+    const d = Math.max(1, Math.round((e.m.atk * K.pow * (.6 + rnd() * .3) * elemMult(K.el, t, true) - (K.el ? 0 : defOf(t) / 4)) * guardOf(t)));
     L.push(partyHit(t, d, K.el));
     if (K.drain) L.push({ s: `${e.name} drinks the life`, fx: () => { e.hp = Math.min(e.mhp, e.hp + d); } });
   }
@@ -1472,7 +1473,7 @@ function victory() {
     while (c.lv < MAX_LV && c.xp >= xpFor(c.lv + 1)) {
       const r = gainLevel(c), slot = c.uid !== undefined ? c.uid : G.party.indexOf(c);
       lines.push(`${c.name} reached level ${c.lv}! HP +${r.hp}${r.up.length ? ', ' + r.up.map(s => s.toUpperCase()).join(' ') + ' up' : ''}`);
-      if (!c.recruit) reward(`lv:${slot}:${c.lv}`, 'level', `${c.name} reached level ${c.lv}`);   // colosseum recruits pay no village rewards
+      reward(`lv:${slot}:${c.lv}`, 'level', `${c.name} reached level ${c.lv}`);
     }
   }
   for (const id of rollDrops(BT.enemies.length)) { G.inv[id] = (G.inv[id] || 0) + 1; lines.push(`Found ${ITEMS[id].n}!`); }

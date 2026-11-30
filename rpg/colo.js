@@ -6,6 +6,7 @@
    SHOP: every existing item, the 7 end-game items at 50,000 gil.
    RECRUIT: new heroes (pick class + name, start Lv 1), roster of 12; benched heroes hang out here and get no EXP.
             Each recruit reopens the Trial of the Dragon King (the rotted drakes rise again in the Spire of Proof).
+   Level-ups here pay the village like any other level-up.
    Data (items, sets, prize table, foes) lives in data.js under COLOSSEUM. */
 const ROSTER_MAX = 12;
 function roster() { return G.party.concat(G.bench || []); }
@@ -91,12 +92,12 @@ function coloAI(c) {
   const t = bAliveE()[0];
   if (berserk(c) || !t) return { k: 'fight', t };
   const can = sp => c.ch[SPELLS[sp].lv] > 0 && !c.st.silence;
-  if (c.hp < c.mhp * .35) {
+  if (c.hp < c.mhp * .45) {
     const h = c.spells.filter(sp => SPELLS[sp].eff === 'heal' && can(sp)).sort((a, b) => SPELLS[b].pow - SPELLS[a].pow)[0];
     if (h) return { k: 'magic', sp: h, t: SPELLS[h].tgt === 'aA' ? 'allA' : c };
   }
   const d = c.spells.filter(sp => SPELLS[sp].eff === 'dmg' && can(sp) && t.m.res !== SPELLS[sp].el).sort((a, b) => SPELLS[b].pow * elemMult(SPELLS[b].el, t) - SPELLS[a].pow * elemMult(SPELLS[a].el, t))[0];
-  if (d && rnd() < (c.int > c.str ? .85 : .3)) return { k: 'magic', sp: d, t: SPELLS[d].tgt === 'eA' ? 'allE' : t };
+  if (d && rnd() < (c.int > c.str ? .95 : .3)) return { k: 'magic', sp: d, t: SPELLS[d].tgt === 'eA' ? 'allE' : t };
   return { k: 'fight', t };
 }
 function coloEnd(won) {
@@ -107,7 +108,7 @@ function coloEnd(won) {
     lines.push(`${c.name} wins! ${xp} EXP`, `Received the ${ITEMS[o.prize].n}!`);
     G.inv[o.prize] = (G.inv[o.prize] || 0) + 1;
     c.xp += xp;
-    while (c.lv < MAX_LV && c.xp >= xpFor(c.lv + 1)) { const r = gainLevel(c); lines.push(`${c.name} reached level ${c.lv}! HP +${r.hp}${r.up.length ? ', ' + r.up.map(s => s.toUpperCase()).join(' ') + ' up' : ''}`); }
+    while (c.lv < MAX_LV && c.xp >= xpFor(c.lv + 1)) { const r = gainLevel(c); reward(`lv:${c.uid}:${c.lv}`, 'level', `${c.name} reached level ${c.lv}`); lines.push(`${c.name} reached level ${c.lv}! HP +${r.hp}${r.up.length ? ', ' + r.up.map(s => s.toUpperCase()).join(' ') + ' up' : ''}`); }
     stopMusic(); playMusic('victory', true);
     if (lines.some(l => /reached level/.test(l))) sfx('level');
   } else {
