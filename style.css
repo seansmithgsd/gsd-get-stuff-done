@@ -289,3 +289,19 @@ body.insuper #toast{display:none}
 .rm .rmr.net .rmv{grid-column:2;font-size:13px}
 .rm .rmo{grid-column:2;font-size:12px;color:var(--muted)}
 .rm .pos,.panel .pos{color:#15803d}.rm .neg,.panel b.neg{color:#dc2626}
+/* Resource Management bar graph: above the center line = collecting, below = using */
+.rmg{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-around;padding:10px 6px}
+.rmg .rgc{background:none;border:2px solid transparent;border-radius:10px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;font:inherit;color:var(--ink)}
+.rmg .rgc.on{border-color:var(--gold);background:#fffbeb}
+.rmg .rgb{position:relative;width:18px;background:#eef2ff;border-radius:4px}
+.rmg .rgb::after{content:'';position:absolute;left:-5px;right:-5px;top:50%;height:2px;background:#64748b}
+.rmg .rgb i{position:absolute;left:2px;right:2px}
+.rmg .rgb .up{bottom:50%;border-radius:3px 3px 0 0}
+.rmg .rgb .dn{top:50%;background:#ef4444;border-radius:0 0 3px 3px}
+.rmg .rgv{font-size:11px;font-weight:700}
+.rmg .rgn{font-size:12px;font-weight:700;margin-top:2px}
+.rmg .rgc>b{font-size:12px}
+.rmg .pos,.rmg b.pos{color:#15803d}.rmg .neg,.rmg b.neg{color:#dc2626}
+@media (max-width:440px){#tabs button{font-size:12px;padding:14px 6px}#tabs .more{padding:14px 10px}}
+#tabs button.two{white-space:normal;max-width:90px;line-height:1.1;padding-top:6px;padding-bottom:6px}
+#tabmenu button.two{max-width:none}

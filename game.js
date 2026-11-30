@@ -687,7 +687,7 @@ function setView(v) {
   if (v === 'orb') { loadOrb(); if (ME) loadOrbExtras(); }
   refresh(true);
 }
-document.querySelectorAll('#tabs button[data-v]').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+document.querySelectorAll('#tabs button[data-v]').forEach(b => b.addEventListener('click', () => { countTab(b.dataset.v); setView(b.dataset.v); }));
 
 function layout() {
   document.documentElement.style.setProperty('--toph', $('#top').offsetHeight + 'px');
@@ -699,25 +699,37 @@ window.addEventListener('resize', layout);
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => layout()); ro.observe($('#top')); ro.observe($('#tabs')); }
 
 const RES_COL = { food: '#e11d48', wood: '#a0622d', stone: '#9aa5b1', iron: '#6b7a8a', coal: '#374151', steel: '#a5b4c4', planks: '#d4a056', gears: '#64748b', wires: '#ea580c', copper: '#c86f33', silver: '#d8dde2', gold: '#e8b923' };
+let RM_SEL = null;
 function renderRates() {
   const el = $('#v-resources'); if (!el || view !== 'resources') return;
   const R = rates(), keys = Object.keys(RES_COL).filter(k => R[k] && (R[k].p > .01 || R[k].c > .01));
   const n1 = v => (+v.toFixed(1)).toLocaleString(), n0 = v => Math.round(v).toLocaleString();
   const dur = min => { if (!isFinite(min)) return '—'; const h = Math.floor(min / 60), d = Math.floor(h / 24); return d ? `${d}d ${h % 24}h` : h ? `${h}h ${Math.floor(min % 60)}m` : `${Math.max(1, Math.ceil(min))}m`; };
   const name = k => k[0].toUpperCase() + k.slice(1);
-  let html = '<h2>Resource Management</h2>' + `<div class="small">${S.workers.length} AI workers · rates from every assigned worker, live${starving() ? ' · <b class="neg">STARVING — workers slowed</b>' : ''}</div>`;
-  if (!keys.length) html += '<div class="card">No production yet — win puzzles to recruit AI workers.</div>';
-  else html += keys.map(k => {
-    const p = R[k].p, c = R[k].c, net = p - c, m = Math.max(p, c) || 1, have = S.res[k] || 0;
+  let html = '<h2>Resource Management</h2>' + `<div class="small">${S.workers.length} AI workers · per minute · above the line = collecting, below = using · tap a resource for details${starving() ? ' · <b class="neg">STARVING — workers slowed</b>' : ''}</div>`;
+  if (!keys.length) { el.innerHTML = html + '<div class="card">No production yet — win puzzles to recruit AI workers.</div>'; return; }
+  if (RM_SEL && !keys.includes(RM_SEL)) RM_SEL = null;
+  const H = 46;   // px from the center line to the top/bottom of each bar
+  html += '<div class="card rmg">' + keys.map(k => {
+    const p = R[k].p, c = R[k].c, net = p - c, m = Math.max(p, c) || 1, up = Math.round(H * p / m), dn = Math.round(H * c / m);
+    return `<button class="rgc${RM_SEL === k ? ' on' : ''}" data-rm="${k}" title="${name(k)}: +${n1(p)} collected, −${n1(c)} used per minute">
+      <span class="rgv pos">+${n1(p)}</span>
+      <span class="rgb" style="height:${2 * H}px"><i class="up" style="height:${up}px;background:${RES_COL[k]}"></i><i class="dn" style="height:${dn}px"></i></span>
+      <span class="rgv neg">${c > .01 ? '−' + n1(c) : '0'}</span>
+      <span class="rgn">${name(k)}</span><b class="${net < -.01 ? 'neg' : 'pos'}">${net >= 0 ? '+' : '−'}${n1(Math.abs(net))}</b></button>`;
+  }).join('') + '</div>';
+  if (RM_SEL) {
+    const k = RM_SEL, p = R[k].p, c = R[k].c, net = p - c, m = Math.max(p, c) || 1, have = S.res[k] || 0;
     const pw = (100 * p / m).toFixed(1), cw = (100 * c / m).toFixed(1);
     const out = net < -.01 ? (have > 0 ? `Runs out in <b class="neg">${dur(have / -net)}</b>` : '<b class="neg">Empty</b>') : '';
-    return `<div class="card rm"><div class="rmh"><span class="rmn"><i style="background:${RES_COL[k]}"></i>${name(k)}</span><span class="rms">Stock <b>${n0(have)}</b></span></div>
-      <div class="rmr"><span class="rml">Collecting</span><span class="rmb"><b class="up" style="width:${pw}%;background:${RES_COL[k]}"></b></span><span class="rmv pos">+${n1(p)}/min · +${n0(p * 60)}/hr</span></div>
-      <div class="rmr"><span class="rml">Using</span><span class="rmb"><b class="dn" style="width:${cw}%"></b></span><span class="rmv neg">−${n1(c)}/min · −${n0(c * 60)}/hr</span></div>
+    html += `<div class="card rm"><div class="rmh"><span class="rmn"><i style="background:${RES_COL[k]}"></i>${name(k)}</span><span class="rms">Stock <b>${n0(have)}</b></span></div>
+      <div class="rmr"><span class="rml">Collecting</span><span class="rmb"><b class="up" style="width:${pw}%;background:${RES_COL[k]}"></b></span><span class="rmv pos">+${n1(p)}/min · +${n0(p * 60)}/hr · +${n0(p * 1440)}/day</span></div>
+      <div class="rmr"><span class="rml">Using</span><span class="rmb"><b class="dn" style="width:${cw}%"></b></span><span class="rmv neg">−${n1(c)}/min · −${n0(c * 60)}/hr · −${n0(c * 1440)}/day</span></div>
       <div class="rmr net"><span class="rml">Net</span><span class="rmv ${net < -.01 ? 'neg' : 'pos'}">${net >= 0 ? '+' : '−'}${n1(Math.abs(net))}/min · ${net >= 0 ? '+' : '−'}${n0(Math.abs(net) * 60)}/hr · ${net >= 0 ? '+' : '−'}${n0(Math.abs(net) * 1440)}/day</span><span class="rmo">${out}</span></div></div>`;
-  }).join('');
+  }
   el.innerHTML = html;
 }
+$('#v-resources').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; RM_SEL = RM_SEL === b.dataset.rm ? null : b.dataset.rm; renderRates(); const d = $('#v-resources .rm'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
 function hud() {
   const R = S.res;
   const it = (c, label, v, warn) => `<span class="r${warn ? ' warn' : ''}"><i style="background:${c}"></i>${label} <b>${v}</b></span>`;
@@ -732,18 +744,23 @@ function hud() {
 }
 
 // ---------------------------------------------------------------- bottom tab bar: tabs that don't fit go behind a ••• button
+const TAB_MAX = 5;
+function tabUse() { try { return JSON.parse(localStorage.getItem('gsd-tabuse') || '{}') || {}; } catch (e) { return {}; } }
+function countTab(v) { try { const u = tabUse(); u[v] = (u[v] || 0) + 1; localStorage.setItem('gsd-tabuse', JSON.stringify(u)); } catch (e) {} }
 function fitTabs() {
   const nav = $('#tabs'); if (!nav) return;
   let more = $('#tabmore');
   if (!more) { more = document.createElement('button'); more.id = 'tabmore'; more.className = 'more'; more.title = 'More'; more.textContent = '•••'; nav.appendChild(more); more.addEventListener('click', e => { e.stopPropagation(); toggleTabMenu(); }); }
-  const tabs = [...nav.querySelectorAll('button[data-v]')];
-  nav.classList.add('measure'); tabs.forEach(b => { b.hidden = false; }); more.hidden = false;
-  const avail = nav.clientWidth, mw = more.offsetWidth, ws = tabs.map(b => b.offsetWidth), total = ws.reduce((a, b) => a + b, 0);
-  let fit = tabs.length;
-  if (total > avail) { let sum = mw; fit = 0; while (fit < tabs.length && sum + ws[fit] <= avail) { sum += ws[fit]; fit++; } }
+  const all = [...nav.querySelectorAll('button[data-v]')];
+  // only the TAB_MAX most-selected tabs sit on the bar (kept in their usual order); the rest go behind •••
+  const use = tabUse(), rank = all.map((b, i) => ({ v: b.dataset.v, n: use[b.dataset.v] || 0, i })).sort((a, b) => b.n - a.n || a.i - b.i);
+  const top = new Set(rank.slice(0, TAB_MAX).map(r => r.v)), tabs = all.filter(b => top.has(b.dataset.v));
+  nav.classList.add('measure'); all.forEach(b => { b.hidden = !top.has(b.dataset.v); }); more.hidden = false;
+  const avail = nav.clientWidth, mw = more.offsetWidth, ws = tabs.map(b => b.offsetWidth);
+  let fit = 0, sum = mw; while (fit < tabs.length && sum + ws[fit] <= avail) { sum += ws[fit]; fit++; }
   nav.classList.remove('measure');
   tabs.forEach((b, i) => { b.hidden = i >= fit; });
-  more.hidden = fit >= tabs.length;
+  more.hidden = all.every(b => !b.hidden);
   const hid = tabs.filter(b => b.hidden);
   more.classList.toggle('on', hid.some(b => b.dataset.v === view));
   more.innerHTML = '•••' + (hid.some(b => b.querySelector('.dot')) ? '<span class="dot">!</span>' : '');
@@ -755,7 +772,7 @@ function buildTabMenu() {
 }
 function toggleTabMenu(force) {
   let menu = $('#tabmenu');
-  if (!menu) { menu = document.createElement('div'); menu.id = 'tabmenu'; menu.hidden = true; document.body.appendChild(menu); menu.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; menu.hidden = true; setView(b.dataset.v); }); }
+  if (!menu) { menu = document.createElement('div'); menu.id = 'tabmenu'; menu.hidden = true; document.body.appendChild(menu); menu.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; menu.hidden = true; countTab(b.dataset.v); setView(b.dataset.v); }); }
   menu.hidden = force === false ? true : !menu.hidden;
   if (!menu.hidden) buildTabMenu();
 }
