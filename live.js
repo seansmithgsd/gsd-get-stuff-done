@@ -258,7 +258,7 @@ function startForage(w, i, j, loud) {
   w.claiming = true;
   liveClaim(x, y, ok => {
     w.claiming = false;
-    if (!ok) { if (loud) toast(`Someone got there first — ${NODE_NAME[T.n]} is used up`); if (!w.task) autoAssign(w); refresh(true); return; }
+    if (!ok) { if (!w.task) autoAssign(w); refresh(true); return; }
     const tr = travelSecs(i, j), work = taskTime(w, tk), dur = work + tr * 2;
     w.task = { kind: tk, dur, prog: 0, target: [i, j], ext: [x, y], tf: tr / dur }; w.repeat = true;
     if (loud) toast(`${w.name} → ${TASKS[tk].n} (${T.kind === 'wild' ? 'wild land' : T.v.name + "'s village"})`);

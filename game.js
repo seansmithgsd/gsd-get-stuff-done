@@ -393,7 +393,7 @@ function finishTask(w, quiet) {
   let tgt = t.target;
   if (NODES.includes(NT) && tgt) {
     const k = tgt[1] * W + mod(tgt[0], W);
-    if (MAP.node[k] === NT) { const st0 = stageOf(tgt[0], tgt[1]); S.used = S.used || {}; S.used[k] = (S.used[k] || 0) + 1; if (stageOf(tgt[0], tgt[1]) !== st0) layerDirty = true; if (S.used[k] >= MAP.amt[k]) { MAP.node[k] = null; layerDirty = true; (S.dep = S.dep || {})[k] = { n: NT, t: simNow() }; if (!quiet) toast(`${NODE_NAME[NT]} used up`); } }
+    if (MAP.node[k] === NT) { const st0 = stageOf(tgt[0], tgt[1]); S.used = S.used || {}; S.used[k] = (S.used[k] || 0) + 1; if (stageOf(tgt[0], tgt[1]) !== st0) layerDirty = true; if (S.used[k] >= MAP.amt[k]) { MAP.node[k] = null; layerDirty = true; (S.dep = S.dep || {})[k] = { n: NT, t: simNow() }; } }
     if (MAP.node[k] !== NT) tgt = null;
   }
   // on a fallback (deadwood / quarry cutting) and the real source is back: go back to it
@@ -779,6 +779,16 @@ function toggleTabMenu(force) {
 document.addEventListener('click', e => { const m = $('#tabmenu'); if (m && !m.hidden && !e.target.closest('#tabmenu,#tabmore')) m.hidden = true; });
 window.addEventListener('resize', () => fitTabs());
 
+// re-render a panel without wiping what the player is typing: keeps input/select values, focus and cursor
+function setKeep(el, html) {
+  if (!el) return;
+  const vals = {}, act = document.activeElement, fid = act && el.contains(act) && act.id ? act.id : null;
+  let s0 = null, s1 = null; try { if (fid) { s0 = act.selectionStart; s1 = act.selectionEnd; } } catch (e) {}
+  el.querySelectorAll('input[id],select[id],textarea[id]').forEach(i => { vals[i.id] = i.value; });
+  el.innerHTML = html;
+  for (const [id, v] of Object.entries(vals)) { const i = el.querySelector('#' + CSS.escape(id)); if (!i || v === '') continue; if (i.tagName === 'SELECT') { if ([...i.options].some(o => o.value === v)) i.value = v; } else i.value = v; }
+  if (fid) { const i = el.querySelector('#' + CSS.escape(fid)); if (i) { i.focus({ preventScroll: true }); try { if (s0 != null) i.setSelectionRange(s0, s1); } catch (e) {} } }
+}
 let sig = '';
 function refresh(force) {
   hud();
@@ -836,7 +846,7 @@ function renderBuild(force) {
     }
   }
   if (!free().length) html += `<div class="foot">Building needs an AI worker that isn't already building.</div>`;
-  $('#v-build').innerHTML = html;
+  setKeep($('#v-build'), html);
 }
 $('#v-build').addEventListener('click', e => { if (e.target.closest('[data-market]')) return openMarket(); const b = e.target.closest('[data-build]'); if (b && !b.disabled) startBuild(b.dataset.build); });
 
@@ -962,7 +972,7 @@ function renderWorkers(force) {
     html += `<div class="foot">${ME ? `Signed in as <b>${esc(ME.name)}</b> — progress saves to your account.` : 'Guest save on this device only. Sign in on the World tab to keep it.'}<br>
       <a href="https://gsdconsultantsllc.com" target="_blank" rel="noopener">GSD Consultants, LLC</a> · v0.3<br><br>
       <button class="btn sm alt" data-reset>Reset progress</button></div>`;
-    $('#v-workers').innerHTML = html;
+    setKeep($('#v-workers'), html);
     document.querySelectorAll('#v-workers canvas[data-gi]').forEach(c => {
       const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0);
       const G = GROUPS.find(g => g.k === c.dataset.gi); drawResIcon(x, G ? G.icon : c.dataset.gi, 22, 22, 18);
@@ -2687,7 +2697,7 @@ function renderOrb(force) {
   if (!ME.team && ORB.teams.length < ORB.limits.teams) html += `<div class="card"><div class="t">Start a team</div><div style="display:flex;gap:6px;margin-top:6px"><input id="tm-name" maxlength="20" placeholder="Team name" class="inp" style="flex:1"><button class="btn sm go" data-team="create">Create</button></div></div>`;
   html += `<div class="card"><div class="t">Move your village</div><div class="d">${U('migration') ? 'Tap open land on the map and choose “Move village here”. Buildings, workers and research come with you; resources reset to the starting amounts.' : 'Research Migration (#90, Tech tab) to move your village to any open land on the map.'}</div></div>`;
   html += `<div class="foot">Signed in as ${esc(ME.name)} (${esc(ME.email)}) · <button class="btn sm alt" data-logout>Sign out</button></div>`;
-  $('#wpanel').innerHTML = html;
+  setKeep($('#wpanel'), html);
 }
 
 // map input: drag to pan, wheel / pinch to zoom, tap to inspect
