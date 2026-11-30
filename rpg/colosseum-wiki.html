@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colosseum Wiki — Legend of the Four Crystals</title>
+<style>
+  :root { --bg: #0b1030; --win: #2038d0; --line: #fff; --gold: #f8d838; --soft: #a8b8f8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: #fff; font: 15px/1.45 system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 14px 60px; }
+  h1 { color: var(--gold); font-size: 26px; margin: 6px 0 4px; letter-spacing: .5px; }
+  h2 { color: var(--gold); font-size: 19px; margin: 30px 0 8px; }
+  p, li { color: #dfe5ff; }
+  a { color: var(--gold); }
+  .box { background: var(--win); border: 3px solid var(--line); border-radius: 6px; box-shadow: 0 0 0 3px #000; padding: 12px 14px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; color: var(--gold); font-weight: 600; padding: 6px 8px; border-bottom: 2px solid rgba(255,255,255,.5); white-space: nowrap; }
+  td { padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,.18); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  .wrap { overflow-x: auto; }
+  .set { color: var(--gold); font-weight: 600; }
+  .dim { color: var(--soft); }
+  .pow { color: #9ff0b0; }
+  .lv { white-space: nowrap; }
+  .tag { display: inline-block; background: rgba(0,0,0,.3); border-radius: 4px; padding: 0 6px; margin: 1px 4px 1px 0; white-space: nowrap; }
+  input { width: 100%; padding: 9px 11px; font: inherit; border-radius: 6px; border: 2px solid #fff; background: #10184a; color: #fff; margin-bottom: 10px; }
+  .back { color: var(--soft); text-decoration: none; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← GSD</a>
+  <h1>Colosseum Wiki</h1>
+  <p>Legend of the Four Crystals · post-game. The Colosseum rises from the sea southeast of Aldenmoor after the credits. Dock the ship on its south side or land the airship on the island.</p>
+
+  <div class="box">
+    <b class="set">How wagers work</b>
+    <ul>
+      <li>Wager one unequipped item and pick one hero. The hero fights alone and acts on their own.</li>
+      <li>Win: you get the item's prize and the hero gets <b>5× the foe's EXP</b>. Lose: the house keeps your wager.</li>
+      <li>Every item always wins the same prize and always faces the same foe. <b>5% of wagers hit a JACKPOT</b>: the prize becomes a random set piece.</li>
+      <li>Cheap wagers face weak foes, so low-level recruits can level up on Potions. Set pieces face the toughest foes.</li>
+      <li>Save in the Colosseum (SAVE) before a big wager.</li>
+      <li>Every level-up still pays the village +1 AI worker.</li>
+    </ul>
+  </div>
+
+  <h2>Gear powers</h2>
+  <div class="box"><div class="wrap"><table id="powers"></table></div></div>
+
+  <h2>Sets (wear all 4 pieces for the bonus)</h2>
+  <div class="box"><div class="wrap"><table id="sets"></table></div></div>
+
+  <h2>How to get every Colosseum item</h2>
+  <p class="dim">"Wager" lists every item that wins it, with the foe you'll face. Every set piece can also come from any JACKPOT.</p>
+  <div class="box"><div class="wrap"><table id="colo"></table></div></div>
+
+  <h2>Full wager table</h2>
+  <input id="q" placeholder="Search an item, prize or foe...">
+  <div class="box"><div class="wrap"><table id="all"></table></div></div>
+</main>
+<script src="data.js"></script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const N = id => ITEMS[id].n;
+const SLOT = { w: 'Weapon', a: 'Armor', s: 'Shield', h: 'Helm', use: 'Item', camp: 'Camp', warp: 'Field' };
+function stat(it) { return it.t === 'w' ? `ATK ${it.atk} · ACC ${it.acc}` : it.def !== undefined ? `DEF ${it.def}` : ''; }
+function powers(it) {
+  const p = [];
+  if (it.dbl) p.push('Double attack'); if (it.dcast) p.push('Double cast'); if (it.hst) p.push('Haste'); if (it.bers) p.push('Berserk');
+  if (it.proc) p.push(`${Math.round(it.proc[1] * 100)}% ${SPELLS[it.proc[0]].n} on hit`);
+  if (it.res === 'all') p.push('Resist all elements');
+  return p;
+}
+function foe(id) { const m = coloMonster(id); return `${esc(m.name)} <span class="lv dim">LV ${m.lv}</span>`; }
+// where can you get a given item outside the colosseum?
+const SHOP_ITEMS = new Set(); for (const k in SHOPS) if (k !== 'colosseum') for (const t of ['w', 'a', 'i']) (SHOPS[k][t] || []).forEach(x => SHOP_ITEMS.add(x));
+function source(id) {
+  const it = ITEMS[id];
+  if (it.colo) return 'Colosseum only';
+  if (COLO_ENDGAME.includes(id)) return 'Treasure · Colosseum shop 50,000';
+  return SHOP_ITEMS.has(id) ? `Shops · ${COLO_PRICE(id).toLocaleString()} gil` : 'Colosseum shop';
+}
+
+// gear powers legend
+$('#powers').innerHTML = '<tr><th>Power</th><th>What it does</th></tr>' + [
+  ['Double attack', 'Attacks twice per turn.'],
+  ['Haste', 'Doubles hits per attack and doubles spell casts. With double attack: 4 attacks.'],
+  ['Double cast', 'Casts the same spell twice for 1 charge. With Haste: 4 casts.'],
+  ['Berserk', 'Attacks 4 times per turn on its own. Cannot cast spells or use items.'],
+  ['Spell on hit', 'Each attack that lands may cast a spell for free (chance shown per item).'],
+].map(r => `<tr><td class="pow">${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+// sets
+$('#sets').innerHTML = '<tr><th>Set</th><th>Pieces</th><th>Full-set bonus</th></tr>' + Object.entries(COLO_SETS).map(([sid, S]) => {
+  const pieces = Object.keys(COLO_ITEMS).filter(k => COLO_ITEMS[k].set === sid);
+  return `<tr><td class="set">${esc(S.n)}</td><td>${pieces.map(k => `<span class="tag">${esc(N(k))}</span>`).join('')}</td><td>${esc(S.d.replace('DMG', 'DAMAGE TAKEN'))}</td></tr>`;
+}).join('');
+
+// every colosseum item: all wagers that win it
+const winners = {}; for (const w in COLO_PRIZE) (winners[COLO_PRIZE[w]] = winners[COLO_PRIZE[w]] || []).push(w);
+const coloIds = Object.keys(COLO_ITEMS).sort((a, b) => (COLO_ITEMS[a].set || 'zz').localeCompare(COLO_ITEMS[b].set || 'zz') || 'washu'.indexOf(ITEMS[a].t) - 'washu'.indexOf(ITEMS[b].t));
+$('#colo').innerHTML = '<tr><th>Item</th><th>Set</th><th>Stats</th><th>Powers</th><th>Wager (foe)</th></tr>' + coloIds.map(id => {
+  const it = ITEMS[id], ws = (winners[id] || []).sort((a, b) => coloValue(a) - coloValue(b));
+  return `<tr><td><b>${esc(it.n)}</b><div class="dim">${SLOT[it.t]}</div></td><td class="set">${it.set ? esc(COLO_SETS[it.set].n) : '—'}</td><td class="lv">${stat(it)}</td>
+    <td class="pow">${powers(it).join('<br>') || '—'}</td>
+    <td>${ws.map(w => `<div><b>${esc(N(w))}</b> → ${foe(w)} <span class="dim">· ${esc(source(w))}</span></div>`).join('')}${it.set ? '<div class="dim">or any JACKPOT</div>' : ''}</td></tr>`;
+}).join('');
+
+// full wager table (searchable)
+const rows = Object.keys(COLO_PRIZE).sort((a, b) => coloValue(a) - coloValue(b)).map(w => {
+  const m = coloMonster(w), pz = COLO_PRIZE[w];
+  return { key: (N(w) + ' ' + N(pz) + ' ' + m.name).toLowerCase(),
+    html: `<tr><td><b>${esc(N(w))}</b><div class="dim">${esc(source(w))}</div></td><td>${esc(m.name)}</td><td class="lv">${m.lv}</td><td>${m.hp.toLocaleString()}</td><td>${(m.xp * 5).toLocaleString()}</td><td><b>${esc(N(pz))}</b>${ITEMS[pz].colo ? ' <span class="dim">(Colosseum)</span>' : ''}</td></tr>` };
+});
+const head = '<tr><th>Wager</th><th>Foe</th><th>LV</th><th>HP</th><th>EXP (win)</th><th>Prize</th></tr>';
+function drawAll() { const q = $('#q').value.trim().toLowerCase(); $('#all').innerHTML = head + rows.filter(r => !q || r.key.includes(q)).map(r => r.html).join(''); }
+$('#q').addEventListener('input', drawAll); drawAll();
+</script>
+</body>
+</html>
