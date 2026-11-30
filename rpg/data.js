@@ -1,7 +1,7 @@
 'use strict';
 /* Legend of the Four Crystals — game data. Original names; quest structure, pacing and leveling modeled on the classic NES RPG arc. */
 const GAME_TITLE = 'LEGEND OF THE FOUR CRYSTALS';
-const MAX_LV = 50;
+const MAX_LV = Infinity;   // no level cap (was 50)
 const xpFor = L => L <= 1 ? 0 : Math.round(40 * Math.pow(L - 1, 2.6));   // total xp to reach level L
 
 /* ---------------- classes ---------------- */
