@@ -826,17 +826,18 @@ const STORY = {
     { kind: 'villager', x: 8, y: 9, wander: 1, say: 'The Undersea Spring is just south of town. Below it lies a sunken shrine.' },
     { kind: 'woman', x: 18, y: 9, wander: 1, say: 'A river north of town ends in a waterfall. Something made of metal lives behind it.' },
     { kind: 'merchant', x: 16, y: 15, wander: 1, say: 'Mermaids used to trade with us. Then the sea fiend woke up.' },
+    { kind: 'scholar', x: 6, y: 15, wander: 1, say: 'The sky people of Skyhold only speak the Old Tongue. A scholar in Grevmoor has spent his life studying it.' },
     clinicNPC(11, 6),
   ] },
   skyhold: { npcs: () => [
     { kind: 'robot', x: 13, y: 5, say: () => {
-      if (!G.flags.tongue) return 'KAAL VETH ORU MIN? SHA DEN VEL!';
+      if (!G.flags.tongue) return G.keys.cipher ? 'KAAL VETH ORU MIN? (The elder taps your Cipher Stone and repeats one word: GREVMOOR. GREVMOOR.)' : 'KAAL VETH ORU MIN? SHA DEN VEL!';
       if (G.flags.chimeGot) return 'ELDER: Ring the chime at the Mirage Spire in the northern desert. The wind there will calm.';
       G.flags.chimeGot = 1; G.keys.chime = 1; reward('q:chime', 'quest', QUESTS.chime); sfx('chest'); save(true);
       return 'ELDER: You speak our tongue! Our ancestors built the Sky Citadel above the Mirage Spire. Take this Wind Chime. It will calm the spire\'s winds. Received the Wind Chime!';
     } },
     { kind: 'robot', x: 8, y: 9, wander: 1, say: () => G.flags.tongue ? 'We fled to this isle when the air fiend took the citadel.' : 'ORU ORU. VEL SHAN?' },
-    { kind: 'robot', x: 18, y: 9, wander: 1, say: () => G.flags.tongue ? 'Ironwardens still patrol the citadel. Run if you see one.' : 'MIN DA KORA.' },
+    { kind: 'robot', x: 18, y: 9, wander: 1, say: () => G.flags.tongue ? 'Ironwardens still patrol the citadel. Run if you see one.' : 'MIN DA KORA... GREVMOOR... KORA. (You only catch the word GREVMOOR.)' },
     clinicNPC(11, 6),
   ] },
 };
@@ -893,10 +894,32 @@ function choosePartner(panel, cb, filter) {
   }, draw() {} };
   panel.sel = 0; push(ctl);
 }
+// description box under item / key item lists (3 lines)
+function descBox(lines) { win(4, 182, 248, 54); lines.slice(0, 4).forEach((l, i) => txt(g, l, 12, 189 + i * 11, i === 0 ? '#f8d838' : '#fff')); }
+const WHO_NAME = { W: 'Warrior', M: 'Brawler', R: 'Rogue', S: 'Spellblade', C: 'Cleric', B: 'Sorcerer' };
+function itemDesc(id) {
+  const it = ITEMS[id]; if (!it) return [];
+  const flavor = ITEM_DESC[id];
+  if (it.t === 'w' || it.t === 'a' || it.t === 's' || it.t === 'h') {
+    const kind = { w: 'WEAPON', a: 'BODY ARMOR', s: 'SHIELD', h: 'HELM' }[it.t];
+    const stat = it.t === 'w' ? `ATK ${it.atk}  ACC ${it.acc}` : `DEF ${it.def}`;
+    const extra = it.slay ? (it.slay === 'all' ? ' STRONG VS ALL' : ' STRONG VS ' + it.slay.toUpperCase()) : it.el ? ' ' + it.el.toUpperCase() + ' DAMAGE' : it.res ? ' RESIST ' + (it.res === 'fireice' ? 'FIRE+ICE' : it.res.toUpperCase()) : it.immune ? ' BLOCKS ALL STATUS' : '';
+    const who = it.promoOnly ? 'PALADIN ONLY' : it.who.length >= 6 ? 'ANYONE CAN EQUIP' : [...it.who].map(l => WHO_NAME[l]).join(' ');
+    return [flavor || kind, stat + extra, who];
+  }
+  if (it.t === 'warp') return [flavor || 'Field item', 'Leaves a dungeon and returns', 'you to the world map.'];
+  if (it.t === 'camp') return [flavor || 'Camping gear', `World map only: party +${it.heal >= 9999 ? 'ALL' : it.heal} HP${it.charges ? ', MAGIC' : ''}.`, 'Saves the game.'];
+  if (it.t === 'key') return [it.n].concat(wrap(KEY_DESC[it.key] || '', 39));
+  const lines = [flavor || 'Usable item'];
+  if (it.heal) lines.push(it.heal >= 9999 ? 'Fully restores one ally\'s HP.' : `Restores ${it.heal} HP to one ally.`);
+  if (it.cure) lines.push('Cures ' + it.cure.map(c => ({ poison: 'poison', stone: 'stone', sleep: 'sleep', para: 'paralysis', silence: 'silence' }[c])).join(', ') + '.');
+  if (it.revive) lines.push(`Revives a fallen ally at ${Math.round(it.revive * 100)}% HP.`);
+  return lines;
+}
 function itemMenu(panel) {
   const ids = () => Object.keys(G.inv).filter(k => G.inv[k] > 0);
   const build = () => ids().map(k => ({ t: ITEMS[k].n, r: G.inv[k], dis: !['use', 'camp', 'warp'].includes(ITEMS[k].t), id: k }));
-  const m = menu({ x: 4, y: 120, w: 248, h: 116, cols: 2, items: build(), title: 'ITEMS', onSel: (i) => {
+  const m = menu({ x: 4, y: 120, w: 248, h: 62, cols: 2, items: build(), title: 'ITEMS', extra: mm => { const it = mm.items[mm.sel]; if (it && it.id) descBox(itemDesc(it.id)); }, onSel: (i) => {
     const id = m.items[i].id, it = ITEMS[id];
     if (it.t === 'warp') { if (R.map.kind !== 'dungeon') { say('That only works inside a dungeon.'); return; } G.inv[id]--; if (G.inv[id] <= 0) delete G.inv[id]; UI.length = 0; sfx('magic'); exitDungeonToWorld(); return; }
     if (it.t === 'camp') { if (R.map.kind !== 'world') { say('You can only camp on the world map.'); return; } useCamp(id); m.items = build(); m.sel = Math.min(m.sel, m.items.length - 1); return; }
@@ -917,8 +940,8 @@ function useCamp(id) {
   sfx('heal'); save(); say(`You set up a ${it.n.toLowerCase()} and rest. The game was saved.`);
 }
 function keyItemsMenu() {
-  const items = Object.keys(G.keys).map(k => ({ t: KEY_ITEMS[k] })); if (!items.length) items.push({ t: '(NONE)', dis: 1 });
-  menu({ x: 4, y: 120, w: 248, h: 116, cols: 2, title: 'KEY ITEMS', items, onSel: () => {} });
+  const items = Object.keys(G.keys).map(k => ({ t: KEY_ITEMS[k], k })); if (!items.length) items.push({ t: '(NONE)', dis: 1 });
+  menu({ x: 4, y: 120, w: 248, h: 62, cols: 2, title: 'KEY ITEMS', items, extra: mm => { const it = mm.items[mm.sel]; if (it && it.k) descBox([it.t].concat(wrap(KEY_DESC[it.k] || '', 39))); }, onSel: () => {} });
 }
 function magicMenu(c, panel) {
   if (!c.spells.length) { say(`${c.name} knows no spells.`); return; }
@@ -1088,6 +1111,8 @@ function battleUpdate() {
   if (BT.phase === 'exec') return execPhase();
   if (BT.phase === 'end') { if (BT.t > 30 && (A() || BT.t > 600)) BT.endCb(); }
 }
+// command phase with no menu open (should not happen): reopen the current fighter's menu
+function cmdPhase() { if (!UI.length && BT.ci >= 0 && BT.ci < 4) openCmd(); }
 function beginRound() {
   BT.phase = 'cmd'; BT.cmds = []; BT.ci = -1; nextChar(1);
 }
@@ -1122,7 +1147,7 @@ function chooseAlly(cb, all, allowDead) {
   const s = { update() {
     if (nav('down')) { i = (i + 1) % 4; sfx('cur'); } if (nav('up')) { i = (i + 3) % 4; sfx('cur'); }
     if (A()) { sfx('ok'); pop(s); cb(all ? 'allA' : G.party[i]); } if (B()) { sfx('cur'); pop(s); }
-  }, draw() { if (all) G.party.forEach((c, k) => hand(184, 28 + k * 28)); else hand(184, 28 + i * 28); } };
+  }, draw() { if (all) G.party.forEach((c, k) => hand(184, 40 + k * 27)); else hand(184, 40 + i * 27); } };
   push(s);
 }
 function chooseSpell(c, cb) {
@@ -1178,7 +1203,7 @@ function checkEnd() {
 }
 function dmgFx(target, n, col = '#fff') { BT.fx.push({ k: 'num', target, n: String(n), col, t: 0, n2: 0, n: 40 }); }
 function spark(target, col) { BT.fx.push({ k: 'spark', target, col, t: 0, n: 18 }); }
-function targetPos(t) { if (t.m) return [t.x + 8 * t.m.scale, t.y + 4]; const i = G.party.indexOf(t); return [208, 24 + i * 28]; }
+function targetPos(t) { if (t.m) return [t.x + 8 * t.m.scale, t.y + 4]; const i = G.party.indexOf(t); return [208, 36 + i * 27]; }
 // a target that died before this turn: hit the next living monster in line (wrapping), never a wasted swing
 function retargetE(t) {
   if (t && t !== 'allE' && !t.dead && t.hp > 0) return t;
@@ -1439,7 +1464,7 @@ function battleDraw() {
   }
   // party
   G.party.forEach((c, i) => {
-    const x = 200 + (BT.partyX[i] || 0) + (i === BT.ci && BT.phase === 'cmd' ? -12 : 0), y = 24 + i * 28 + sh;
+    const x = 200 + (BT.partyX[i] || 0) + (i === BT.ci && BT.phase === 'cmd' ? -12 : 0), y = 36 + i * 27 + sh;
     const pp = BT.ppose && BT.ppose[i] && BT.ppose[i].t > 0 ? BT.ppose[i].p : 'idle';
     if (c.hp <= 0) { if (drawHeroBattle(c, 'ko', x, y)) return; g.save(); g.translate(x + 8, y + 12); g.rotate(Math.PI / 2); g.drawImage(heroSprite(c.cls, c.promo, 2, 0), -8, -8); g.restore(); return; }
     if (!c.st.stone && drawHeroBattle(c, pp, x, y + (c.hp < c.mhp / 4 && pp === 'idle' ? 2 : 0))) { if (c.st.sleep) txt(g, 'Z', x + 12, y - 4, '#f8d838'); return; }

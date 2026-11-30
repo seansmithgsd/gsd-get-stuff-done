@@ -207,3 +207,35 @@ const QUESTS = {
   airship: 'Raise the airship', promote: 'Trial of the Dragon King', breath: 'Free the sprite', cube: 'Claim the Rift Cube', tongue: 'Learn the Old Tongue',
   chime: 'Receive the Wind Chime', dawnblade: 'Forge the Dawnblade', finale: 'Break the endless cycle',
 };
+
+/* ---------------- descriptions (Items / Key Items menus) ---------------- */
+const KEY_DESC = {
+  harp: "Elowen's gift. Its song opens a door through time at the Shrine of the Fallen altar.",
+  eye: "Wenna the witch's stolen eye. Return it to her cave west of Port Halyard.",
+  draught: 'Lifts a sleeping curse. Give it to the elf prince in Sylvanreach.',
+  akey: 'Opens sealed doors, like the old vault in Aldenmoor Castle.',
+  powder: 'Explosive. The dwarves of Hammerdeep need it to finish their canal.',
+  crown: 'The lost Elder Crown. The "king" of Duskhold Keep wants it badly.',
+  garnet: 'A red star gem. The hungry stone giant in the tunnel north of Grevmoor eats gems.',
+  staff: "Oskar's staff. Breaks the stone seal deep inside Rotroot Cavern.",
+  canoe: 'Lets you paddle rivers and lakes. Just walk into the water.',
+  float: 'A stone that floats. Raises a ship of the sky at the Ashen Sands south of Lunaris.',
+  sigil: 'Proof of courage from the Spire. Show it to Aurelion, the Dragon King, on his isle.',
+  sprite: "A sprite in a jar. The spring keeper in Frostvale can set it free.",
+  breath: 'Lets you breathe underwater. Dive in at the Undersea Spring south of Tidewick.',
+  cipher: 'Written in the Old Tongue of the sky people. The scholar in Grevmoor can read it.',
+  cube: 'Opens the warp at the top of the Mirage Spire, up to the Sky Citadel.',
+  chime: 'Calms the howling winds that keep you out of the Mirage Spire in the desert.',
+  starsteel: 'Metal that fell from the stars. The smith at Hammerdeep can forge it.',
+};
+const ITEM_DESC = {
+  potion: 'Basic medicine', hipotion: 'Strong medicine', xpotion: 'Miracle medicine', antidote: 'Bitter herbs', balm: 'Softens stone flesh',
+  waker: 'Sharp salts', feather: 'A burning red plume', tent: 'Camping gear', cottage: 'Folding cottage', lodge: 'A whole lodge in a bag',
+  warpscroll: 'Escape scroll',
+  silverknife: 'Blessed silver blade', silversword: 'Blessed silver blade', silverhammer: 'Blessed silver hammer',
+  runeblade: 'Rune-etched, bites mages', flamesword: 'Wreathed in fire', frostsword: 'Cold as a glacier', dragonlance: 'Forged to slay dragons',
+  thunderblade: 'Crackles with lightning', moonblade: 'Pale blade of moonlight', holymace: 'Smashes the undead', sagestaff: 'Staff of the sages', archstaff: 'Staff of the archmages',
+  kagero: 'Legendary heat-haze blade', dawnblade: 'Starsteel sword of legend',
+  sagerobe: 'Woven by the sages', dragonmail: 'Scales of a red wyrm', shadowgarb: 'Silent black garb', diamondplate: 'Plate of cut diamond', gi: 'A grandmaster\'s gi',
+  flameshield: 'Cool to the touch', iceshield: 'Warm to the touch', aegisshield: 'The legendary shield', ribbon: 'A charm against all harm', circlet: 'A light silver circlet',
+};
