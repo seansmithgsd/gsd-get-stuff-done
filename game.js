@@ -678,7 +678,8 @@ function setView(v) {
   document.body.classList.toggle('inmini', v === 'puzzle' || v === 'super' || v === 'swallow' || v === 'zroute' || v === 'rpg');   // phone: minigames hide the village stats, keep only the tab bar
   if (v !== 'village' && PLACE) cancelPlace();
   document.querySelectorAll('.view').forEach(e => e.classList.toggle('active', e.id === 'v-' + v));
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  document.querySelectorAll('#tabs button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (typeof fitTabs === 'function') { fitTabs(); toggleTabMenu(false); }
   closeSheet();
   if (v === 'puzzle' && !P) startLevel();
   if (v === 'puzzle') sizeBoard();
@@ -686,26 +687,36 @@ function setView(v) {
   if (v === 'orb') { loadOrb(); if (ME) loadOrbExtras(); }
   refresh(true);
 }
-document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+document.querySelectorAll('#tabs button[data-v]').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
 
 function layout() {
   document.documentElement.style.setProperty('--toph', $('#top').offsetHeight + 'px');
   document.documentElement.style.setProperty('--navh', $('#tabs').offsetHeight + 'px');
-  sizeMap(); sizeBoard();
+  sizeMap(); sizeBoard(); fitTabs();
 }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitTabs());
 window.addEventListener('resize', layout);
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => layout()); ro.observe($('#top')); ro.observe($('#tabs')); }
 
-const RES_COL = { food: '#e11d48', wood: '#a0622d', stone: '#9aa5b1', iron: '#6b7a8a', coal: '#374151', steel: '#a5b4c4', planks: '#d4a056', gears: '#64748b', copper: '#c86f33', silver: '#d8dde2', gold: '#e8b923' };
+const RES_COL = { food: '#e11d48', wood: '#a0622d', stone: '#9aa5b1', iron: '#6b7a8a', coal: '#374151', steel: '#a5b4c4', planks: '#d4a056', gears: '#64748b', wires: '#ea580c', copper: '#c86f33', silver: '#d8dde2', gold: '#e8b923' };
 function renderRates() {
+  const el = $('#v-resources'); if (!el || view !== 'resources') return;
   const R = rates(), keys = Object.keys(RES_COL).filter(k => R[k] && (R[k].p > .01 || R[k].c > .01));
-  const el = $('#rates');
-  if (!keys.length) { el.innerHTML = '<span class="small">No production yet — win puzzles to recruit AI workers</span>'; return; }
-  el.innerHTML = keys.map(k => {
-    const p = R[k].p, c = R[k].c, net = p - c, m = Math.max(p, c), up = Math.round(14 * p / m), dn = Math.round(14 * c / m);
-    return `<span class="rt" title="${k}: +${p.toFixed(1)} made, −${c.toFixed(1)} used per minute"><span class="rb"><i class="up" style="height:${up}px;background:${RES_COL[k]}"></i><i class="dn" style="height:${dn}px"></i></span>
-      <span class="rl">${k[0].toUpperCase() + k.slice(1)}</span><b class="${net < -.01 ? 'neg' : 'pos'}">${net >= 0 ? '+' : ''}${(+net.toFixed(1))}</b></span>`;
-  }).join('') + '<span class="small rmin">per min</span>';
+  const n1 = v => (+v.toFixed(1)).toLocaleString(), n0 = v => Math.round(v).toLocaleString();
+  const dur = min => { if (!isFinite(min)) return '—'; const h = Math.floor(min / 60), d = Math.floor(h / 24); return d ? `${d}d ${h % 24}h` : h ? `${h}h ${Math.floor(min % 60)}m` : `${Math.max(1, Math.ceil(min))}m`; };
+  const name = k => k[0].toUpperCase() + k.slice(1);
+  let html = '<h2>Resource Management</h2>' + `<div class="small">${S.workers.length} AI workers · rates from every assigned worker, live${starving() ? ' · <b class="neg">STARVING — workers slowed</b>' : ''}</div>`;
+  if (!keys.length) html += '<div class="card">No production yet — win puzzles to recruit AI workers.</div>';
+  else html += keys.map(k => {
+    const p = R[k].p, c = R[k].c, net = p - c, m = Math.max(p, c) || 1, have = S.res[k] || 0;
+    const pw = (100 * p / m).toFixed(1), cw = (100 * c / m).toFixed(1);
+    const out = net < -.01 ? (have > 0 ? `Runs out in <b class="neg">${dur(have / -net)}</b>` : '<b class="neg">Empty</b>') : '';
+    return `<div class="card rm"><div class="rmh"><span class="rmn"><i style="background:${RES_COL[k]}"></i>${name(k)}</span><span class="rms">Stock <b>${n0(have)}</b></span></div>
+      <div class="rmr"><span class="rml">Collecting</span><span class="rmb"><b class="up" style="width:${pw}%;background:${RES_COL[k]}"></b></span><span class="rmv pos">+${n1(p)}/min · +${n0(p * 60)}/hr</span></div>
+      <div class="rmr"><span class="rml">Using</span><span class="rmb"><b class="dn" style="width:${cw}%"></b></span><span class="rmv neg">−${n1(c)}/min · −${n0(c * 60)}/hr</span></div>
+      <div class="rmr net"><span class="rml">Net</span><span class="rmv ${net < -.01 ? 'neg' : 'pos'}">${net >= 0 ? '+' : '−'}${n1(Math.abs(net))}/min · ${net >= 0 ? '+' : '−'}${n0(Math.abs(net) * 60)}/hr · ${net >= 0 ? '+' : '−'}${n0(Math.abs(net) * 1440)}/day</span><span class="rmo">${out}</span></div></div>`;
+  }).join('');
+  el.innerHTML = html;
 }
 function hud() {
   const R = S.res;
@@ -716,8 +727,40 @@ function hud() {
     `<span class="r">Speedup <b>${fmt(S.bank)}</b></span><span class="r">Workers <b>${S.workers.length}/${housing()}</b>${S.waiting ? ` <b>(+${S.waiting} waiting)</b>` : ''}</span>`;
   renderRates();
   const n = idle().length, tb = document.querySelector('#tabs [data-v=workers]');
-  tb.innerHTML = 'Workers' + (n ? `<span class="dot">${n}</span>` : '');
+  const wh = 'Workers' + (n ? `<span class="dot">${n}</span>` : '');
+  if (tb.innerHTML !== wh) { tb.innerHTML = wh; fitTabs(); }
 }
+
+// ---------------------------------------------------------------- bottom tab bar: tabs that don't fit go behind a ••• button
+function fitTabs() {
+  const nav = $('#tabs'); if (!nav) return;
+  let more = $('#tabmore');
+  if (!more) { more = document.createElement('button'); more.id = 'tabmore'; more.className = 'more'; more.title = 'More'; more.textContent = '•••'; nav.appendChild(more); more.addEventListener('click', e => { e.stopPropagation(); toggleTabMenu(); }); }
+  const tabs = [...nav.querySelectorAll('button[data-v]')];
+  nav.classList.add('measure'); tabs.forEach(b => { b.hidden = false; }); more.hidden = false;
+  const avail = nav.clientWidth, mw = more.offsetWidth, ws = tabs.map(b => b.offsetWidth), total = ws.reduce((a, b) => a + b, 0);
+  let fit = tabs.length;
+  if (total > avail) { let sum = mw; fit = 0; while (fit < tabs.length && sum + ws[fit] <= avail) { sum += ws[fit]; fit++; } }
+  nav.classList.remove('measure');
+  tabs.forEach((b, i) => { b.hidden = i >= fit; });
+  more.hidden = fit >= tabs.length;
+  const hid = tabs.filter(b => b.hidden);
+  more.classList.toggle('on', hid.some(b => b.dataset.v === view));
+  more.innerHTML = '•••' + (hid.some(b => b.querySelector('.dot')) ? '<span class="dot">!</span>' : '');
+  const menu = $('#tabmenu'); if (menu && !menu.hidden) buildTabMenu();
+}
+function buildTabMenu() {
+  const menu = $('#tabmenu');
+  menu.innerHTML = [...$('#tabs').querySelectorAll('button[data-v]')].filter(b => b.hidden).map(b => `<button data-v="${b.dataset.v}" class="${b.dataset.v === view ? 'on' : ''}">${b.innerHTML}</button>`).join('');
+}
+function toggleTabMenu(force) {
+  let menu = $('#tabmenu');
+  if (!menu) { menu = document.createElement('div'); menu.id = 'tabmenu'; menu.hidden = true; document.body.appendChild(menu); menu.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; menu.hidden = true; setView(b.dataset.v); }); }
+  menu.hidden = force === false ? true : !menu.hidden;
+  if (!menu.hidden) buildTabMenu();
+}
+document.addEventListener('click', e => { const m = $('#tabmenu'); if (m && !m.hidden && !e.target.closest('#tabmenu,#tabmore')) m.hidden = true; });
+window.addEventListener('resize', () => fitTabs());
 
 let sig = '';
 function refresh(force) {
@@ -728,6 +771,7 @@ function refresh(force) {
   if (view === 'orb') renderOrb(force);
   if (view === 'tech') renderTech(force);
   if (view === 'puzzle') renderPuzzleHead();
+  if (view === 'resources') renderRates();
   liveProgress();
 }
 function renderHint(force) {
