@@ -106,10 +106,14 @@ addEventListener('message', e => {
   const d = e.data;
   if (d.t === 'pause') { if (AU.ctx) AU.ctx.suspend(); }
   if (d.t === 'reward') toast(d.msg);
-  if (d.t === 'rpgState' && d.save && d.save.party && MODE === 'title') {
-    const local = loadLocal();
-    if (!local || (d.save.saved || 0) > (local.saved || 0)) { try { localStorage.setItem('rpgSave', JSON.stringify(d.save)); } catch (er) {} }
-    if (titleMenu) pop(titleMenu); titleMenu = null;
+  if (d.t === 'rpgState' && MODE === 'title') {
+    const saves = d.saves || [d.save];
+    for (let n = 1; n <= SLOTS; n++) {
+      const sv = saves[n - 1]; if (!sv || !sv.party) continue;
+      const local = loadLocal(n);
+      if (!local || (sv.saved || 0) > (local.saved || 0)) { try { localStorage.setItem(slotKey(n), JSON.stringify(sv)); } catch (er) {} }
+    }
+    UI.length = 0; titleMenu = null;
   }
 });
 addEventListener('focus', () => { if (AU.ctx && AU.ctx.state === 'suspended') AU.ctx.resume(); });
@@ -130,11 +134,14 @@ function mkChar(name, cls) {
   if (cls === 'CLR') c.spells.push('mend'); if (cls === 'SOR') c.spells.push('ember'); if (cls === 'SPB') c.spells.push('ember');
   refill(c); return c;
 }
-function loadLocal() { try { const s = JSON.parse(localStorage.getItem('rpgSave') || 'null'); return s && s.party ? s : null; } catch (e) { return null; } }
+// 3 save slots: slot 1 keeps the original 'rpgSave' key so existing saves land in slot 1
+const SLOTS = 3; let SLOT = 1;
+function slotKey(n) { return n === 1 ? 'rpgSave' : 'rpgSave' + n; }
+function loadLocal(n) { try { const s = JSON.parse(localStorage.getItem(slotKey(n || SLOT)) || 'null'); return s && s.party ? s : null; } catch (e) { return null; } }
 function save(quiet) {
-  if (!G) return; G.saved = Date.now();
-  try { localStorage.setItem('rpgSave', JSON.stringify(G)); } catch (e) {}
-  tell({ t: 'rpgSave', save: G });
+  if (!G) return; G.saved = Date.now(); G.slot = SLOT;
+  try { localStorage.setItem(slotKey(SLOT), JSON.stringify(G)); } catch (e) {}
+  tell({ t: 'rpgSave', slot: SLOT, save: G });
   if (!quiet) toast('GAME SAVED');
 }
 function reward(id, kind, label) {
@@ -263,10 +270,26 @@ let titleMenu = null;
 function drawStars() { for (let i = 0; i < 60; i++) { const x = Math.floor(hsh(i, 1) * 256), y = Math.floor(hsh(i, 2) * 240); if ((R.anim + i * 7) % 90 > 4) px(g, i % 5 ? '#6878c8' : '#fff', x, y); } }
 function titleUpdate() {
   if (!titleMenu) {
-    const has = !!loadLocal();
+    let has = false; for (let n = 1; n <= SLOTS; n++) if (loadLocal(n)) has = true;
     titleMenu = menu({ x: 80, y: 150, w: 96, h: 40, items: [{ t: 'NEW GAME' }, { t: 'CONTINUE', dis: !has }], sel: has ? 1 : 0, noCancel: true,
-      onSel: (i, m) => { pop(m); titleMenu = null; auInit(); if (i === 0) startCreate(); else { G = loadLocal(); migrate(); enterSaved(); } } });
+      onSel: (i) => { auInit(); slotMenu(i === 0); } });
   }
+}
+function slotLabel(n) {
+  const s = loadLocal(n); if (!s) return { t: `SLOT ${n}  - EMPTY -`, empty: true };
+  const t = Math.floor(s.time || 0), hm = `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}`;
+  return { t: `SLOT ${n}  ${s.party[0].name} LV${s.party[0].lv}`, r: hm };
+}
+function slotMenu(isNew) {
+  const items = []; for (let n = 1; n <= SLOTS; n++) { const L = slotLabel(n); items.push({ t: L.t, r: L.r, dis: !isNew && L.empty }); }
+  let sel = 0; if (!isNew) { let best = 0; for (let n = 1; n <= SLOTS; n++) { const s = loadLocal(n); if (s && (s.saved || 0) >= best) { best = s.saved || 0; sel = n - 1; } } }
+  menu({ x: 28, y: 100, w: 200, h: 56, title: isNew ? 'NEW GAME - PICK A SLOT' : 'CONTINUE - PICK A SLOT', items, sel,
+    onSel: (i, m) => {
+      const n = i + 1;
+      const go = () => { UI.length = 0; titleMenu = null; SLOT = n; if (isNew) startCreate(); else { G = loadLocal(n); migrate(); enterSaved(); } };
+      if (isNew && loadLocal(n)) { pop(m); confirm(`Slot ${n} has a save. A new game here erases it. Overwrite?`, go, () => slotMenu(true)); }
+      else go();
+    } });
 }
 function titleDraw() {
   g.fillStyle = '#000'; g.fillRect(0, 0, SW, SH); drawStars();

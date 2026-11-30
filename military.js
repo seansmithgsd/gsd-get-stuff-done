@@ -591,8 +591,12 @@ function rpgMsg(msg) { const f = document.querySelector('#v-rpg iframe'); try { 
 addEventListener('message', e => {
   if (e.origin !== location.origin || !e.data || !S) return;
   const d = e.data;
-  if (d.t === 'rpgHello') { rpgMsg({ t: 'rpgState', save: S.rpg || null }); return; }
-  if (d.t === 'rpgSave' && d.save && d.save.party) { if (!S.rpg || (d.save.saved || 0) >= (S.rpg.saved || 0)) { S.rpg = d.save; save(); } return; }
+  // 3 save slots: slot 1 = S.rpg (original), slot 2 = S.rpg2, slot 3 = S.rpg3
+  if (d.t === 'rpgHello') { rpgMsg({ t: 'rpgState', save: S.rpg || null, saves: [S.rpg || null, S.rpg2 || null, S.rpg3 || null] }); return; }
+  if (d.t === 'rpgSave' && d.save && d.save.party) {
+    const n = d.slot | 0, k = n === 2 ? 'rpg2' : n === 3 ? 'rpg3' : 'rpg';
+    if (!S[k] || (d.save.saved || 0) >= (S[k].saved || 0)) { S[k] = d.save; save(); } return;
+  }
   if (d.t !== 'rpgReward' || !d.id) return;
   S.rpgPaid = S.rpgPaid || {};
   if (S.rpgPaid[d.id]) return;
