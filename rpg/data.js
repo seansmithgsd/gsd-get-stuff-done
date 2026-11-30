@@ -247,7 +247,7 @@ const ITEM_DESC = {
    set = one of COLO_SETS; wearing all 4 pieces adds the set bonus. */
 const COLO_SETS = {
   ronin: { n: 'Ronin', bonus: { hst: 1 }, d: 'HASTE' },
-  echo: { n: 'Echo', bonus: { mpow: 1.5, hst: 1, guard: .5 }, d: 'SPELLS +50%, HASTE, HALF DMG' },
+  echo: { n: 'Echo', bonus: { mpow: 1.5, hst: 1, guard: .5 }, d: 'SPELL +50% HASTE HALF DMG' },
   gale: { n: 'Gale', bonus: { dbl: 1 }, d: 'DOUBLE ATTACK' },
   ravager: { n: 'Ravager', bonus: { steal: .25 }, d: 'DRAIN 25% OF HITS' },
   saint: { n: 'Saint', bonus: { immune: 1, guard: .5 }, d: 'NO STATUS, HALF DMG' },

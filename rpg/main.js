@@ -199,6 +199,8 @@ function castReps(c) { return (hasPow(c, 'dcast') ? 2 : 1) * (hasted(c) ? 2 : 1)
 function spellMult(c) { return setBonus(c, 'mpow', 1); }
 function guardOf(c) { return setBonus(c, 'guard', 1); }   // damage taken multiplier (caster sets)
 function procList(c) { const x = setBonus(c, 'procx', 1); return eqList(c).filter(it => it.proc).map(it => [it.proc[0], Math.min(.9, it.proc[1] * x), it.n]); }
+// the set bonus only turns on with all 4 pieces worn
+function setLine(set) { return `ALL 4 ${COLO_SETS[set].n.toUpperCase()}: ${COLO_SETS[set].d}`; }
 function powText(it) {
   const p = [];
   if (it.dbl) p.push('DOUBLE ATTACK'); if (it.dcast) p.push('DOUBLE CAST'); if (it.hst) p.push('HASTE'); if (it.bers) p.push('BERSERK');
@@ -233,7 +235,7 @@ function pop(u) { const i = UI.lastIndexOf(u); if (i >= 0) UI.splice(i, 1); }
 function menu(o) {
   // o: x y w h items[{t, r, dis, col}] cols onSel(i,m) onCancel(m) title rows sel
   const m = Object.assign({ cols: 1, sel: 0, top: 0, lh: 10 }, o);
-  m.rowsVis = m.rows || Math.floor((m.h - 12) / m.lh);
+  m.rowsVis = m.rows || Math.floor((m.h - 12 - (m.title ? 11 : 0)) / m.lh);   // a title takes a row: never draw a row past the window's bottom edge
   m.update = () => {
     const n = m.items.length; if (!n) { if (B() || A()) { pop(m); m.onCancel && m.onCancel(m); } return; }
     const c = m.cols;
@@ -259,8 +261,10 @@ function menu(o) {
       if (i === m.sel && UI[UI.length - 1] === m && (R.anim >> 4) % 4 !== 3) hand(x - 11, y);
       else if (i === m.sel && UI[UI.length - 1] !== m) hand(x - 11, y);
     }
-    if (m.top > 0) txt(g, '^', m.x + m.w - 12, m.y + 4);
-    if (last < m.items.length) txt(g, '^'.replace('^', 'V'), m.x + m.w - 12, m.y + m.h - 10, '#f8d838');
+    // more-rows arrows sit on the window frame so they never cover a row's text or count
+    const ax = m.x + m.w - 12;
+    if (m.top > 0) for (let k = 0; k < 3; k++) px(g, '#f8d838', ax + 2 - k, m.y + k, 1 + k * 2, 1);
+    if (last < m.items.length) for (let k = 0; k < 3; k++) px(g, '#f8d838', ax + k, m.y + m.h - 3 + k, 5 - k * 2, 1);
     m.extra && m.extra(m);
   };
   return push(m);
@@ -954,7 +958,7 @@ function itemDesc(id) {
     const stat = it.t === 'w' ? `ATK ${it.atk}  ACC ${it.acc}` : `DEF ${it.def}`;
     const extra = it.slay ? (it.slay === 'all' ? ' STRONG VS ALL' : ' STRONG VS ' + it.slay.toUpperCase()) : it.el ? ' ' + it.el.toUpperCase() + ' DAMAGE' : it.res ? ' RESIST ' + (it.res === 'fireice' ? 'FIRE+ICE' : it.res.toUpperCase()) : it.immune ? ' BLOCKS ALL STATUS' : '';
     const who = it.promoOnly ? 'PALADIN ONLY' : it.who.length >= 6 ? 'ANYONE CAN EQUIP' : [...it.who].map(l => WHO_NAME[l]).join(' ');
-    if (it.colo) return [flavor || kind, stat + extra, powText(it) || who, it.set ? `${COLO_SETS[it.set].n.toUpperCase()} SET: ${COLO_SETS[it.set].d}` : who];
+    if (it.colo) return [flavor || kind, stat + extra, powText(it) || who, it.set ? setLine(it.set) : who];
     return [flavor || kind, stat + extra, who];
   }
   if (it.t === 'warp') return [flavor || 'Field item', 'Leaves a dungeon and returns', 'you to the world map.'];
@@ -969,7 +973,7 @@ function itemDesc(id) {
 function itemMenu(panel) {
   const ids = () => Object.keys(G.inv).filter(k => G.inv[k] > 0);
   const build = () => ids().map(k => ({ t: ITEMS[k].n, r: G.inv[k], dis: !['use', 'camp', 'warp'].includes(ITEMS[k].t), id: k }));
-  const m = menu({ x: 4, y: 120, w: 248, h: 62, cols: 2, items: build(), title: 'ITEMS', extra: mm => { const it = mm.items[mm.sel]; if (it && it.id) descBox(itemDesc(it.id)); }, onSel: (i) => {
+  const m = menu({ x: 4, y: 120, w: 248, h: 62, cols: 2, items: build(), title: null, extra: mm => { const it = mm.items[mm.sel]; if (it && it.id) descBox(itemDesc(it.id)); }, onSel: (i) => {
     const id = m.items[i].id, it = ITEMS[id];
     if (it.t === 'warp') { if (R.map.kind !== 'dungeon') { say('That only works inside a dungeon.'); return; } G.inv[id]--; if (G.inv[id] <= 0) delete G.inv[id]; UI.length = 0; sfx('magic'); exitDungeonToWorld(); return; }
     if (it.t === 'camp') { if (R.map.kind !== 'world') { say('You can only camp on the world map.'); return; } useCamp(id); m.items = build(); m.sel = Math.min(m.sel, m.items.length - 1); return; }
@@ -991,7 +995,7 @@ function useCamp(id) {
 }
 function keyItemsMenu() {
   const items = Object.keys(G.keys).map(k => ({ t: KEY_ITEMS[k], k })); if (!items.length) items.push({ t: '(NONE)', dis: 1 });
-  menu({ x: 4, y: 120, w: 248, h: 62, cols: 2, title: 'KEY ITEMS', items, extra: mm => { const it = mm.items[mm.sel]; if (it && it.k) descBox([it.t].concat(wrap(KEY_DESC[it.k] || '', 39))); }, onSel: () => {} });
+  menu({ x: 4, y: 120, w: 248, h: 62, cols: 2, title: null, items, extra: mm => { const it = mm.items[mm.sel]; if (it && it.k) descBox([it.t].concat(wrap(KEY_DESC[it.k] || '', 39))); }, onSel: () => {} });
 }
 function magicMenu(c, panel) {
   if (!c.spells.length) { say(`${c.name} knows no spells.`); return; }
@@ -1017,7 +1021,7 @@ function equipMenu(c, panel) {
     const slot = SL[i][0];
     const opts = Object.keys(G.inv).filter(k => G.inv[k] > 0 && ITEMS[k].t === slot && canEquip(c, k));
     const items = [{ t: '(REMOVE)', id: null }].concat(opts.map(k => ({ t: ITEMS[k].n, r: G.inv[k], id: k })));
-    const preview = mm => { const id = mm.items[mm.sel].id; if (!id) { info.msg = 'TAKE OFF'; info.msg2 = ''; return; } const it = ITEMS[id]; const old = c.eq[slot]; c.eq[slot] = id; const a = atkOf(c), d = defOf(c); c.eq[slot] = old; info.msg = it.t === 'w' ? `ATK ${atkOf(c)} > ${a}` : `DEF ${defOf(c)} > ${d}`; info.msg2 = it.colo && powText(it) ? powText(it) : it.res ? 'RESISTS ' + it.res.toUpperCase() : it.slay ? 'STRONG VS ' + it.slay.toUpperCase() : it.immune ? 'BLOCKS ALL STATUS' : it.set ? COLO_SETS[it.set].n.toUpperCase() + ' SET' : ''; };
+    const preview = mm => { const id = mm.items[mm.sel].id; if (!id) { info.msg = 'TAKE OFF'; info.msg2 = ''; return; } const it = ITEMS[id]; const old = c.eq[slot]; c.eq[slot] = id; const a = atkOf(c), d = defOf(c); c.eq[slot] = old; info.msg = it.t === 'w' ? `ATK ${atkOf(c)} > ${a}` : `DEF ${defOf(c)} > ${d}`; info.msg2 = it.colo && powText(it) ? powText(it) : it.set ? setLine(it.set) : it.res ? 'RESISTS ' + it.res.toUpperCase() : it.slay ? 'STRONG VS ' + it.slay.toUpperCase() : it.immune ? 'BLOCKS ALL STATUS' : ''; };
     const sub = menu({ x: 4, y: 4, w: 248, h: 114, cols: 2, title: SL[i][1], items, onSel: (j) => {
       const id = sub.items[j].id, old = c.eq[slot];
       if (old) G.inv[old] = (G.inv[old] || 0) + 1;

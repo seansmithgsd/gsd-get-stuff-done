@@ -75,7 +75,7 @@ function wagerMenu() {
 }
 function pickFighter(cb) {
   const list = roster();
-  menu({ x: 60, y: 30, w: 190, h: 22 + list.length * 10, title: 'WHO FIGHTS?', items: list.map(c => ({ t: `${c.name} ${clsName(c).slice(0, 10)}`, r: 'LV' + c.lv })),
+  menu({ x: 60, y: 30, w: 190, h: 23 + list.length * 10, title: 'WHO FIGHTS?', items: list.map(c => ({ t: `${c.name} ${clsName(c).slice(0, 10)}`, r: 'LV' + c.lv })),
     onSel: (j, mm) => { pop(mm); cb(list[j]); } });
 }
 function startMatch(hero, wagerId, prize) {
@@ -149,7 +149,7 @@ function recruitMenu() {
 function rosterSwap(panel) {
   choosePartner(panel, a => {
     const ia = G.party.indexOf(a);
-    menu({ x: 4, y: 120, w: 248, h: 22 + Math.min(8, G.bench.length) * 10, title: `SWAP ${a.name} WITH`, items: G.bench.map(c => ({ t: `${c.name} ${clsName(c)}`, r: 'LV' + c.lv })),
+    menu({ x: 4, y: 120, w: 248, h: 23 + Math.min(8, G.bench.length) * 10, title: `SWAP ${a.name} WITH`, items: G.bench.map(c => ({ t: `${c.name} ${clsName(c)}`, r: 'LV' + c.lv })),
       onSel: (j, mm) => { const b = G.bench[j]; G.party[ia] = b; G.bench[j] = a; pop(mm); sfx('ok'); } });
   });
 }
