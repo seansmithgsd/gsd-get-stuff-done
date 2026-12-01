@@ -41,7 +41,7 @@
 <main>
   <a class="back" href="/">← GSD</a>
   <h1>Legend of the Four Crystals Wiki</h1>
-  <div class="tabs" id="tabs"><button data-t="colo" class="on">Colosseum</button><button data-t="classes">Classes</button><button data-t="trial">Dragon Trial</button></div>
+  <div class="tabs" id="tabs"><button data-t="colo" class="on">Colosseum</button><button data-t="classes">Classes</button><button data-t="spells">Spells</button><button data-t="trial">Dragon Trial</button></div>
 
   <section class="pane" id="p-colo">
   <p>Post-game. The Colosseum rises from the sea southeast of Aldenmoor after the credits. Dock the ship on its south side or land the airship on the island.</p>
@@ -77,6 +77,10 @@
   <p>Six classes. Pick any 4 at the start (repeats allowed); after the credits more can be recruited at the Colosseum. Every class is raised to a stronger class by the Dragon King (see Dragon Trial). Anyone can wear Colosseum gear.</p>
   <div class="sub" id="csub"></div>
   <div id="cbody"></div>
+  </section>
+
+  <section class="pane" id="p-spells" hidden>
+  <div id="sbody"></div>
   </section>
 
   <section class="pane" id="p-trial" hidden>
@@ -246,8 +250,64 @@ $('#tbody').innerHTML = `
     <p>After the credits you can recruit new heroes at the Colosseum. They start at level 1 and unpromoted. <b>Every time you recruit</b>, the Rotted Drake rises again in the Spire of Proof. Defeat it again for a new Proof Sigil and bring it to Aurelion to promote your new heroes (the trial's AI worker only pays the first time).</p>
   </div>`;
 
+/* ---------------- spells ---------------- */
+const TGT = { e1: 'One enemy', eA: 'All enemies', a1: 'One ally', aA: 'All allies' };
+const ELN = { fire: 'Fire', ice: 'Ice', bolt: 'Lightning', earth: 'Earth', holy: 'Holy' };
+const STN = { sleep: 'Sleep', para: 'Paralysis', silence: 'Silence', stone: 'Stone', poison: 'Poison' };
+const WARD = { rfire: 'fire', rice: 'ice', rbolt: 'lightning', rall: 'all elements' };
+function spellText(S) {
+  const el = S.el ? ELN[S.el] + ' ' : '';
+  switch (S.eff) {
+    case 'dmg': return `${S.el ? el + 'damage' : 'Damage'}, power ${S.pow}.${S.el ? ` Double damage to foes weak to ${ELN[S.el].toLowerCase()}, half to foes that resist it.` : ' No element: nothing resists it.'}`;
+    case 'undead': return `Holy damage to undead only, power ${S.pow}. No effect on living foes.`;
+    case 'heal': return S.pow >= 9999 ? 'Fully restores HP.' : `Restores HP, power ${S.pow}.`;
+    case 'cure': return `Cures ${S.st.map(k => STN[k]).join(', ')}.`;
+    case 'revive': return S.pow >= 1 ? 'Revives a fallen ally with full HP.' : `Revives a fallen ally with ${Math.round(S.pow * 100)}% HP.`;
+    case 'buff':
+      if (S.st === 'haste') return 'Haste: the target hits twice as many times per attack and casts spells twice.';
+      if (WARD[S.st]) return `Ward: halves ${WARD[S.st]} damage taken for the rest of the battle.`;
+      return { def: `Raises DEF by ${S.pow} for the battle.`, eva: `Raises evasion by ${S.pow} for the battle.`, atk: `Raises ATK by ${S.pow} for the battle.` }[S.st];
+    case 'debuff': return `Always lands: lowers the target's attack damage by ${S.pow}.`;
+    case 'stat': return S.st === 'stone' ? `Turns the target to stone (instant defeat). Base chance ${S.pow}%.` : `Inflicts ${STN[S.st]}. Base chance ${S.pow}%.`;
+    case 'kill': return `Instantly defeats. Base chance ${S.pow}%. Fails on foes more than 8 levels above the caster.`;
+    case 'exit': return 'Field spell: leaves the dungeon and returns the party to the world map.';
+  }
+  return '';
+}
+function learners(sp) {
+  const S = SPELLS[sp], out = [];
+  for (const id of CLASS_IDS) {
+    const C = CLASSES[id], ok = m => m && m[0].includes(S.s) && S.lv <= m[1];
+    if (ok(C.mag)) out.push(`${C.n} <span class="dim">LV ${firstLevel(C.mag, S.lv)}</span>`);
+    else if (ok(C.pmag)) out.push(`<span class="promo">${C.p}</span> <span class="dim">LV ${firstLevel(C.pmag, S.lv)}</span>`);
+  }
+  return out.join('<br>') || '—';
+}
+(() => {
+  let h = `<div class="box"><b class="set">How magic works</b><ul>
+    <li>Spells are bought in town magic shops: white magic and black magic each have their own shop. Each spell is bought once for one hero.</li>
+    <li>Price depends only on the spell level. A hero can know up to 3 spells of each level.</li>
+    <li>Casting uses 1 charge of that spell level. Charges grow with the hero's level and refill at inns, tents and cottages.</li>
+    <li>Damage and healing go up with the caster's INT. Status and instant-defeat spells land more often with higher INT, less often on higher-level foes, and never on bosses.</li>
+    <li>Gear that boosts spells: Double cast casts twice for 1 charge, Haste casts twice, and the full Echo set adds +50% (see the Colosseum tab).</li>
+  </ul>
+  <div class="wrap"><table><tr><th>Spell level</th>${SPELL_PRICE.slice(1).map((_, i) => `<th>L${i + 1}</th>`).join('')}</tr>
+    <tr><td><b>Price</b></td>${SPELL_PRICE.slice(1).map(p => `<td class="lv">${p.toLocaleString()}</td>`).join('')}</tr></table></div></div>`;
+  for (const [sc, nm] of [['W', 'White magic'], ['B', 'Black magic']]) {
+    h += `<h2>${nm}</h2><div class="box"><div class="wrap"><table><tr><th>Lv</th><th>Spell</th><th>Target</th><th>What it does</th><th>Price</th><th>Sold in</th><th>Who can learn (from LV)</th></tr>`;
+    for (const sp of Object.keys(SPELLS).filter(k => SPELLS[k].s === sc).sort((a, b) => SPELLS[a].lv - SPELLS[b].lv)) {
+      const S = SPELLS[sp];
+      h += `<tr><td class="lv">L${S.lv}</td><td><b>${esc(S.n)}</b></td><td class="lv">${S.eff === 'exit' ? 'Party (field)' : TGT[S.tgt]}</td><td>${esc(spellText(S))}</td>
+        <td class="lv">${SPELL_PRICE[S.lv].toLocaleString()}</td><td>${esc(spellShops(sp).join(', ') || '—')}</td><td class="lv">${learners(sp)}</td></tr>`;
+    }
+    h += `</table></div></div>`;
+  }
+  h += `<p class="dim">Orange class names can learn the spell only after promotion (Dragon Trial).</p>`;
+  $('#sbody').innerHTML = h;
+})();
+
 const start = (location.hash.slice(1) || 'colo').split('/')[0];
-showTab(['colo', 'classes', 'trial'].includes(start) ? start : 'colo');
+showTab(['colo', 'classes', 'spells', 'trial'].includes(start) ? start : 'colo');
 </script>
 </body>
 </html>
