@@ -63,14 +63,15 @@ const ZR_TH = {   // lane theme -> [side tile, lane tile]
   fire: ['lava', 'floor_fire'], ice: ['wall_ice', 'floor_ice'], desert: ['desert', 'path'], tower: ['wall_tower', 'floor_tower'], sunken: ['wall_sunken', 'floor_sunken'],
   sky: ['wall_sky', 'floor_sky'], void: ['wall_void', 'floor_void'],
 };
+const ZR_BG = { grass: 'plains', keep: 'keep', sea: 'sea', marsh: 'swamp', earth: 'cave', fire: 'fire', ice: 'ice', desert: 'desert', tower: 'tower', sunken: 'sunken', sky: 'sky', void: 'void' };   // Legend backdrop behind the lane
 const ART = {};
 function art(id) {   // Legend PNG by id (RPG_...); null until loaded, then the old drawn art stands in
   let im = ART[id];
-  if (!im) { im = ART[id] = new Image(); im.src = '../rpg/art/' + id + '.png?v=2'; }
+  if (!im) { im = ART[id] = new Image(); im.src = '../rpg/art/' + id + (id.startsWith('RPG_B_') ? '.jpg' : '.png') + '?v=2'; }
   return im.complete && im.naturalWidth ? im : null;
 }
 const lvInfo = L => ZR_LV[Math.max(1, Math.min(LEVELS, L)) - 1];
-function preload(L) { const [m, b, boss, th] = lvInfo(L); for (const id of [m, b, boss].filter(Boolean)) for (const f of ['idle', 'attack', 'hit']) art('RPG_M_' + id + '_' + f); for (const t of ZR_TH[th]) art('RPG_T_' + t); art('RPG_H_ROG_walk_up'); art('RPG_H_ROG_walk_up2'); }
+function preload(L) { const [m, b, boss, th] = lvInfo(L); for (const id of [m, b, boss].filter(Boolean)) for (const f of ['idle', 'attack', 'hit']) art('RPG_M_' + id + '_' + f); for (const t of ZR_TH[th]) art('RPG_T_' + t); art('RPG_B_' + ZR_BG[th]); art('RPG_H_ROG_walk_up'); art('RPG_H_ROG_walk_up2'); }
 
 // ---------------------------------------------------------------- the squad's kit (carries between levels)
 const KIT0 = { archers: 1, rate: 1.3, dmg: 1, multi: 1, extra: 0, dbl: 0, expl: 0, pierce: 0, lvl: 1, xp: 0 };
@@ -301,14 +302,15 @@ function showMenu() {
 
 // ---------------------------------------------------------------- drawing
 function lane() {
-  const th = ZR_TH[lvInfo(G.mode === 'menu' ? (G.pickL || 1) : G.L)[3]], side = art('RPG_T_' + th[0]), road = art('RPG_T_' + th[1]);
-  if (side && road) {
+  const tk = lvInfo(G.mode === 'menu' ? (G.pickL || 1) : G.L)[3], th = ZR_TH[tk], side = art('RPG_T_' + th[0]), road = art('RPG_T_' + th[1]), bg = art('RPG_B_' + ZR_BG[tk]);
+  if ((side || bg) && road) {
     const T = 36, off = G.dist % T, y0 = -TOP - T + off - Math.ceil(TOP / T) * T;
     g.imageSmoothingEnabled = true;
-    for (let y = y0; y < LH; y += T) {
-      for (let x = Math.floor((-OX) / T) * T; x < LW + OX; x += T) g.drawImage(side, x, y, T, T);
-      for (let x = 14; x < LW - 14; x += T) g.drawImage(road, x, y, Math.min(T, LW - 14 - x), T);
-    }
+    if (bg) {   // the Legend backdrop fills the screen behind the lane
+      const x0 = -OX, yb = -TOP, w = LW + 2 * OX, h = LH + TOP, k = Math.max(w / bg.width, h / bg.height), dw = bg.width * k, dh = bg.height * k;
+      g.drawImage(bg, x0 + (w - dw) / 2, yb + (h - dh) / 2, dw, dh);
+    } else for (let y = y0; y < LH; y += T) for (let x = Math.floor((-OX) / T) * T; x < LW + OX; x += T) g.drawImage(side, x, y, T, T);
+    for (let y = y0; y < LH; y += T) for (let x = 14; x < LW - 14; x += T) g.drawImage(road, x, y, Math.min(T, LW - 14 - x), T);
     g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(10, -TOP, 4, LH + TOP); g.fillRect(LW - 14, -TOP, 4, LH + TOP);
     return;
   }
