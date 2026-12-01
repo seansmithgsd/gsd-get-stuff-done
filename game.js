@@ -457,21 +457,178 @@ function catchUp(sec, report) {
     if (report) catchReport(sec, before);
     return Promise.resolve();
   }
-  const C = CATCH = { s: S, left: sec, total: sec, report, before, step: 1 };
-  C.p = new Promise(res => { C.resolve = res; });
-  const run = () => {
-    if (CATCH !== C) return;
-    if (C.s !== S) { CATCH = null; SIM_BACK = 0; catchBar(null); C.resolve(); return; }   // a different save was loaded
-    const end = performance.now() + 40;
-    while (C.left > 0 && performance.now() < end) { const d = Math.min(C.step, C.left); C.left -= d; SIM_BACK = C.left * 1000; tick(d, true); }
-    SIM_BACK = 0;
-    if (C.left > 0) { catchBar(1 - C.left / C.total, C.total); setTimeout(run, 0); return; }
-    CATCH = null; catchBar(null);
-    if (C.report) catchReport(C.total, C.before);
-    refresh(true); C.resolve();
-  };
-  catchBar(0, sec); setTimeout(run, 0);
-  return C.p;
+  B_IDX = new Map(); for (const b of S.buildings) if (!B_IDX.has(b.j * W + b.i)) B_IDX.set(b.j * W + b.i, b);
+  try { fastForward(sec); } finally { B_IDX = null; SIM_BACK = 0; }
+  if (report) catchReport(sec, before);
+  refresh(true);
+  return Promise.resolve();
+}
+// Long gaps (his rule, Dec 1): change = resource rate × time away. Trees/bushes planted (Nursery, Forestry, Orchard)
+// minus what the workers on them took out are added/removed on the map. Runs in a handful of steps, not second by second.
+// A step ends early only when something changes the rates: research or a build finishes, a resource hits 0, a node type runs out.
+const FF_NODE = { chop: 'tree', berries: 'bush', stone: 'rock', pan: 'goldrock' };
+const FF_FALLBACK = { chop: 'deadwood', stone: 'dig' };
+function ffYield(kind) {   // average yield of one trip, random bonuses at their average
+  const y = taskYield(kind);
+  if (kind === 'chop' && U('doublebit')) for (const k in y) y[k] *= 1.1;
+  if ((kind === 'smelt' || kind === 'blast') && U('crucible') && y.steel) y.steel *= 1.1;
+  if (y.copper && S.civ === 'angm') y.copper *= 1.2;
+  if (PRES()) for (const k in y) y[k] *= 1 + .05 * PRES();
+  return y;
+}
+const ffRegrows = n => (n === 'tree' && U('forestry')) || (n === 'bush' && hasB('orchard'));
+const ffPlantRate = n => (n === 'tree' && hasB('nursery')) ? (8 + treeBonus()) / 300 : 0;   // units per second
+function ffTiles(n) {
+  const out = [];
+  for (let k = 0; k < W * H; k++) { if (MAP.node[k] !== n) continue; const i = k % W, j = Math.floor(k / W); if (bAt(i, j) || pileAt(i, j)) continue; out.push([k, Math.hypot(i - TCI, j - TCJ)]); }
+  return out;
+}
+function ffStock(n) {   // units left on the map (+ felled ones still coming back, if this type regrows)
+  let u = 0; for (const [k] of ffTiles(n)) u += Math.max(0, MAP.amt[k] - ((S.used && S.used[k]) || 0));
+  if (ffRegrows(n) && S.dep) for (const k in S.dep) if (S.dep[k].n === n) u += MAP.amt[k] || 0;
+  return u;
+}
+function ffConsume(n, units, t0, t1) {   // take units out nearest-first (same order workers pick), fell what empties
+  const tiles = ffTiles(n).sort((a, b) => a[1] - b[1]);
+  S.used = S.used || {};
+  let left = units, done = 0;
+  for (const [k] of tiles) {
+    if (left <= 0) break;
+    const take = Math.min(Math.max(0, MAP.amt[k] - (S.used[k] || 0)), left);
+    S.used[k] = (S.used[k] || 0) + take; left -= take; done += take;
+    if (S.used[k] >= MAP.amt[k]) { MAP.node[k] = null; (S.dep = S.dep || {})[k] = { n, t: t0 + (t1 - t0) * (done / Math.max(1, units)) }; }
+  }
+  layerDirty = true;
+  return done;
+}
+function ffAdv(v, r, d, cap, kk) {   // one resource over d seconds at net rate r, with piles above storage rotting at kk/s
+  if (!kk || !isFinite(cap)) return v + r * d;
+  if (v < cap) { if (r <= 0) return v + r * d; const t1 = (cap - v) / r; if (t1 >= d) return v + r * d; v = cap; d -= t1; }
+  const p0 = v - cap, e = Math.exp(-kk * d), p = p0 * e + (r / kk) * (1 - e);
+  if (p >= 0) return cap + p;
+  const tz = -Math.log((-r / kk) / (p0 - r / kk)) / kk;   // pile gone at tz, then straight down
+  return cap + r * (d - tz);
+}
+function fastForward(T) {
+  const endMs = Date.now(), startMs = endMs - T * 1000;
+  const A = S.acc || (S.acc = {});
+  const hist = { tree: [], bush: [] };   // [from, to, units/s] — the last 10 min decide what is still felled at the end
+  const carry = {};
+  let at = 0, guard = 0;
+  while (T - at > 1e-6 && guard++ < 2000) {
+    SIM_BACK = (T - at) * 1000;
+    const flows = () => {
+      const R = {}, node = {}, gw = [], ev = [];
+      const add = (k, v) => { R[k] = (R[k] || 0) + v; };
+      const eaters = S.workers.length + (S.soldiers ? S.soldiers.length : 0);
+      return { R, node, gw, ev, add, eaters };
+    };
+    let F, sp = 1;
+    const calc = () => {
+      F = flows();
+      for (const w of S.workers) {
+        const t = w.task; if (!t) continue;
+        if (!TASKS[t.kind] || t.ext || !w.repeat) { F.ev.push(w); continue; }
+        const tps = sp / t.dur; F.gw.push([w, tps]);
+        const n = FF_NODE[t.kind]; if (n) F.node[n] = (F.node[n] || 0) + tps;
+      }
+      // node types running short: cap the work done on them, the rest goes to the fallback job
+      const capF = {};
+      for (const n in F.node) {
+        const c = F.node[n], st = ffStock(n), pr = ffPlantRate(n);
+        const sus = ffRegrows(n) ? st / 600 + pr : (st < 1 ? pr : Infinity);
+        capF[n] = Math.min(1, sus / c);
+        if (!ffRegrows(n) && st >= 1 && c > pr) F.ev.push((st - (carry[n] || 0)) / (c - pr));
+      }
+      F.capF = capF;
+      for (const [w, tps] of F.gw) {
+        const kind = w.task.kind, n = FF_NODE[kind], f = n ? capF[n] : 1;
+        for (const [k, v] of Object.entries(ffYield(kind))) F.add(k, v * tps * f);
+        if (kind === 'mine') F.add('silver', tps / silverEvery());
+        const TC = taskCost(kind); if (TC) for (const [k, v] of Object.entries(TC)) F.add(k, -v * tps * f);
+        const fb = FF_FALLBACK[kind];
+        if (f < 1 && fb && taskOpen(fb)) { const ft = sp / taskTime(w, fb); for (const [k, v] of Object.entries(ffYield(fb))) F.add(k, v * ft * (1 - f)); }
+      }
+      if (F.eaters) F.add('food', -F.eaters / eatEvery());
+      if (hasB('bank')) F.add('copper', Math.min(100, S.res.copper * .01) / 3600);
+      if (hasB('taxoffice')) F.add('copper', S.workers.length / 3600);
+      if (hasB('moneyprinter')) F.add('gold', 1 / 600);
+      if (hasB('factory') && S.res.iron >= 1 && S.res.coal >= 1) { F.add('iron', -1 / 60); F.add('coal', -1 / 60); F.add('steel', 1 / 60); }
+    };
+    calc();
+    // a node type that is gone for good (nothing regrows or gets planted): its workers move on, same as finishTask
+    let moved = 0;
+    for (const n in F.node) if (!ffRegrows(n) && !ffPlantRate(n) && ffStock(n) < 1) for (const [w] of F.gw) if (FF_NODE[w.task.kind] === n) { w.task = null; const G = GROUPS.find(g => g.tasks.includes(w.lastKind)); if (G) assignGroup(G.k, w, true); if (!w.task) autoAssign(w); moved++; }
+    if (moved) calc();
+    // no food and still losing it: everyone works at starving speed
+    if (S.workers.length && S.res.food <= 0 && (F.R.food || 0) <= 0) { sp = starveMul(); calc(); }
+    // an input at 0 that is still dropping: the workers who need it stop, like at the end of a trip they can't pay for
+    for (let n = 0; n < 12; n++) {
+      const out = Object.keys(F.R).filter(k => k !== 'food' && (S.res[k] || 0) <= 0 && F.R[k] < 0);
+      if (!out.length) break;
+      let stopped = 0;
+      for (const [w] of F.gw) { const TC = taskCost(w.task.kind); if (TC && out.some(k => TC[k])) { w.task = null; stopped++; } }
+      if (!stopped) break;
+      calc();
+    }
+    // how long until something changes the rates
+    let d = T - at;
+    for (const e of F.ev) {
+      if (typeof e === 'number') { if (e > 1e-6) d = Math.min(d, e); continue; }
+      d = Math.min(d, Math.max(1e-3, (e.task.dur - e.task.prog) / sp));
+    }
+    if (S.rs) d = Math.min(d, Math.max(1e-3, S.rs.dur - S.rs.prog));
+    for (const k in F.R) { const v = S.res[k] || 0; if (F.R[k] < 0 && v > 0) d = Math.min(d, Math.max(1e-3, v / -F.R[k])); }
+    // resources
+    for (const k in F.R) {
+      const kk = typeof ROT !== 'undefined' && PILE_RES.includes(k) ? (k === 'food' ? ROT.food : ROT.other) : 0;
+      const v = ffAdv(S.res[k] || 0, F.R[k], d, kk ? storeCap(k) : Infinity, kk);
+      A['ff_' + k] = (A['ff_' + k] || 0) + Math.max(0, v) - Math.floor(Math.max(0, v));
+      let whole = Math.floor(Math.max(0, v)); if (A['ff_' + k] >= 1) { whole += Math.floor(A['ff_' + k]); A['ff_' + k] -= Math.floor(A['ff_' + k]); }
+      S.res[k] = whole;
+    }
+    // workers' trip progress
+    for (const [w, tps] of F.gw) {
+      if (!w.task) continue;
+      const t = w.task; t.prog += d * sp;
+      const n = Math.floor(t.prog / t.dur); if (n <= 0) continue;
+      t.prog -= n * t.dur; w.trips = (w.trips || 0) + n;
+      if (w.lastKind === t.kind) w.streak = (w.streak || 0) + n;
+      if (t.kind === 'mine') w.mineN = (w.mineN || 0) + n;
+    }
+    // trees / bushes / rocks taken out
+    const t0 = startMs + at * 1000, t1 = t0 + d * 1000;
+    for (const n in F.node) {
+      const used = F.node[n] * F.capF[n] * d;
+      if (ffRegrows(n)) { if (hist[n]) hist[n].push([at, at + d, F.node[n] * F.capF[n]]); continue; }
+      const u = used + (carry[n] || 0), whole = Math.floor(u);
+      carry[n] = u - whole;
+      if (whole > 0) ffConsume(n, whole, t0, t1);
+    }
+    // Nursery plants a tree every 5 min
+    if (hasB('nursery')) { A.nur = (A.nur || 0) + d; let fails = 0; while (A.nur >= 300) { A.nur -= 300; const before = ffTiles('tree').length; plantTree(); if (ffTiles('tree').length === before && ++fails >= 3) { A.nur %= 300; break; } } }
+    // research, builds, trips home
+    if (S.rs) { S.rs.prog += d; if (S.rs.prog >= S.rs.dur - 1e-6) { S.rs.prog = S.rs.dur; finishResearch(true); B_IDX = new Map(); for (const b of S.buildings) if (!B_IDX.has(b.j * W + b.i)) B_IDX.set(b.j * W + b.i, b); } }
+    for (const w of F.ev) {
+      if (typeof w === 'number' || !w.task) continue;
+      w.task.prog += d * sp;
+      if (w.task.prog >= w.task.dur - 1e-6) { w.task.prog = w.task.dur; finishTask(w, true); B_IDX = new Map(); for (const b of S.buildings) if (!B_IDX.has(b.j * W + b.i)) B_IDX.set(b.j * W + b.i, b); }
+    }
+    at += d;
+  }
+  SIM_BACK = 0;
+  // regrowing types: everything felled more than 10 min ago is back; what the workers took in the last 10 min is still down
+  for (const n of ['tree', 'bush']) {
+    if (!ffRegrows(n)) continue;
+    if (S.dep) for (const k in S.dep) { const d = S.dep[k]; if (d.n !== n || endMs - d.t < 600000) continue; if (!S.buildings.some(b => b.j * W + b.i === +k) && !(n === 'tree' && noTree(+k % W, Math.floor(+k / W)))) { MAP.node[k] = n; if (S.used) S.used[k] = 0; layerDirty = true; } delete S.dep[k]; }
+    const from = Math.max(0, T - 600); let units = 0;
+    for (const [a, b, r] of hist[n]) units += Math.max(0, Math.min(b, T) - Math.max(a, from)) * r;
+    if (units >= 1) ffConsume(n, Math.floor(units), endMs - (T - from) * 1000, endMs);
+  }
+  // Workshop tools
+  if (hasB('workshop')) { A.ws = (A.ws || 0) + T; while (A.ws >= 1800) { A.ws -= 1800; const ks = Object.keys(TOOLS), k = ks[(Math.random() * ks.length) | 0]; S.tools = S.tools || {}; S.tools[k] = (S.tools[k] || 0) + 1; } }
+  while (S.waiting > 0 && S.workers.length < housing()) { S.waiting--; addWorker(); }
+  if (S.bank > bankCap()) S.bank = bankCap();
 }
 function assign(kind) {
   const T = TASKS[kind], w = idle()[0];
