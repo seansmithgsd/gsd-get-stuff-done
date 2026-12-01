@@ -30,7 +30,7 @@
 <a id="back" href="/">← GSD</a>
 <script>
 'use strict';
-/* Z Route: Redemption — a squad of archers holds the lane while the village's AI workers come shambling down it in droves.
+/* Z Route: Redemption — a squad of archers holds the lane while the monsters of Legend come down it in droves (Mire Slime at 1 … Nullith at 100).
    Steer left and right; the squad shoots on its own. Gates in the lane and level-up cards make the squad stronger, and
    everything earned carries into the next level. 100 levels, denser every time; level 100 unlocks Archers for the village.
    A failed level is retried with the squad as it was when that level started. */
@@ -54,6 +54,24 @@ const ZS = L => ({
 });
 const SQUAD_Y = 540, MAX_ARCHERS = 24;
 
+// ---------------------------------------------------------------- Legend art: monsters, heroes, tiles from rpg/art
+const ZR_MON = {"gob":"Gobbler","slm":"Mire Slime","pup":"Wild Pup","bat":"Cave Bat","ggob":"Grey Goblin","skel":"Bonewalker","brig":"Brigand","twolf":"Thorn Wolf","hornet":"Hornet","viper":"Viper","crab":"Reef Crab","serp":"Sea Serpent","brine":"Brinekin","fin":"Razorfin","sap":"Thornling","ogre":"Ogre","dusk":"Duskhound","toad":"Bog Toad","ghoul":"Ghoul","lurk":"Bog Lurker","gghoul":"Grave Ghoul","crawl":"Crawler","wraith":"Marsh Wraith","bog":"Bog Horror","archer":"Dark Archer","garg":"Gargoyle","vaelis":"Vaelis, Dark Elf","rlizard":"Rock Lizard","hogre":"Hill Ogre","rgolem":"Rubble Golem","petr":"Petrifier","mummy":"Mummy","wyvern":"Wyvern","eelem":"Earth Elemental","worm":"Cave Worm","basil":"Basilisk","shade":"Shade","ogrem":"Ogre Mage","baron":"Night Baron","morthis":"Morthis, Fiend of Earth","saber":"Sabercat","troll":"Troll","mant":"Manticore","snap":"Snapjaw","naga":"River Naga","flizard":"Fire Lizard","hhound":"Hellhound","mgolem":"Magma Golem","felem":"Fire Elemental","rwyrm":"Red Wyrm","pyrrha":"Pyrrha, Fiend of Fire","fwolf":"Frost Wolf","igolem":"Ice Golem","fwraith":"Frost Wraith","geye":"Glacial Eye","sworm":"Sand Worm","scorp":"Scorpion","sknight":"Spire Knight","drake":"Rotted Drake","rzomb":"Grave Drake","fogre":"Frost Ogre","griff":"Griffon","bear":"Dire Bear","deep":"Deepkin","welem":"Water Elemental","eel":"Giant Eel","aeye":"Abyss Eye","krovath":"Krovath, Fiend of Water","sentry":"Clockwork Sentry","meye":"Mind Eater","chim":"Chimera","acol":"Lich Acolyte","bwyrm":"Blue Wyrm","ssent":"Sky Sentinel","selem":"Storm Elemental","veye":"Void Eye","warden":"Ironwarden","zephyrax":"Zephyrax, Fiend of Air","dknight":"Demon Knight","nmare":"Nightmare","vwraith":"Void Wraith","corvane":"Sir Corvane","brisk":"Captain Brisk","nullith":"Nullith, the Endless"};
+// per level: [monster, brute (next one up), boss (every 10th), lane theme] — Legend monsters in level order, Mire Slime at 1, Nullith at 100
+const ZR_LV = [["slm","gob",0,"grass"],["slm","gob",0,"grass"],["gob","pup",0,"grass"],["pup","bat",0,"grass"],["bat","ggob",0,"grass"],["bat","ggob",0,"grass"],["ggob","skel",0,"grass"],["skel","brig",0,"keep"],["brig","twolf",0,"grass"],["twolf","hornet","corvane","grass"],["twolf","hornet",0,"grass"],["twolf","hornet",0,"grass"],["hornet","viper",0,"grass"],["viper","crab",0,"grass"],["crab","serp",0,"sea"],["crab","serp",0,"sea"],["serp","brine",0,"sea"],["brine","sap",0,"sea"],["sap","fin",0,"grass"],["fin","dusk","bog","grass"],["fin","dusk",0,"sea"],["fin","dusk",0,"sea"],["dusk","toad",0,"grass"],["toad","ghoul",0,"grass"],["ghoul","ogre",0,"grass"],["ghoul","ogre",0,"grass"],["ogre","lurk",0,"grass"],["lurk","gghoul",0,"marsh"],["gghoul","crawl",0,"marsh"],["crawl","wraith","vaelis","marsh"],["crawl","wraith",0,"marsh"],["crawl","wraith",0,"marsh"],["wraith","archer",0,"marsh"],["archer","rlizard",0,"keep"],["rlizard","garg",0,"grass"],["rlizard","garg",0,"grass"],["garg","hogre",0,"keep"],["hogre","mummy",0,"grass"],["mummy","rgolem",0,"sea"],["rgolem","petr","baron","sea"],["rgolem","petr",0,"sea"],["rgolem","petr",0,"sea"],["petr","wyvern",0,"sea"],["wyvern","eelem",0,"sea"],["eelem","worm",0,"earth"],["eelem","worm",0,"earth"],["worm","basil",0,"earth"],["basil","shade",0,"earth"],["shade","ogrem",0,"earth"],["ogrem","saber","morthis","earth"],["ogrem","saber",0,"earth"],["ogrem","saber",0,"earth"],["saber","snap",0,"grass"],["snap","troll",0,"sea"],["troll","mant",0,"grass"],["troll","mant",0,"grass"],["mant","naga",0,"grass"],["naga","flizard",0,"sea"],["flizard","hhound",0,"fire"],["hhound","mgolem","pyrrha","fire"],["hhound","mgolem",0,"fire"],["hhound","mgolem",0,"fire"],["mgolem","felem",0,"fire"],["felem","fwolf",0,"fire"],["fwolf","igolem",0,"ice"],["fwolf","igolem",0,"ice"],["igolem","sworm",0,"ice"],["sworm","scorp",0,"desert"],["scorp","fwraith",0,"desert"],["fwraith","sknight","drake","desert"],["fwraith","sknight",0,"ice"],["fwraith","sknight",0,"ice"],["sknight","rzomb",0,"tower"],["rzomb","fogre",0,"tower"],["fogre","griff",0,"ice"],["fogre","griff",0,"ice"],["griff","bear",0,"tower"],["bear","deep",0,"ice"],["deep","welem",0,"sunken"],["welem","eel","krovath","sunken"],["welem","eel",0,"sunken"],["welem","eel",0,"sunken"],["eel","sentry",0,"sea"],["sentry","meye",0,"sunken"],["meye","aeye",0,"sunken"],["meye","aeye",0,"sunken"],["aeye","chim",0,"sunken"],["chim","acol",0,"ice"],["acol","ssent",0,"desert"],["ssent","selem","zephyrax","desert"],["ssent","selem",0,"sky"],["ssent","selem",0,"sky"],["selem","veye",0,"sky"],["veye","dknight",0,"sky"],["dknight","nmare",0,"void"],["dknight","nmare",0,"void"],["nmare","vwraith",0,"void"],["vwraith","warden",0,"void"],["warden","warden",0,"sky"],["warden","warden","nullith","void"]];
+const ZR_TH = {   // lane theme -> [side tile, lane tile]
+  grass: ['grass', 'path'], keep: ['wall_keep', 'floor_keep'], sea: ['ocean', 'dock'], marsh: ['swamp', 'path'], earth: ['wall_earth', 'floor_earth'],
+  fire: ['lava', 'floor_fire'], ice: ['wall_ice', 'floor_ice'], desert: ['desert', 'path'], tower: ['wall_tower', 'floor_tower'], sunken: ['wall_sunken', 'floor_sunken'],
+  sky: ['wall_sky', 'floor_sky'], void: ['wall_void', 'floor_void'],
+};
+const ART = {};
+function art(id) {   // Legend PNG by id (RPG_...); null until loaded, then the old drawn art stands in
+  let im = ART[id];
+  if (!im) { im = ART[id] = new Image(); im.src = '../rpg/art/' + id + '.png?v=2'; }
+  return im.complete && im.naturalWidth ? im : null;
+}
+const lvInfo = L => ZR_LV[Math.max(1, Math.min(LEVELS, L)) - 1];
+function preload(L) { const [m, b, boss, th] = lvInfo(L); for (const id of [m, b, boss].filter(Boolean)) for (const f of ['idle', 'attack', 'hit']) art('RPG_M_' + id + '_' + f); for (const t of ZR_TH[th]) art('RPG_T_' + t); art('RPG_H_ROG_walk_up'); art('RPG_H_ROG_walk_up2'); }
+
 // ---------------------------------------------------------------- the squad's kit (carries between levels)
 const KIT0 = { archers: 1, rate: 1.3, dmg: 1, multi: 1, extra: 0, dbl: 0, expl: 0, pierce: 0, lvl: 1, xp: 0 };
 const CARDS = [
@@ -62,7 +80,7 @@ const CARDS = [
   { id: 'extra', ic: '➕', t: 'Gain Shot', d: '+1 straight arrow', ok: k => k.extra < 2, f: k => { k.extra++; } },
   { id: 'dbl', ic: '🎯', t: 'Double Tap', d: k => k.dbl ? 'Double tap arrows hit harder' : 'Every volley fires twice', ok: k => k.dbl < 3, f: k => { k.dbl++; } },
   { id: 'expl', ic: '💥', t: 'Explosive Shot', d: k => k.expl ? 'Bigger, more frequent blasts' : 'Some arrows explode', ok: k => k.expl < 6, f: k => { k.expl++; } },
-  { id: 'pierce', ic: '🗡️', t: 'Piercing', d: 'Arrows pass through +1 zombie', ok: k => k.pierce < 4, f: k => { k.pierce++; } },
+  { id: 'pierce', ic: '🗡️', t: 'Piercing', d: 'Arrows pass through +1 monster', ok: k => k.pierce < 4, f: k => { k.pierce++; } },
   { id: 'dmg', ic: '🏹', t: 'Heavy Arrows', d: '+0.3 damage', ok: () => true, f: k => { k.dmg += .3; } },
   { id: 'arch', ic: '🧝', t: 'Recruit', d: '+1 archer', ok: k => k.archers < MAX_ARCHERS, f: k => { k.archers = Math.min(MAX_ARCHERS, k.archers + 1); } },
 ];
@@ -88,6 +106,7 @@ function startLevel(L) {
   G.kit = JSON.parse(JSON.stringify(SAVE.kit)); G.startKit = JSON.parse(JSON.stringify(SAVE.kit));
   Z = []; A = []; FX = []; GATES = []; BOSS = null; SQX = LW / 2; UI.innerHTML = '';
   G.rng = rngOf(L * 9973 + 7);
+  preload(L);
 }
 function rngOf(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
 
@@ -134,9 +153,9 @@ const squadHalf = () => (Math.min(6, G.kit.archers) - 1) / 2 * 15 + 6;
 // ---------------------------------------------------------------- spawning
 function spawnZombie(brute) {
   const S = ZS(G.L), r = G.rng;
-  Z.push({ x: 26 + r() * (LW - 52), y: -TOP - 20 - r() * 40, hp: S.hp * (brute ? 8 : 1), max: S.hp * (brute ? 8 : 1), sp: S.speed * (brute ? .7 : .85 + r() * .3), r: brute ? 11 : 7, brute, ph: r() * 6.28, hit: 0 });
+  Z.push({ x: 26 + r() * (LW - 52), y: -TOP - 20 - r() * 40, hp: S.hp * (brute ? 8 : 1), max: S.hp * (brute ? 8 : 1), m: lvInfo(G.L)[brute ? 1 : 0], sp: S.speed * (brute ? .7 : .85 + r() * .3), r: brute ? 11 : 7, brute, ph: r() * 6.28, hit: 0 });
 }
-function spawnBoss() { const S = ZS(G.L); BOSS = { x: LW / 2, y: -TOP - 40, hp: S.hp * 160, max: S.hp * 160, sp: 18, r: 26, ph: 0, hit: 0, boss: true }; Z.push(BOSS); }
+function spawnBoss() { const S = ZS(G.L); BOSS = { m: lvInfo(G.L)[2], x: LW / 2, y: -TOP - 40, hp: S.hp * 160, max: S.hp * 160, sp: 18, r: 26, ph: 0, hit: 0, boss: true }; Z.push(BOSS); }
 function rollGate() {
   // two choices side by side; values grow with the level
   const r = G.rng, L = G.L, k = G.kit;
@@ -241,7 +260,7 @@ function clearLevel() {
   const L = G.L, first = L > SAVE.done;
   SAVE.kit = G.kit; if (first) SAVE.done = L; keep();
   if (first) tell({ t: 'zrClear', level: L });
-  UI.innerHTML = `<div class="card"><h1>LEVEL ${L} CLEAR</h1><p>${G.kills} zombies down · ${G.kit.archers} archer${G.kit.archers === 1 ? '' : 's'} standing</p>
+  UI.innerHTML = `<div class="card"><h1>LEVEL ${L} CLEAR</h1><p>${G.kills} monsters down · ${G.kit.archers} archer${G.kit.archers === 1 ? '' : 's'} standing</p>
     ${first ? `<p id="rw" style="color:#86efac;font-weight:700">${EMBED ? '+1 AI WORKER' : 'FIRST CLEAR!'}</p>` : '<p class="small">Already cleared — no worker this time</p>'}
     ${L === LEVELS ? '<p style="color:#fde68a;font-weight:700">ALL 100 LEVELS! ARCHERS UNLOCKED FOR YOUR VILLAGE</p>' : ''}
     ${L < LEVELS ? `<button id="bNext">LEVEL ${L + 1} ▶</button>` : ''}<button id="bMenu" class="alt">MENU</button></div>`;
@@ -251,7 +270,7 @@ function clearLevel() {
 }
 function failLevel() {
   G.mode = 'fail';
-  UI.innerHTML = `<div class="card"><h1 style="color:#fca5a5">OVERRUN</h1><p>Level ${G.L} · ${G.kills} zombies down</p><p class="small">Retry starts with your squad as it was at the start of this level</p>
+  UI.innerHTML = `<div class="card"><h1 style="color:#fca5a5">OVERRUN</h1><p>Level ${G.L} · ${G.kills} monsters down</p><p class="small">Retry starts with your squad as it was at the start of this level</p>
     <button id="bRetry">RETRY LEVEL ${G.L}</button><button id="bMenu" class="alt">MENU</button></div>`;
   document.getElementById('bRetry').onclick = () => startLevel(G.L);
   document.getElementById('bMenu').onclick = showMenu;
@@ -267,9 +286,11 @@ function kitLine(k) { return `${k.archers} archer${k.archers === 1 ? '' : 's'} �
 function showMenu() {
   G.mode = 'menu'; const next = Math.min(LEVELS, SAVE.done + 1);
   if (!G.pickL || G.pickL > next) G.pickL = next;
-  UI.innerHTML = `<div class="card"><h1>Z ROUTE</h1><h2>REDEMPTION</h2><p>The AI workers have turned. Hold the lane.</p>
+  preload(G.pickL);
+  UI.innerHTML = `<div class="card"><h1>Z ROUTE</h1><h2>REDEMPTION</h2><p>The monsters of Legend are marching. Hold the lane.</p>
     <p class="small">Levels cleared: ${SAVE.done}/${LEVELS} · first clear of each level = +1 AI worker · clear all 100 to unlock Archers</p>
     <p class="small">Squad: ${kitLine(SAVE.kit)}</p>
+    <p style="color:#fde68a">Level ${G.pickL}: ${ZR_MON[lvInfo(G.pickL)[0]]}${lvInfo(G.pickL)[2] ? ' · BOSS ' + ZR_MON[lvInfo(G.pickL)[2]] : ''}</p>
     <div style="display:flex;gap:8px;margin-top:10px"><button id="bPrev" class="alt" style="width:48px;margin:0" ${G.pickL <= 1 ? 'disabled' : ''}>◀</button><button id="bPlay" style="margin:0;flex:1">${G.pickL <= SAVE.done ? 'REPLAY' : 'PLAY'} LEVEL ${G.pickL}</button><button id="bNextL" class="alt" style="width:48px;margin:0" ${G.pickL >= next ? 'disabled' : ''}>▶</button></div>
     <p class="small">Replaying a cleared level pays no worker but keeps everything the squad earns</p>
     <p class="small">${matchMedia('(pointer: coarse)').matches ? 'Drag left / right to move the squad' : 'Move the mouse, or A / D · P pauses'}. Run through a gate to take its bonus.</p></div>`;
@@ -280,6 +301,17 @@ function showMenu() {
 
 // ---------------------------------------------------------------- drawing
 function lane() {
+  const th = ZR_TH[lvInfo(G.mode === 'menu' ? (G.pickL || 1) : G.L)[3]], side = art('RPG_T_' + th[0]), road = art('RPG_T_' + th[1]);
+  if (side && road) {
+    const T = 36, off = G.dist % T, y0 = -TOP - T + off - Math.ceil(TOP / T) * T;
+    g.imageSmoothingEnabled = true;
+    for (let y = y0; y < LH; y += T) {
+      for (let x = Math.floor((-OX) / T) * T; x < LW + OX; x += T) g.drawImage(side, x, y, T, T);
+      for (let x = 14; x < LW - 14; x += T) g.drawImage(road, x, y, Math.min(T, LW - 14 - x), T);
+    }
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(10, -TOP, 4, LH + TOP); g.fillRect(LW - 14, -TOP, 4, LH + TOP);
+    return;
+  }
   g.fillStyle = '#2f6b2a'; g.fillRect(-OX, -TOP, LW + OX * 2, LH + TOP);
   const off = G.dist % 40;
   g.fillStyle = '#7a5a3a'; g.fillRect(14, -TOP, LW - 28, LH + TOP);
@@ -289,6 +321,15 @@ function lane() {
   for (let y = -80 - Math.ceil(TOP / 80) * 80 + (G.dist % 80); y < LH + 40; y += 80) for (const sx of [-30, -70, LW + 30, LW + 70]) { if (sx < -OX + 10 || sx > LW + OX - 10) continue; g.fillStyle = '#1f4d1d'; g.beginPath(); g.arc(sx, y + (sx > 0 ? 40 : 0), 18, 0, 7); g.fill(); }
 }
 function drawZombie(z) {
+  const near = z.y > SQUAD_Y - 90, im = z.m && (art('RPG_M_' + z.m + '_' + (z.hit > 0 ? 'hit' : near && Math.sin(z.ph * 2) > 0 ? 'attack' : 'idle')) || art('RPG_M_' + z.m + '_idle'));
+  if (im) {
+    const h = z.boss ? 96 : z.brute ? 40 : 26, w = im.width * h / im.height, bob = Math.abs(Math.sin(z.ph * 2)) * (z.boss ? 3 : 2);
+    g.save(); g.imageSmoothingEnabled = true; g.globalAlpha = .35; g.fillStyle = '#000'; g.beginPath(); g.ellipse(z.x, z.y + z.r * .9, w * .35, h * .08, 0, 0, 7); g.fill(); g.globalAlpha = 1;
+    if (z.hit > 0) g.filter = 'brightness(2)';
+    g.drawImage(im, z.x - w / 2, z.y + z.r * .9 - h - bob, w, h); g.restore();
+    if ((z.brute || z.boss) && z.hp < z.max) { const bw = z.boss ? 60 : 20, by = z.y + z.r * .9 - h - 6; g.fillStyle = '#000'; g.fillRect(z.x - bw / 2, by, bw, 3); g.fillStyle = '#ef4444'; g.fillRect(z.x - bw / 2, by, bw * Math.max(0, z.hp / z.max), 3); }
+    return;
+  }
   // an AI worker gone bad: blue work shirt, yellow hard hat, green skin, arms out
   const s = z.r / 7, x = z.x, y = z.y, sw = Math.sin(z.ph * 2) * 2 * s;
   g.save(); g.translate(x, y); if (z.boss) g.scale(1.6, 1.6);
@@ -302,6 +343,8 @@ function drawZombie(z) {
   if ((z.brute || z.boss) && z.hp < z.max) { const w = z.boss ? 60 : 20; g.fillStyle = '#000'; g.fillRect(x - w / 2, y - z.r * (z.boss ? 1.9 : 1.6), w, 3); g.fillStyle = '#ef4444'; g.fillRect(x - w / 2, y - z.r * (z.boss ? 1.9 : 1.6), w * Math.max(0, z.hp / z.max), 3); }
 }
 function drawArcher(x, y, t) {
+  const im = art(Math.floor(performance.now() / 180 + x * .07) % 2 ? 'RPG_H_ROG_walk_up' : 'RPG_H_ROG_walk_up2');
+  if (im) { const h = 22, w = im.width * h / im.height; g.save(); g.imageSmoothingEnabled = true; g.drawImage(im, x - w / 2, y + 7 - h, w, h); g.restore(); return; }
   g.fillStyle = '#3f2a14'; g.fillRect(x - 3, y + 2, 2, 5); g.fillRect(x + 1, y + 2, 2, 5);
   g.fillStyle = '#15803d'; g.fillRect(x - 4, y - 5, 8, 8);
   g.fillStyle = '#f2c39b'; g.fillRect(x - 2, y - 9, 4, 4);
@@ -343,7 +386,7 @@ function render() {
   g.fillText('LEVEL ' + G.L + (ZS(G.L).boss ? ' · BOSS' : ''), 20, 34); g.textAlign = 'right'; g.fillText('🧝 ' + k.archers + '  ✖ ' + G.kills, LW - 20, 34); g.restore();
   g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(20, LH - 14, LW - 40, 6); g.fillStyle = '#fde68a'; g.fillRect(20, LH - 14, (LW - 40) * Math.min(1, k.xp / xpNeed(k.lvl)), 6);
   g.textAlign = 'left'; g.font = '700 11px "Trebuchet MS",system-ui'; g.fillStyle = '#fde68a'; g.fillText('LV ' + k.lvl, 20, LH - 18);
-  if (G.t >= RUN && ZS(G.L).boss && BOSS && !BOSS.dead) { g.textAlign = 'center'; g.font = '700 14px "Trebuchet MS",system-ui'; g.fillStyle = '#fca5a5'; g.fillText('THE FOREMAN', LW / 2, 54 - TOP); }
+  if (G.t >= RUN && ZS(G.L).boss && BOSS && !BOSS.dead) { g.textAlign = 'center'; g.font = '700 14px "Trebuchet MS",system-ui'; g.fillStyle = '#fca5a5'; g.fillText(ZR_MON[BOSS.m] || 'BOSS', LW / 2, 54 - TOP); }
 }
 
 // ---------------------------------------------------------------- loop
