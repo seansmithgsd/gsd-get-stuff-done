@@ -46,7 +46,7 @@ local function buildJob(j)
 	for _, e in objs do e.folder:Destroy() end
 	for _, z in zones do z.part:Destroy() end
 	world = Instance.new("Folder"); world.Name = "Room"; world.Parent = workspace; objs, zones, tweens, timers, held, hot = {}, {}, {}, {}, nil, nil
-	Lighting.Ambient = Color3.fromRGB(150, 150, 150); Lighting.OutdoorAmbient = Color3.fromRGB(150, 150, 150); Lighting.ClockTime = 14
+	Lighting.Ambient = Color3.fromRGB(150, 150, 150); Lighting.OutdoorAmbient = Color3.fromRGB(150, 150, 150); Lighting.ClockTime = 14; Lighting.EnvironmentDiffuseScale = 0; Lighting.EnvironmentSpecularScale = 0
 	for _, o in j.objects do
 		local e = { o = o, id = o.id, parts = {}, rot = o.r or { 0, 0, 0 }, val = 0, folder = Instance.new("Folder") }
 		e.cf = CFrame.new(v3(o.p)) * ang(e.rot); e.folder.Name = o.id
@@ -293,7 +293,12 @@ local function vrTick(dt)
 end
 -- arrows over what to do next
 local marks = {}
-for i = 1, 5 do local p = mk(Vector3.new(0.07, 0.09, 0.07) * S, if i == 1 then BLUE else GOLD, "neon"); local m = Instance.new("SpecialMesh"); m.MeshType = Enum.MeshType.FileMesh; m.MeshId = "rbxassetid://1033714"; m.Scale = Vector3.new(0.035, 0.055, 0.035) * S * 1.2; m.Parent = p; local hl = Instance.new("Highlight"); hl.FillColor = p.Color; hl.FillTransparency = 0; hl.OutlineTransparency = 1; hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop; hl.Parent = p; marks[i] = p end
+for i = 1, 5 do
+	local p = mk(Vector3.one * 0.02 * S, BLUE); p.Transparency = 1
+	local b = Instance.new("BillboardGui"); b.Size = UDim2.fromScale(0.13 * S, 0.13 * S); b.AlwaysOnTop = true; b.LightInfluence = 0; b.Adornee = p; b.Parent = p
+	local l = Instance.new("TextLabel"); l.Size = UDim2.fromScale(1, 1); l.BackgroundTransparency = 1; l.TextScaled = true; l.Font = Enum.Font.GothamBlack; l.Text = "▼"; l.TextColor3 = if i == 1 then BLUE else GOLD; l.Parent = b
+	local st = Instance.new("UIStroke"); st.Color = Color3.new(1, 1, 1); st.Thickness = 2; st.Parent = l; marks[i] = p
+end
 local function aim(dt)
 	if not core or core.over or looking then return end
 	local s = if held then held.s else core.steps[core.i]; if not s then return end
@@ -342,7 +347,7 @@ Run:BindToRenderStep("DadDemo", Enum.RenderPriority.Camera.Value + 1, function(d
 		local m = if s.must then marks[1] else marks[g]; if not s.must then g += 1 end
 		local e = s.a.o and objs[s.a.o]; local p
 		if held and held.s == s then p = zoneCF(s.a.to).Position + Vector3.new(0, 0.16 * S, 0) elseif e and e.vis and e.box then local c = boxCF(e); local h = math.abs(c.RightVector.Y) * e.box.X + math.abs(c.UpVector.Y) * e.box.Y + math.abs(c.LookVector.Y) * e.box.Z; p = c.Position + Vector3.new(0, h / 2 + 0.08 * S, 0) end
-		if p and m then m.CFrame = CFrame.new(p + Vector3.new(0, 0.02 * S * math.sin(clock * 5), 0)) * CFrame.Angles(math.pi, 0, 0); m.Parent = workspace end
+		if p and m then m.CFrame = CFrame.new(p + Vector3.new(0, 0.02 * S * math.sin(clock * 5), 0)); m.Parent = workspace end
 	end
 	if fade > 0 then fade = math.max(0, fade - dt * 2.2) end; cc.Brightness = -math.min(1, fade * 1.3)
 	draw()
