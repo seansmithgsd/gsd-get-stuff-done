@@ -288,12 +288,7 @@ local function vrTick(dt)
 end
 -- arrows over what to do next
 local marks = {}
-for i = 1, 5 do
-	local p = mk(Vector3.one * 0.02 * S, BLUE); p.Transparency = 1
-	local b = Instance.new("BillboardGui"); b.Size = UDim2.fromScale(0.13 * S, 0.13 * S); b.AlwaysOnTop = true; b.LightInfluence = 0; b.Adornee = p; b.Parent = p
-	local l = Instance.new("TextLabel"); l.Size = UDim2.fromScale(1, 1); l.BackgroundTransparency = 1; l.TextScaled = true; l.Font = Enum.Font.GothamBlack; l.Text = "▼"; l.TextColor3 = if i == 1 then BLUE else GOLD; l.Parent = b
-	local st = Instance.new("UIStroke"); st.Color = Color3.new(1, 1, 1); st.Thickness = 2; st.Parent = l; marks[i] = p
-end
+for i = 1, 5 do marks[i] = mk(Vector3.one * 0.055 * S, if i == 1 then BLUE else GOLD, "neon"); marks[i].Name = "Marker" .. i end
 local function aim(dt)
 	if not core or core.over or looking then return end
 	local s = if held then held.s else core.steps[core.i]; if not s then return end
@@ -341,8 +336,11 @@ Run:BindToRenderStep("DadDemo", Enum.RenderPriority.Camera.Value + 1, function(d
 	for _, s in opens() do
 		local m = if s.must then marks[1] else marks[g]; if not s.must then g += 1 end
 		local e = s.a.o and objs[s.a.o]; local p
-		if held and held.s == s then p = zoneCF(s.a.to).Position + Vector3.new(0, 0.16 * S, 0) elseif e and e.vis and e.box then local c = boxCF(e); local h = math.abs(c.RightVector.Y) * e.box.X + math.abs(c.UpVector.Y) * e.box.Y + math.abs(c.LookVector.Y) * e.box.Z; p = c.Position + Vector3.new(0, if c.Y + h / 2 > 1.65 * S then 0 else h / 2 + 0.08 * S, 0) end
-		if p and m then m.CFrame = CFrame.new(p + Vector3.new(0, 0.02 * S * math.sin(clock * 5), 0)); used[m] = true end
+		if held and held.s == s then p = zoneCF(s.a.to).Position + Vector3.new(0, 0.16 * S, 0) elseif e and e.vis and e.box then local c = boxCF(e); local h = math.abs(c.RightVector.Y) * e.box.X + math.abs(c.UpVector.Y) * e.box.Y + math.abs(c.LookVector.Y) * e.box.Z; if c.Y + h / 2 > 1.65 * S then
+				local d = cam.CFrame.Position - c.Position; local ld = c:VectorToObjectSpace(d.Unit); p = c.Position + d.Unit * (math.min(e.box.X / 2 / math.max(math.abs(ld.X), 1e-3), e.box.Y / 2 / math.max(math.abs(ld.Y), 1e-3), e.box.Z / 2 / math.max(math.abs(ld.Z), 1e-3)) + 0.08 * S)
+			else p = c.Position + Vector3.new(0, h / 2 + 0.08 * S, 0) end
+		end
+		if p and m then m.CFrame = CFrame.new(p + Vector3.new(0, 0.02 * S * math.sin(clock * 5), 0)) * CFrame.Angles(0, clock * 2, 0) * CFrame.Angles(math.pi / 4, 0, 0) * CFrame.Angles(0, 0, 0.6155); used[m] = true end
 	end
 	for _, m in marks do local w = if used[m] then workspace else nil; if m.Parent ~= w then m.Parent = w end end
 	if fade > 0 then fade = math.max(0, fade - dt * 2.2) end; cc.Brightness = -math.min(1, fade * 1.3)
