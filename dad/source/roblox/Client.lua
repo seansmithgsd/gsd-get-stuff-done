@@ -337,13 +337,14 @@ Run:BindToRenderStep("DadDemo", Enum.RenderPriority.Camera.Value + 1, function(d
 	if #parts > 0 then workspace:BulkMoveTo(parts, cfs, Enum.BulkMoveMode.FireCFrameChanged) end
 	if held then local z = zones[held.s.a.to]; z.part.CFrame = zoneCF(held.s.a.to); z.part.Transparency = 0.7 - 0.12 * math.sin(clock * 5) end
 	local g = 2
-	for _, m in marks do m.Parent = nil end
+	local used = {}
 	for _, s in opens() do
 		local m = if s.must then marks[1] else marks[g]; if not s.must then g += 1 end
 		local e = s.a.o and objs[s.a.o]; local p
-		if held and held.s == s then p = zoneCF(s.a.to).Position + Vector3.new(0, 0.16 * S, 0) elseif e and e.vis and e.box then local c = boxCF(e); local h = math.abs(c.RightVector.Y) * e.box.X + math.abs(c.UpVector.Y) * e.box.Y + math.abs(c.LookVector.Y) * e.box.Z; p = c.Position + Vector3.new(0, h / 2 + 0.08 * S, 0) end
-		if p and m then m.CFrame = CFrame.new(p + Vector3.new(0, 0.02 * S * math.sin(clock * 5), 0)); m.Parent = workspace end
+		if held and held.s == s then p = zoneCF(s.a.to).Position + Vector3.new(0, 0.16 * S, 0) elseif e and e.vis and e.box then local c = boxCF(e); local h = math.abs(c.RightVector.Y) * e.box.X + math.abs(c.UpVector.Y) * e.box.Y + math.abs(c.LookVector.Y) * e.box.Z; p = c.Position + Vector3.new(0, if c.Y + h / 2 > 1.65 * S then 0 else h / 2 + 0.08 * S, 0) end
+		if p and m then m.CFrame = CFrame.new(p + Vector3.new(0, 0.02 * S * math.sin(clock * 5), 0)); used[m] = true end
 	end
+	for _, m in marks do local w = if used[m] then workspace else nil; if m.Parent ~= w then m.Parent = w end end
 	if fade > 0 then fade = math.max(0, fade - dt * 2.2) end; cc.Brightness = -math.min(1, fade * 1.3)
 	draw()
 end)
