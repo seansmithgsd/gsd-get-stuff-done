@@ -46,7 +46,7 @@ local function buildJob(j)
 	for _, e in objs do e.folder:Destroy() end
 	for _, z in zones do z.part:Destroy() end
 	world = Instance.new("Folder"); world.Name = "Room"; world.Parent = workspace; objs, zones, tweens, timers, held, hot = {}, {}, {}, {}, nil, nil
-	Lighting.Ambient = Color3.fromRGB(150, 150, 150); Lighting.OutdoorAmbient = Color3.fromRGB(150, 150, 150); Lighting.ClockTime = 14; Lighting.EnvironmentDiffuseScale = 0; Lighting.EnvironmentSpecularScale = 0
+	Lighting.Ambient = Color3.fromRGB(190, 190, 190); Lighting.OutdoorAmbient = Color3.fromRGB(190, 190, 190); Lighting.ClockTime = 14; Lighting.EnvironmentDiffuseScale = 0; Lighting.EnvironmentSpecularScale = 0
 	for _, o in j.objects do
 		local e = { o = o, id = o.id, parts = {}, rot = o.r or { 0, 0, 0 }, val = 0, folder = Instance.new("Folder") }
 		e.cf = CFrame.new(v3(o.p)) * ang(e.rot); e.folder.Name = o.id
@@ -223,24 +223,19 @@ function menu()
 	local l = {}; for _, j in DATA.jobs do table.insert(l, { t = j.title, f = function() startJob(j) end }) end; setButtons(l)
 end
 -- flat screen pointer
-local ptr, looking, lastP = Vector2.new(), false, nil
+local ptr, looking = Vector2.new(), false
 local function pray() local r = cam:ViewportPointToRay(ptr.X, ptr.Y); return r.Origin, r.Direction end
-UIS.InputBegan:Connect(function(i, gp)
-	if vr or gp then return end
-	if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
-		ptr = if i.UserInputType == Enum.UserInputType.Touch then Vector2.new(i.Position.X, i.Position.Y) + game:GetService("GuiService"):GetGuiInset() else UIS:GetMouseLocation()
-		local h = hit(pray()); if h then press(h, nil) else looking = true; lastP = ptr end
-	elseif i.UserInputType == Enum.UserInputType.MouseButton2 then looking = true; lastP = UIS:GetMouseLocation() end
-end)
-UIS.InputChanged:Connect(function(i)
-	if vr then return end
-	if i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch then
-		local n = if i.UserInputType == Enum.UserInputType.Touch then Vector2.new(i.Position.X, i.Position.Y) + game:GetService("GuiService"):GetGuiInset() else UIS:GetMouseLocation()
-		local d = n - ptr; ptr = n
-		if looking then look.yaw += d.X * 0.004; look.pitch = math.clamp(look.pitch + d.Y * 0.004, -1.3, 1.3) elseif hot and not hot.hand and hot.s.a.k == "dial" then turnBy(hot.s, -d.X / cam.ViewportSize.X * 680) end
-	end
-end)
-UIS.InputEnded:Connect(function(i) if vr then return end; if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch or i.UserInputType == Enum.UserInputType.MouseButton2 then looking = false; release() end end)
+local function at(i) return if i.UserInputType == Enum.UserInputType.Touch then Vector2.new(i.Position.X, i.Position.Y) + game:GetService("GuiService"):GetGuiInset() else UIS:GetMouseLocation() end
+local function down(p) ptr = p; local h = hit(pray()); if h then press(h, nil) else looking = true end end
+local function move(p)
+	local d = p - ptr; ptr = p
+	if looking then look.yaw += d.X * 0.004; look.pitch = math.clamp(look.pitch + d.Y * 0.004, -1.3, 1.3) elseif hot and not hot.hand and hot.s.a.k == "dial" then turnBy(hot.s, -d.X / cam.ViewportSize.X * 680) end
+end
+local function up() looking = false; release() end
+local T1, TT = Enum.UserInputType.MouseButton1, Enum.UserInputType.Touch
+UIS.InputBegan:Connect(function(i, gp) if vr or gp then return end; if i.UserInputType == T1 or i.UserInputType == TT then down(at(i)) elseif i.UserInputType == Enum.UserInputType.MouseButton2 then ptr = at(i); looking = true end end)
+UIS.InputChanged:Connect(function(i) if not vr and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == TT) then move(at(i)) end end)
+UIS.InputEnded:Connect(function(i) if not vr and (i.UserInputType == T1 or i.UserInputType == TT or i.UserInputType == Enum.UserInputType.MouseButton2) then up() end end)
 -- VR hands
 local hands = {}
 for i, side in { "Left", "Right" } do
@@ -361,6 +356,7 @@ if Run:IsStudio() then
 	local b = Instance.new("BindableFunction"); b.Name = "DadTest"; b.Parent = Dad
 	b.OnInvoke = function(cmd, a1, a2)
 		if cmd == "start" then startJob(DATA.jobs[a1]); return end
+		if cmd == "down" then down(a1); return elseif cmd == "move" then move(a1); return elseif cmd == "up" then up(); return end
 		if cmd == "speed" then speed = a1; return end
 		if cmd == "menu" then menu(); return end
 		if cmd == "vr" then fake = if a1 then { CFrame.new(0, -50, 0), CFrame.new(0, -50, 0) } else nil; mode(); return end
