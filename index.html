@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1e3a8a">
 <title>GSD: Get Stuff Done</title>
 <meta name="description" content="Win puzzles, recruit AI workers, build your village. A GSD Consultants game.">
-<link rel="stylesheet" href="style.css?v=83">
+<link rel="stylesheet" href="style.css?v=84">
 </head>
 <body>
 <header id="top">
@@ -41,30 +41,37 @@
   <section id="v-orb" class="view panel"></section>
 </main>
 
-<nav id="tabs">
-  <button data-v="village" class="on">Village</button>
-  <button data-v="resources" class="two">Resource Management</button>
-  <button data-v="puzzle">Puzzle</button>
-  <button data-v="super">Super</button>
-  <button data-v="swallow">Swallow</button>
-  <button data-v="zroute">Z Route</button>
-  <button data-v="rpg">Legend</button>
-  <button data-v="build">Build</button>
-  <button data-v="workers">Workers</button>
-  <button data-v="soldiers">Soldiers</button>
-  <button data-v="tech">Tech</button>
-  <button data-v="orb">World</button>
+<nav id="tabs" aria-label="Games and village">
+  <div id="tools">
+    <button data-v="village" class="plain">Map</button>
+    <button data-v="resources">Resources</button>
+    <button data-v="build">Build</button>
+    <button data-v="workers">Workers</button>
+    <button data-v="soldiers">Soldiers</button>
+    <button data-v="tech">Tech</button>
+    <button data-v="orb">World</button>
+  </div>
+  <div id="carts">
+    <button data-c="village">Village</button>
+    <button data-c="puzzle">Puzzle</button>
+    <button data-c="super">Super</button>
+    <button data-c="swallow">Swallow</button>
+    <button data-c="zroute">Z Route</button>
+    <button data-c="rpg">Legend</button>
+    <button id="case" title="See the whole collection">All games</button>
+  </div>
 </nav>
 
 <div id="sheet" hidden></div>
 <div id="modal" hidden></div>
 <div id="toast"></div>
 
-<script src="upgrades.js?v=83"></script>
-<script src="economy.js?v=83"></script>
-<script src="gpu.js?v=83"></script>
-<script src="game.js?v=83"></script>
-<script src="live.js?v=83"></script>
-<script src="military.js?v=83"></script>
+<script src="cartridges.js?v=84"></script>
+<script src="upgrades.js?v=84"></script>
+<script src="economy.js?v=84"></script>
+<script src="gpu.js?v=84"></script>
+<script src="game.js?v=84"></script>
+<script src="live.js?v=84"></script>
+<script src="military.js?v=84"></script>
 </body>
 </html>

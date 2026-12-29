@@ -836,7 +836,7 @@ function setView(v) {
   if (v !== 'village' && PLACE) cancelPlace();
   document.querySelectorAll('.view').forEach(e => e.classList.toggle('active', e.id === 'v-' + v));
   document.querySelectorAll('#tabs button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-  if (typeof fitTabs === 'function') { fitTabs(); toggleTabMenu(false); }
+  if (typeof markCart === 'function') markCart();
   closeSheet();
   if (v === 'puzzle' && !P) startLevel();
   if (v === 'puzzle') sizeBoard();
@@ -844,14 +844,13 @@ function setView(v) {
   if (v === 'orb') { loadOrb(); if (ME) loadOrbExtras(); }
   refresh(true);
 }
-document.querySelectorAll('#tabs button[data-v]').forEach(b => b.addEventListener('click', () => { countTab(b.dataset.v); setView(b.dataset.v); }));
+document.querySelectorAll('#tabs button[data-v]').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
 
 function layout() {
   document.documentElement.style.setProperty('--toph', $('#top').offsetHeight + 'px');
   document.documentElement.style.setProperty('--navh', $('#tabs').offsetHeight + 'px');
-  sizeMap(); sizeBoard(); fitTabs();
+  sizeMap(); sizeBoard();
 }
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitTabs());
 window.addEventListener('resize', layout);
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => layout()); ro.observe($('#top')); ro.observe($('#tabs')); }
 
@@ -897,44 +896,29 @@ function hud() {
   renderRates();
   const n = idle().length, tb = document.querySelector('#tabs [data-v=workers]');
   const wh = 'Workers' + (n ? `<span class="dot">${n}</span>` : '');
-  if (tb.innerHTML !== wh) { tb.innerHTML = wh; fitTabs(); }
+  if (tb.innerHTML !== wh) tb.innerHTML = wh;
 }
 
-// ---------------------------------------------------------------- bottom tab bar: tabs that don't fit go behind a ••• button
-const TAB_MAX = 5;
-function tabUse() { try { return JSON.parse(localStorage.getItem('gsd-tabuse') || '{}') || {}; } catch (e) { return {}; } }
-function countTab(v) { try { const u = tabUse(); u[v] = (u[v] || 0) + 1; localStorage.setItem('gsd-tabuse', JSON.stringify(u)); } catch (e) {} }
-function fitTabs() {
-  const nav = $('#tabs'); if (!nav) return;
-  let more = $('#tabmore');
-  if (!more) { more = document.createElement('button'); more.id = 'tabmore'; more.className = 'more'; more.title = 'More'; more.textContent = '•••'; nav.appendChild(more); more.addEventListener('click', e => { e.stopPropagation(); toggleTabMenu(); }); }
-  const all = [...nav.querySelectorAll('button[data-v]')];
-  // only the TAB_MAX most-selected tabs sit on the bar (kept in their usual order); the rest go behind •••
-  const use = tabUse(), rank = all.map((b, i) => ({ v: b.dataset.v, n: use[b.dataset.v] || 0, i })).sort((a, b) => b.n - a.n || a.i - b.i);
-  const top = new Set(rank.slice(0, TAB_MAX).map(r => r.v)), tabs = all.filter(b => top.has(b.dataset.v));
-  nav.classList.add('measure'); all.forEach(b => { b.hidden = !top.has(b.dataset.v); }); more.hidden = false;
-  const avail = nav.clientWidth, mw = more.offsetWidth, ws = tabs.map(b => b.offsetWidth);
-  let fit = 0, sum = mw; while (fit < tabs.length && sum + ws[fit] <= avail) { sum += ws[fit]; fit++; }
-  nav.classList.remove('measure');
-  tabs.forEach((b, i) => { b.hidden = i >= fit; });
-  more.hidden = all.every(b => !b.hidden);
-  const hid = tabs.filter(b => b.hidden);
-  more.classList.toggle('on', hid.some(b => b.dataset.v === view));
-  more.innerHTML = '•••' + (hid.some(b => b.querySelector('.dot')) ? '<span class="dot">!</span>' : '');
-  const menu = $('#tabmenu'); if (menu && !menu.hidden) buildTabMenu();
+// ---------------------------------------------------------------- bottom bar: one cartridge per game; the one you are playing sits in its slot.
+// The village's own pages (Resources, Build, Workers...) are a text row that only shows while the Village cartridge is in.
+const GAME_VIEWS = ['puzzle', 'super', 'swallow', 'zroute', 'rpg'];
+let lastVillage = 'village';
+function markCart() {
+  const c = GAME_VIEWS.includes(view) ? view : 'village'; if (c === 'village') lastVillage = view;
+  document.querySelectorAll('#carts [data-c]').forEach(b => { const on = b.dataset.c === c; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  document.body.classList.toggle('invillage', c === 'village');
 }
-function buildTabMenu() {
-  const menu = $('#tabmenu');
-  menu.innerHTML = [...$('#tabs').querySelectorAll('button[data-v]')].filter(b => b.hidden).map(b => `<button data-v="${b.dataset.v}" class="${b.dataset.v === view ? 'on' : ''}">${b.innerHTML}</button>`).join('');
-}
-function toggleTabMenu(force) {
-  let menu = $('#tabmenu');
-  if (!menu) { menu = document.createElement('div'); menu.id = 'tabmenu'; menu.hidden = true; document.body.appendChild(menu); menu.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; menu.hidden = true; countTab(b.dataset.v); setView(b.dataset.v); }); }
-  menu.hidden = force === false ? true : !menu.hidden;
-  if (!menu.hidden) buildTabMenu();
-}
-document.addEventListener('click', e => { const m = $('#tabmenu'); if (m && !m.hidden && !e.target.closest('#tabmenu,#tabmore')) m.hidden = true; });
-window.addEventListener('resize', () => fitTabs());
+function insertCart(id) { setView(id === 'village' ? (GAME_VIEWS.includes(view) ? lastVillage : 'village') : id); }   // coming back to the village reopens the page you left
+document.querySelectorAll('#carts [data-c]').forEach(b => {
+  const name = b.textContent; b.innerHTML = `<i></i><span>${name}</span>`;
+  b.addEventListener('click', () => insertCart(b.dataset.c));
+  if (window.GSDCarts) GSDCarts.icon(b.dataset.c).then(im => b.querySelector('i').appendChild(im)).catch(() => {});
+});
+function openCase() { if (window.GSDCarts) GSDCarts.open({ current: GAME_VIEWS.includes(view) ? view : 'village', sound: () => !MUTED, onPick: insertCart }); }
+$('#case').addEventListener('click', openCase);
+markCart();
+// links from the website: /?play=puzzle opens that game, /?case shows the collection
+window.addEventListener('load', () => { const q = new URLSearchParams(location.search), g = q.get('play'); if (g && (g === 'village' || GAME_VIEWS.includes(g))) setTimeout(() => insertCart(g), 0); else if (q.has('case')) setTimeout(openCase, 0); });
 
 // re-render a panel without wiping what the player is typing: keeps input/select values, focus and cursor
 function setKeep(el, html) {
