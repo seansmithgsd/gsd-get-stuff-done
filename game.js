@@ -1451,21 +1451,48 @@ function updateDeer(dt) {
   }
 }
 let WSCR = [], LAYER = null, layerDirty = true;
+// The village ground (grass, roads, trees, bushes, rocks) is one big pre-painted picture. When something changes, only the
+// tiles that look different are repainted: with hundreds of workers a trip ends every moment, and repainting it all stutters.
 function worldLayer() {
   if (LAYER && !layerDirty) return LAYER;
   layerDirty = false;
-  const ox = H * TW / 2 + TW, oy = 90, w = (W + H) * TW / 2 + TW * 2, h = (W + H) * TH / 2 + 130, LD = Math.min(DPR, 1.5);
+  const LD = Math.min(DPR, 1.5), ox = H * TW / 2 + TW, oy = 90, w = (W + H) * TW / 2 + TW * 2, h = (W + H) * TH / 2 + 130;
+  // what every tile should look like right now
+  const taken = new Set(S.buildings.map(b => b.j * W + mod(b.i, W))), rl = Math.min(4, roadLvl() - 1), roads = new Set(roadList().map(r => r[1] * W + r[0]));
+  const look = new Array(W * H), spr = new Array(W * H);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const k = j * W + i, n = MAP.node[k], s = n && NODES.includes(n) && !taken.has(k) && !bAt(i, j) && !pileAt(i, j) ? nodeSpr(n, MAP.g[k], stageOf(i, j)) : null;
+    spr[k] = s; look[k] = (s ? s.key : '') + (roads.has(k) ? '|' + rl : '') + '|' + MAP.g[k];
+  }
+  const P = (i, j) => [(i - j) * TW / 2 + ox, (i + j) * TH / 2 + oy];
+  const paint = (g, i0, i1, j0, j1) => {   // ground, then roads, then resources from back to front
+    const old = mx; mx = g;
+    try {
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const [x, y] = P(i, j); groundTile(x, y, grassColor(i, j)); }
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) if (roads.has(j * W + i)) { const [x, y] = P(i, j); roadTile(x, y); }
+      for (let d = i0 + j0; d <= i1 + j1; d++) for (let j = Math.max(j0, d - i1); j <= Math.min(j1, d - i0); j++) { const s = spr[j * W + d - j]; if (s) { const [x, y] = P(d - j, j); g.drawImage(s.c, x - s.ox, y - s.oy, s.w, s.h); } }
+    } finally { mx = old; }
+  };
+  const ver = ((LAYER && LAYER.ver) || 0) + 1;
+  if (LAYER && LAYER.W === W && LAYER.H === H && LAYER.LD === LD && LAYER.map === MAP) {
+    const diff = []; for (let k = 0; k < look.length; k++) if (look[k] !== LAYER.look[k]) diff.push(k);
+    if (diff.length <= 80) {
+      const g = LAYER.c.getContext('2d');
+      for (const k of diff) {
+        const i = k % W, j = (k - i) / W, [x, y] = P(i, j);
+        const a = Math.floor((x - TW / 2 - 2) * LD), b = Math.floor((y - 80) * LD), c = Math.ceil((x + TW / 2 + 2) * LD), d = Math.ceil((y + TH / 2 + 2) * LD);   // whole pixels, so no seams
+        g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); g.rect(a, b, c - a, d - b); g.clip(); g.clearRect(a, b, c - a, d - b); g.setTransform(LD, 0, 0, LD, 0, 0);
+        paint(g, Math.max(0, i - 7), Math.min(W - 1, i + 7), Math.max(0, j - 7), Math.min(H - 1, j + 7));
+        g.restore();
+      }
+      if (diff.length) { LAYER.look = look; LAYER.spr = spr; LAYER.ver = ver; }
+      return LAYER;
+    }
+  }
   const c = (LAYER && LAYER.c) || document.createElement('canvas'); c.width = Math.ceil(w * LD); c.height = Math.ceil(h * LD);
   const g = c.getContext('2d'); g.setTransform(LD, 0, 0, LD, 0, 0); g.clearRect(0, 0, w, h);
-  const old = mx; mx = g;
-  try {
-    const P = (i, j) => [(i - j) * TW / 2 + ox, (i + j) * TH / 2 + oy];
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const [x, y] = P(i, j); groundTile(x, y, grassColor(i, j)); }
-    const list = [];
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const n = MAP.node[j * W + i]; if (NODES.includes(n) && !bAt(i, j) && !pileAt(i, j)) list.push([i, j, n]); }
-    list.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1])).forEach(([i, j, n]) => { const [x, y] = P(i, j); nodeSprite(n, x, y, MAP.g[j * W + i], stageOf(i, j)); });
-  } finally { mx = old; }
-  LAYER = { c, ox, oy, w, h, ver: ((LAYER && LAYER.ver) || 0) + 1 }; return LAYER;
+  paint(g, 0, W - 1, 0, H - 1);
+  LAYER = { c, ox, oy, w, h, W, H, LD, map: MAP, look, spr, ver }; return LAYER;
 }
 function drawMap(now) {
   const t = now / 1000; WSCR = []; OVER = [];
@@ -1480,7 +1507,6 @@ function drawMap(now) {
   const L = worldLayer(), sx = vw / 2 - camX - L.ox, sy = vh / 2 - camY - L.oy;
   if (!(sx > vw || sy > vh || sx + L.w < 0 || sy + L.h < 0)) mx.drawImage(L.c, sx, sy, L.w, L.h);
   if (typeof worldObjects === 'function') worldObjects(objs, t, vw, vh);
-  drawRoads(vw, vh);
   if (PLACE) drawPlaceGrid(vw, vh, t);
   pileObjects(objs, t, vw, vh);
   placeGhost(objs, t);

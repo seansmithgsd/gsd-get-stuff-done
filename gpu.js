@@ -86,11 +86,7 @@ void main(){ o = texture(s, t); if (o.a < cut) discard; }`;
   function nodeList(L) {
     if (nodes && nodes.L === L.ver) return nodes.list;
     const list = [];
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-      const n = MAP.node[j * W + i]; if (!NODES.includes(n) || bAt(i, j) || pileAt(i, j)) continue;
-      const s = nodeSpr(n, MAP.g[j * W + i], stageOf(i, j));
-      list.push({ c: s.c, key: s.key, x: (i - j) * TW / 2, y: (i + j) * TH / 2, dx: -s.ox, dy: -s.oy, w: s.w, h: s.h, z: 0 });
-    }
+    L.spr.forEach((s, k) => { if (!s) return; const i = k % W, j = (k - i) / W; list.push({ c: s.c, key: s.key, x: (i - j) * TW / 2, y: (i + j) * TH / 2, dx: -s.ox, dy: -s.oy, w: s.w, h: s.h, z: 0 }); });
     nodes = { L: L.ver, list }; return list;
   }
   function flush(L, vw, vh) {

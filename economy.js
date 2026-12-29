@@ -255,10 +255,10 @@ function roadMul(target) {
 }
 function roadOk(i, j) { return i >= 1 && i < W - 1 && j >= 1 && j < H - 1 && !bAt(i, j) && !pileAt(i, j) && near(i, j, TCI, TCJ) >= 1; }
 function roadTap(i, j) {
-  if (roadAt(i, j)) { S.roads = roadList().filter(r => r[0] !== i || r[1] !== j); ROADSET = null; save(); renderPlaceBar(); return; }
+  if (roadAt(i, j)) { S.roads = roadList().filter(r => r[0] !== i || r[1] !== j); ROADSET = null; layerDirty = true; save(); renderPlaceBar(); return; }
   if (!roadOk(i, j)) return toast('Roads go on empty ground');
   if (!canPay(ROAD_TILE)) return toast('Not enough: a road tile needs 4 wood, 2 stone');
-  pay(ROAD_TILE); roadList().push([i, j]); ROADSET = null; clearNoTree();
+  pay(ROAD_TILE); roadList().push([i, j]); ROADSET = null; layerDirty = true; clearNoTree();
   if (MAP.node[j * W + i]) { MAP.node[j * W + i] = null; layerDirty = true; }
   save(); refresh(); renderPlaceBar();
 }
@@ -266,18 +266,14 @@ function startRoads() { closeSheet(); PLACE = { road: true }; setView('village')
 function upgradeRoads() {
   if (roadLvl() >= roadMax()) return toast('Roads are at the max level for this Age');
   const c = roadUpCost(); if (!canPay(c)) return toast('Not enough: needs ' + shortBy(c).join(', '));
-  pay(c); S.roadLvl = roadLvl() + 1; ROADSET = null; toast(`Roads upgraded to level ${S.roadLvl} (+${S.roadLvl * 10}% walking speed on roads)`); sfx('build');
+  pay(c); S.roadLvl = roadLvl() + 1; ROADSET = null; layerDirty = true; toast(`Roads upgraded to level ${S.roadLvl} (+${S.roadLvl * 10}% walking speed on roads)`); sfx('build');
   save(); refresh(true);
 }
 const ROAD_COL = [['#b08a5a', '#8f6c42'], ['#a9a397', '#8a8478'], ['#8f8a84', '#6e6964'], ['#55555b', '#3f3f45'], ['#3d4048', '#2c2f36']];
-function drawRoads(vw, vh) {
-  if (!roadList().length) return;
+function roadTile(x, y) {   // one road tile, painted into the village ground picture
   const [c1, c2] = ROAD_COL[Math.min(4, roadLvl() - 1)];
-  for (const [i, j] of roadList()) {
-    const [x, y] = iso(i, j); if (x < -TW || y < -TH || x > vw + TW || y > vh + TH) continue;
-    diamond(x, y + 1, c2); diamond(x, y, c1);
-    if (roadLvl() >= 4) { mx.fillStyle = 'rgba(255,230,120,.7)'; mx.fillRect(x - 1, y - 1, 2, 2); }
-  }
+  diamond(x, y + 1, c2); diamond(x, y, c1);
+  if (roadLvl() >= 4) { mx.fillStyle = 'rgba(255,230,120,.7)'; mx.fillRect(x - 1, y - 1, 2, 2); }
 }
 function roadRow() {
   const L = roadLvl(), M = roadMax(), c = roadUpCost();
