@@ -71,10 +71,26 @@ function pileAt(i, j) { return i >= 0 && i < W && j >= 0 && j < H ? PILE_AT.get(
 const PILE_COL = { wires: ['#fdba74', '#ea580c', '#7c2d12'], food: ['#fca5a5', '#dc2626', '#7f1d1d'], wood: ['#d6a46a', '#8b5a2b', '#4a2a10'], stone: ['#e5e7eb', '#9aa3ab', '#4b5563'], iron: ['#cbd5e1', '#6b7a8a', '#334155'],
   coal: ['#6b7280', '#2b2b2b', '#030712'], steel: ['#f1f5f9', '#a5b4c4', '#475569'], planks: ['#fde68a', '#d4a056', '#7c4a1e'], gears: ['#e5e7eb', '#64748b', '#1e293b'] };
 // one mound: footprint from the block size, height keeps rising with the amount
+const PILE_SPR = new Map();   // most recently used mounds, painted once per kind, size and height
 function drawPile(x, y, k, amt, side) {
   side = side || 1;
+  const hq = Math.round(Math.min(side * 34 + 30, 10 + Math.sqrt(amt) * 1.1)), key = k + side + '_' + hq;
+  const w = side * TW + 24, oy = hq + side * TH * .5 + 8, h = oy + side * TH * .5 + 12;
+  let c = PILE_SPR.get(key);
+  if (c) PILE_SPR.delete(key);
+  else {
+    c = document.createElement('canvas'); c.width = Math.ceil(w * DPR); c.height = Math.ceil(h * DPR);
+    const g = c.getContext('2d'), old = mx; g.setTransform(DPR, 0, 0, DPR, 0, 0); mx = g; try { paintPile(w / 2, oy, k, hq, side); } finally { mx = old; }
+  }
+  PILE_SPR.set(key, c); if (PILE_SPR.size > 60) PILE_SPR.delete(PILE_SPR.keys().next().value);
+  mx.drawImage(c, x - w / 2, y - oy, w, h);
+  if (gpuOn) GPU.blocker('p' + side + '_' + hq, w, h, w / 2, oy, x, y, (side - 1.6) * TH / 2, (p, q) => paintPile(p, q, 'stone', hq, side));
+  // label: resource name + amount above the mound
+  const z = typeof ZM === 'number' ? ZM : 1, label = `${k[0].toUpperCase() + k.slice(1)} ${Math.round(amt).toLocaleString()}`;
+  LABEL_Q.push({ x, y: y - hq - 10 / z, label, col: (PILE_COL[k] || PILE_COL.stone)[0] });   // drawn after everything so trees never cover it
+}
+function paintPile(x, y, k, h, side) {
   const c = PILE_COL[k] || PILE_COL.stone, rx = side * TW * .42, ry = side * TH * .42;
-  const h = Math.min(side * 34 + 30, 10 + Math.sqrt(amt) * 1.1);
   mx.fillStyle = 'rgba(0,0,0,.28)'; mx.beginPath(); mx.ellipse(x + 4, y + 3, rx * 1.05, ry * 1.05, 0, 0, 7); mx.fill();
   const layers = 6 + Math.min(10, side * 2);
   for (let q = 0; q < layers; q++) {
@@ -86,9 +102,7 @@ function drawPile(x, y, k, amt, side) {
   for (let q = 0; q < 6 + side * 4; q++) {
     const a = q * 2.399, f = (q * .61) % 1, rr = rx * (1 - f) * .8, px = x + Math.cos(a) * rr, py = y - h * f * .9 + Math.sin(a) * ry * (1 - f) * .6;
     mx.fillStyle = rg(mx, px - 2, py - 2, 6, c[0], c[1], c[2]); mx.beginPath(); mx.ellipse(px, py, 5 + side, 3.5 + side * .6, 0, 0, 7); mx.fill();
-  }  // label: resource name + amount above the mound
-  const z = typeof ZM === 'number' ? ZM : 1, label = `${k[0].toUpperCase() + k.slice(1)} ${Math.round(amt).toLocaleString()}`;
-  LABEL_Q.push({ x, y: y - h - 10 / z, label, col: c[0] });   // drawn after everything so trees never cover it
+  }
 }
 let LABEL_Q = [];
 function flushLabels() {
@@ -209,13 +223,14 @@ function palisadeObjects(objs, vw, vh) {
   for (let j = step; j < H; j += step) { pts.push([0, j]); pts.push([W, j]); }
   for (const [i, j] of pts) {
     const [x, y] = iso(i - .5, j - .5); if (x < -20 || x > vw + 20 || y < -40 || y > vh + 20) continue;
-    objs.push({ d: i + j - .9, f: () => {
-      drawStake(x, y, H2);
-      // rails tying the stakes together
-      mx.strokeStyle = '#6b4a2e'; mx.lineWidth = 2;
-      const nx = (j === 0 || j === H) ? iso(i - .5 + step, j - .5) : iso(i - .5, j - .5 + step);
-      if ((j === 0 || j === H) ? i < W : j < H) { mx.beginPath(); mx.moveTo(x, y - 8); mx.lineTo(nx[0], nx[1] - 8); mx.moveTo(x, y - 15); mx.lineTo(nx[0], nx[1] - 15); mx.stroke(); }
-    } });
+    // stake + the rails to the next one, painted once: along i, along j, or the last corner
+    const alongI = j === 0 || j === H, dir = alongI ? (i < W ? 1 : 0) : (j < H ? 2 : 0);
+    const paint = (a, b) => {
+      drawStake(a, b, H2); if (!dir) return;
+      const nx = a + (dir === 1 ? 1 : -1) * step * TW / 2, ny = b + step * TH / 2;
+      mx.strokeStyle = '#6b4a2e'; mx.lineWidth = 2; mx.beginPath(); mx.moveTo(a, b - 8); mx.lineTo(nx, ny - 8); mx.moveTo(a, b - 15); mx.lineTo(nx, ny - 15); mx.stroke();
+    };
+    objs.push({ d: i + j - .9, f: () => { mx.drawImage(sprite('stake' + dir, 48, 40, 24, 28, paint), x - 24, y - 28, 48, 40); if (gpuOn) GPU.blocker('stake' + dir, 48, 40, 24, 28, x, y, -.25 * TH, paint); } });
   }
 }
 

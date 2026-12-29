@@ -165,7 +165,7 @@ function worldObjects(objs, t, vw, vh) {
     const [li, lj] = toLocal(x, y), [sx, sy] = iso(li, lj);
     if (sx < -60 || sx > vw + 60 || sy < -20 || sy > vh + 90) continue;
     const st = T.kind === 'wild' ? stageFrom(T.left, T.amt) : (T.left >= 8 ? 2 : T.left >= 4 ? 1 : 0);
-    objs.push({ d: li + lj, f: () => nodeSprite(T.n, sx, sy, hsh(x, y, 4), st) });
+    objs.push({ d: li + lj, f: () => { const hs = hsh(x, y, 4); nodeSprite(T.n, sx, sy, hs, st); if (gpuOn) { const s = nodeSpr(T.n, hs, st); GPU.blocker('n' + s.key, s.w, s.h, s.ox, s.oy, sx, sy, 0, () => mx.drawImage(s.c, 0, 0, s.w, s.h)); } } });
   }
   // neighbours: buildings, name, and their workers moving live
   for (const v of LIVE.snaps.values()) {
@@ -175,14 +175,14 @@ function worldObjects(objs, t, vw, vh) {
       const bi = vi + b[1], bj = vj + b[2], [sx, sy] = iso(bi, bj);
       if (sx < -120 || sx > vw + 120 || sy < -140 || sy > vh + 60) continue;
       const B = { type: b[0], i: b[1], j: b[2], done: true, id: -1 };
-      objs.push({ d: bi + bj, f: () => { try { drawBuilding(B, sx, sy, t); } catch (e) {} } });
+      objs.push({ d: bi + bj, f: () => { try { drawBuilding(B, sx, sy, t); buildingBlocker(B, sx, sy); } catch (e) {} } });
     }
     for (const p of v.pl) { const sd = p[4] || 1, [sx, sy] = iso(vi + p[1] + (sd - 1) / 2, vj + p[2] + (sd - 1) / 2); if (sx > -200 && sx < vw + 200 && sy > -200 && sy < vh + 200) objs.push({ d: vi + vj + p[1] + p[2] + 2 * (sd - 1), f: () => drawPile(sx, sy, p[0], p[3], sd) }); }
     const [tx, ty] = iso(vi + v.ti, vj + v.tj);
-    objs.push({ d: vi + vj + v.ti + v.tj + 2, f: () => {
+    objs.push({ d: vi + vj + v.ti + v.tj + 2, f: () => overlay(() => {
       mx.font = `bold ${Math.round(13 / ZM)}px system-ui`; mx.textAlign = 'center'; mx.lineWidth = 3 / ZM; mx.strokeStyle = 'rgba(0,0,0,.7)';
       const label = `${v.on ? '● ' : ''}${v.name} · L${v.lvl}`; mx.strokeText(label, tx, ty - 58); mx.fillStyle = v.on ? '#bbf7d0' : '#fff'; mx.fillText(label, tx, ty - 58);
-    } });
+    }) });
     const ws = LIVE.intents.get(v.pid); if (!ws) continue;
     const home = [vi + v.ti, vj + v.tj];
     let k = 0;
@@ -486,7 +486,7 @@ function marchObjects(objs, t, vw, vh) {
       if (sx < -40 || sx > vw + 40 || sy < -40 || sy > vh + 40) continue;
       const col = ME ? marchColor(m) : '#e2e8f0';
       const fw = { id: m.id * 7 + k, hue: MARCH_HUE(col), name: m.kind === 'raid' ? 'raider' : m.kind === 'gather' ? 'gatherer' : 'interceptor', owner: m.owner_name, label: `${m.kind} · ${m.target_name || ''}`, ext: true };
-      objs.push({ d: li + lj - .3, f: () => { drawWorker(sx, sy, fw, t, working); if (k === 0) { mx.font = `bold ${Math.round(11 / ZM)}px system-ui`; mx.textAlign = 'center'; mx.fillStyle = col; mx.fillText(m.kind === 'raid' ? '⚔' : m.kind === 'gather' ? '⛏' : '🛡', sx, sy - 30); } } });
+      objs.push({ d: li + lj - .3, f: () => { drawWorker(sx, sy, fw, t, working); if (k === 0) overlay(() => { mx.font = `bold ${Math.round(11 / ZM)}px system-ui`; mx.textAlign = 'center'; mx.fillStyle = col; mx.fillText(m.kind === 'raid' ? '⚔' : m.kind === 'gather' ? '⛏' : '🛡', sx, sy - 30); }); } });
     }
   }
 }

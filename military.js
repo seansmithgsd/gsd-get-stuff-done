@@ -321,10 +321,12 @@ function drawGolem(x, y, g, t, face, dead) {
 // a soldier: worker body, red tunic, helmet, axe or pick
 function drawSoldier(x, y, hue, t, swing, axe, arch) {
   const bob = swing ? Math.abs(Math.sin(t * 6 + hue)) * 2 : 0;
-  mx.fillStyle = 'rgba(0,0,0,.28)'; mx.beginPath(); mx.ellipse(x + 2, y, 7, 3, 0, 0, 7); mx.fill();
-  mx.fillStyle = lg(mx, x - 5, 0, x + 5, 0, [[0, '#f87171'], [1, '#7f1d1d']]); mx.beginPath(); mx.roundRect(x - 5, y - 15 - bob, 10, 12, 3); mx.fill();
-  mx.fillStyle = rg(mx, x - 1, y - 20 - bob, 5, '#f8dcc0', '#e8c39a', '#b8875a'); mx.beginPath(); mx.arc(x, y - 19 - bob, 4.5, 0, 7); mx.fill();
-  mx.fillStyle = '#94a3b8'; mx.beginPath(); mx.arc(x, y - 20.5 - bob, 4.8, Math.PI, 0); mx.fill();
+  const sh = workerPart('shadow'); mx.drawImage(sh.c, x - sh.ox, y - sh.oy, sh.w, sh.h);
+  mx.drawImage(sprite('soldier', 24, 32, 12, 28, (a, b) => {   // body, face and helmet are the same for everyone: painted once
+    mx.fillStyle = lg(mx, a - 5, 0, a + 5, 0, [[0, '#f87171'], [1, '#7f1d1d']]); mx.beginPath(); mx.roundRect(a - 5, b - 15, 10, 12, 3); mx.fill();
+    mx.fillStyle = rg(mx, a - 1, b - 20, 5, '#f8dcc0', '#e8c39a', '#b8875a'); mx.beginPath(); mx.arc(a, b - 19, 4.5, 0, 7); mx.fill();
+    mx.fillStyle = '#94a3b8'; mx.beginPath(); mx.arc(a, b - 20.5, 4.8, Math.PI, 0); mx.fill();
+  }), x - 12, y - 28 - bob, 24, 32);
   if (arch) {   // archer: green tunic overlay, bow held up
     mx.fillStyle = '#15803d'; mx.beginPath(); mx.roundRect(x - 5, y - 15 - bob, 10, 12, 3); mx.fill();
     const dr = swing ? (Math.sin(t * 3 + hue) + 1) * 1.5 : 0;

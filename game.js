@@ -977,16 +977,16 @@ function renderBuild(force) {
   const building = S.workers.filter(w => w.task && w.task.kind === 'build');
   const s = 'b' + JSON.stringify([S.res, S.buildings.map(b => b.type + b.done + (b.lvl || 1)), free().length, building.map(w => w.id), Math.floor(S.bank), roadList().length, roadLvl(), roadMax()]);
   if (s === sig && !force) return; sig = s;
-  let html = '';
+  const parts = [];   // one entry per heading / card
   if (building.length) {
-    html += `<h2>Under construction <span class="small">speedup bank ${fmt(S.bank)}</span></h2>`;
+    parts.push(`<h2>Under construction <span class="small">speedup bank ${fmt(S.bank)}</span></h2>`);
     for (const w of building) { const b = S.buildings.find(x => x.id === w.task.bid);
-      html += `<div class="card"><div class="row">${b ? artThumb(b.type) : ''}<div style="flex:1"><div class="t">${b ? BLD[b.type].n : 'Building'}</div><div class="d">${esc(w.name)}</div>${progRow(w)}</div></div>${speedRow([w])}</div>`; }
-    if (building.length > 1) html += `<div class="card"><div class="t">All construction</div>${speedRow(building)}</div>`;
+      parts.push(`<div class="card"><div class="row">${b ? artThumb(b.type) : ''}<div style="flex:1"><div class="t">${b ? BLD[b.type].n : 'Building'}</div><div class="d">${esc(w.name)}</div>${progRow(w)}</div></div>${speedRow([w])}</div>`); }
+    if (building.length > 1) parts.push(`<div class="card"><div class="t">All construction</div>${speedRow(building)}</div>`);
   }
-  html += '<h2>Tech Tree</h2>' + roadRow();
+  parts.push('<h2>Tech Tree</h2>', roadRow());
   for (let tier = 1; tier <= Math.max(5, Math.min(9, tierNow() + 1)); tier++) {
-    html += `<h3>Tier ${tier}</h3>`;
+    parts.push(`<h3>Tier ${tier}</h3>`);
     for (const [k, D] of Object.entries(BLD)) {
       if (D.tier !== tier) continue;
       const c = costOf(k), built = countB(k), locked = D.req && !D.req.every(reqMet);
@@ -995,15 +995,27 @@ function renderBuild(force) {
       let btn;
       if (doneOnce) btn = k === 'market' && hasB(k) ? `<button class="btn sm go" data-market>Open</button>` : `<button class="btn sm alt" disabled>${multi ? 'Max' : hasB(k) ? 'Built' : 'Building'}</button>`;
       else btn = `<button class="btn sm" data-build="${k}" ${locked || !canPay(c) || !free().length ? 'disabled' : ''}>Build</button>`;
-      html += `<div class="card${locked ? ' locked' : ''}"><div class="row">${artThumb(k)}<div><div class="t">${D.n}${multi ? ` <span class="small">${built}/${maxCopies()}${BNODE.includes(k) ? ` · ${SPOT_CAP} AI workers each` : ''}</span>` : D.repeat && built ? ` <span class="small">×${built}</span>` : ''}</div><div class="d">${D.desc}</div>
-        <div class="cost">${doneOnce ? (multi ? 'Next one: research the next Age or prestige' : '') : costHTML(c) + ` · ${fmt(D.time)}`}</div>${whyHTML(why)}</div>${btn}</div>${storageRows(k)}</div>`;
+      parts.push(`<div class="card${locked ? ' locked' : ''}"><div class="row">${artThumb(k)}<div><div class="t">${D.n}${multi ? ` <span class="small">${built}/${maxCopies()}${BNODE.includes(k) ? ` · ${SPOT_CAP} AI workers each` : ''}</span>` : D.repeat && built ? ` <span class="small">×${built}</span>` : ''}</div><div class="d">${D.desc}</div>
+        <div class="cost">${doneOnce ? (multi ? 'Next one: research the next Age or prestige' : '') : costHTML(c) + ` · ${fmt(D.time)}`}</div>${whyHTML(why)}</div>${btn}</div>${storageRows(k)}</div>`);
     }
     for (const f of FUTURE.filter(f => f.tier === tier)) {
-      html += `<div class="card locked"><div class="row"><div><div class="t">${f.n}</div><div class="d">${f.desc}</div><div class="cost">Requires ${f.req}</div></div><span class="small">Coming soon</span></div></div>`;
+      parts.push(`<div class="card locked"><div class="row"><div><div class="t">${f.n}</div><div class="d">${f.desc}</div><div class="cost">Requires ${f.req}</div></div><span class="small">Coming soon</span></div></div>`);
     }
   }
-  if (!free().length) html += `<div class="foot">Building needs an AI worker that isn't already building.</div>`;
-  setKeep($('#v-build'), html);
+  if (!free().length) parts.push(`<div class="foot">Building needs an AI worker that isn't already building.</div>`);
+  patchCards($('#v-build'), parts);
+}
+// Panel refresh that leaves unchanged cards alone: only cards whose content is different get replaced.
+// Running timers and progress bars don't count as a change (liveProgress moves those in place).
+const cardSig = h => h.replace(/(data-pw="\d+" style=")[^"]*/g, '$1').replace(/(data-tl="\d+">)[^<]*/g, '$1');
+function patchCards(el, parts) {
+  const sigs = parts.map(cardSig), had = el._cards;
+  if (!had || had.length !== parts.length || el.children.length !== parts.length) { el.innerHTML = parts.join(''); el._cards = el.children.length === parts.length ? sigs : null; return; }
+  for (let i = 0; i < parts.length; i++) {
+    if (had[i] === sigs[i]) continue;
+    const t = document.createElement('template'); t.innerHTML = parts[i];
+    el.replaceChild(t.content, el.children[i]); had[i] = sigs[i];
+  }
 }
 $('#v-build').addEventListener('click', e => { if (e.target.closest('[data-market]')) return openMarket(); const b = e.target.closest('[data-build]'); if (b && !b.disabled) startBuild(b.dataset.build); });
 
@@ -1216,17 +1228,18 @@ function sprite(key, w, h, ox, oy, draw) {
 }
 function leftOf(i, j) { const k = j * W + mod(i, W); return Math.max(0, MAP.amt[k] - ((S.used && S.used[k]) || 0)); }
 function stageOf(i, j) { const k = j * W + mod(i, W), f = leftOf(i, j) / (MAP.amt[k] || 1); return f > .66 ? 2 : f > .33 ? 1 : 0; }
-function nodeSprite(n, x, y, g, st) {
-  const sc = [.62, .82, 1][st];
-  if (n === 'tree') { const gq = Math.round(g * 5); const c = sprite(`t${gq}${st}`, 60, 90, 28, 78, (a, b) => { mx.translate(a, b); mx.scale(sc, sc); drawTree(0, 0, gq / 5); }); mx.drawImage(c, x - 28, y - 78, 60, 90); }
-  else if (n === 'bush') { const c = sprite(`b${st}`, 44, 34, 20, 24, (a, b) => { mx.translate(a, b); mx.scale(sc, sc); drawBush(0, 0, st); }); mx.drawImage(c, x - 20, y - 24, 44, 34); }
-  else if (n === 'goldrock') { const c = sprite(`gr${st}`, 44, 34, 20, 26, (a, b) => { mx.translate(a, b); mx.scale(sc, sc); drawRock(0, 0); mx.fillStyle = '#facc15'; [[-6, -10], [3, -14], [7, -6], [-2, -5]].forEach(([p, q]) => { mx.beginPath(); mx.arc(p, q, 2.2, 0, 7); mx.fill(); }); }); mx.drawImage(c, x - 20, y - 26, 44, 34); }
-  else { const c = sprite(`r${st}`, 44, 34, 20, 26, (a, b) => { mx.translate(a, b); mx.scale(sc, sc); drawRock(0, 0); }); mx.drawImage(c, x - 20, y - 26, 44, 34); }
+function nodeSpr(n, g, st) {   // cached sprite for a resource: canvas + size + anchor (shared by the map and the GPU cut-outs)
+  const sc = [.62, .82, 1][st], at = f => (a, b) => { mx.translate(a, b); mx.scale(sc, sc); f(); };
+  if (n === 'tree') { const gq = Math.round(g * 5), key = `t${gq}${st}`; return { key, c: sprite(key, 60, 90, 28, 78, at(() => drawTree(0, 0, gq / 5))), w: 60, h: 90, ox: 28, oy: 78 }; }
+  if (n === 'bush') { const key = `b${st}`; return { key, c: sprite(key, 44, 34, 20, 24, at(() => drawBush(0, 0, st))), w: 44, h: 34, ox: 20, oy: 24 }; }
+  if (n === 'goldrock') { const key = `gr${st}`; return { key, c: sprite(key, 44, 34, 20, 26, at(() => { drawRock(0, 0); mx.fillStyle = '#facc15'; [[-6, -10], [3, -14], [7, -6], [-2, -5]].forEach(([p, q]) => { mx.beginPath(); mx.arc(p, q, 2.2, 0, 7); mx.fill(); }); })), w: 44, h: 34, ox: 20, oy: 26 }; }
+  const key = `r${st}`; return { key, c: sprite(key, 44, 34, 20, 26, at(() => drawRock(0, 0))), w: 44, h: 34, ox: 20, oy: 26 };
 }
+function nodeSprite(n, x, y, g, st) { const s = nodeSpr(n, g, st); mx.drawImage(s.c, x - s.ox, y - s.oy, s.w, s.h); }
 let cw = 0, ch = 0, camX = (TCI - TCJ) * TW / 2, camY = (TCI + TCJ) * TH / 2, ZM = 1;   // ZM: village zoom (pinch / wheel)
 function sizeMap() {
   const r = mapC.getBoundingClientRect(); if (!r.width) return;
-  cw = r.width; ch = r.height; mapC.width = cw * DPR; mapC.height = ch * DPR;
+  cw = r.width; ch = r.height; mapC.width = cw * DPR; mapC.height = ch * DPR; GPU.size();
 }
 const iso = (i, j) => [(i - j) * TW / 2 - camX + cw / ZM / 2, (i + j) * TH / 2 - camY + ch / ZM / 2];
 
@@ -1392,13 +1405,30 @@ function drawBuilding(b, x, y, t) {
 function drawWorker(x, y, w, t, working) {
   const bob = working ? Math.abs(Math.sin(t * 8 + w.id)) * 3 : Math.sin(t * 3 + w.id) * .8;
   WSCR.push({ w, x, y: y - 12 - bob });
-  mx.fillStyle = 'rgba(0,0,0,.28)'; mx.beginPath(); mx.ellipse(x + 2, y, 7, 3, 0, 0, 7); mx.fill();
-  mx.fillStyle = lg(mx, x - 5, 0, x + 5, 0, [[0, `hsl(${w.hue},60%,58%)`], [1, `hsl(${w.hue},55%,30%)`]]);
-  mx.beginPath(); mx.roundRect(x - 5, y - 15 - bob, 10, 12, 3); mx.fill();
-  mx.fillStyle = rg(mx, x - 1, y - 20 - bob, 5, '#f8dcc0', '#e8c39a', '#b8875a'); mx.beginPath(); mx.arc(x, y - 19 - bob, 4.5, 0, 7); mx.fill();
-  mx.fillStyle = lg(mx, x - 4, 0, x + 4, 0, [[0, '#e0f2fe'], [1, '#38bdf8']]); mx.fillRect(x - 3.5, y - 20.5 - bob, 7, 2.5); // visor: AI worker
-  if (working) { const sw = Math.sin(t * 8 + w.id); mx.strokeStyle = '#6b4220'; mx.lineWidth = 2; mx.beginPath(); mx.moveTo(x + 4, y - 10 - bob); mx.lineTo(x + 9 + sw * 3, y - 16 - bob + sw * 2); mx.stroke(); }
-  if (!w.ext && starving()) { mx.fillStyle = '#ff6b5b'; mx.font = 'bold 10px Georgia'; mx.textAlign = 'center'; mx.fillText('!', x, y - 26); }
+  const put = (s, dy) => { if (gpuOn) GPU.sprite(s, x, y, dy); else mx.drawImage(s.c, x - s.ox, y - s.oy + dy, s.w, s.h); };
+  put(workerPart('shadow'), 0); put(workerPart('body', Math.round(w.hue / 10) % 36), -bob);
+  if (working) put(workerPart('arm', Math.round((Math.sin(t * 8 + w.id) + 1) * 5)), -bob);
+  if (!w.ext && starving()) put(workerPart('hungry'), 0);
+}
+// a worker is a few small pictures, each painted once and then reused: shadow, body (36 colours), swinging arm (11 poses)
+const WPART = new Map(), WBOX = { shadow: [20, 10, 8, 5], body: [14, 26, 7, 25], arm: [14, 14, -2, 20], hungry: [12, 14, 6, 36] };   // width, height, anchor
+function workerPart(k, n = 0) {
+  const R = gpuOn || ZM > 1.05 ? 1.6 : ZM > .6 ? 1 : .6;   // painted at about the size it is shown at, so it stays sharp and cheap
+  const id = k + n + '_' + R; let s = WPART.get(id); if (s) return s;
+  const [w, h, ox, oy] = WBOX[k];
+  const c = document.createElement('canvas'); c.width = Math.ceil(w * DPR * R); c.height = Math.ceil(h * DPR * R);
+  const g = c.getContext('2d'); g.setTransform(DPR * R, 0, 0, DPR * R, 0, 0);
+  const x = ox, y = oy;
+  if (k === 'shadow') { g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(x + 2, y, 7, 3, 0, 0, 7); g.fill(); }
+  else if (k === 'body') {
+    const hue = n * 10;
+    g.fillStyle = lg(g, x - 5, 0, x + 5, 0, [[0, `hsl(${hue},60%,58%)`], [1, `hsl(${hue},55%,30%)`]]);
+    g.beginPath(); g.roundRect(x - 5, y - 15, 10, 12, 3); g.fill();
+    g.fillStyle = rg(g, x - 1, y - 20, 5, '#f8dcc0', '#e8c39a', '#b8875a'); g.beginPath(); g.arc(x, y - 19, 4.5, 0, 7); g.fill();
+    g.fillStyle = lg(g, x - 4, 0, x + 4, 0, [[0, '#e0f2fe'], [1, '#38bdf8']]); g.fillRect(x - 3.5, y - 20.5, 7, 2.5); // visor: AI worker
+  } else if (k === 'arm') { const sw = n / 5 - 1; g.strokeStyle = '#6b4220'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + 4, y - 10); g.lineTo(x + 9 + sw * 3, y - 16 + sw * 2); g.stroke(); }
+  else { g.fillStyle = '#ff6b5b'; g.font = 'bold 10px Georgia'; g.textAlign = 'center'; g.fillText('!', x, y - 26); }
+  s = { key: 'w' + id, c, w, h, ox, oy }; WPART.set(id, s); return s;
 }
 function workerPos(w, k) {
   const t = w.task;
@@ -1435,10 +1465,11 @@ function worldLayer() {
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const n = MAP.node[j * W + i]; if (NODES.includes(n) && !bAt(i, j) && !pileAt(i, j)) list.push([i, j, n]); }
     list.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1])).forEach(([i, j, n]) => { const [x, y] = P(i, j); nodeSprite(n, x, y, MAP.g[j * W + i], stageOf(i, j)); });
   } finally { mx = old; }
-  LAYER = { c, ox, oy, w, h }; return LAYER;
+  LAYER = { c, ox, oy, w, h, ver: ((LAYER && LAYER.ver) || 0) + 1 }; return LAYER;
 }
 function drawMap(now) {
-  const t = now / 1000; WSCR = [];
+  const t = now / 1000; WSCR = []; OVER = [];
+  const gpu = GPU.ready();   // workers go to the graphics card when there is one
   mx.setTransform(DPR * ZM, 0, 0, DPR * ZM, 0, 0);
   const vw = cw / ZM, vh = ch / ZM;
   mx.fillStyle = '#4e8a3e'; mx.fillRect(0, 0, vw, vh);
@@ -1455,11 +1486,11 @@ function drawMap(now) {
   placeGhost(objs, t);
   if (hasB('palisade')) palisadeObjects(objs, vw, vh);
   const cI = TCI;
-  const markFront = (fi, fj) => { for (let a = 0; a <= 2; a++) for (let b = 0; b <= 2; b++) if (a + b) { const j = fj + b; if (j >= 0 && j < H) front.add((fi + a) + ',' + j); } };
+  const markFront = (fi, fj) => { for (let a = 0; a <= 2; a++) for (let b = 0; b <= 2; b++) if (a + b) { const j = fj + b; if (j >= 0 && j < H) front.add((fi + a + 512) * 1024 + j); } };
   for (const b of S.buildings) {
     const ui = unwrapNear(b.i, cI), [x, y] = iso(ui, b.j);
     if (x < -120 || x > cw / ZM + 120 || y < -140 || y > ch / ZM + 60) continue;
-    objs.push({ d: ui + b.j, f: () => drawBuilding(b, x, y, t) }); markFront(ui, b.j);
+    objs.push({ d: ui + b.j, f: () => { drawBuilding(b, x, y, t); buildingBlocker(b, x, y); } }); markFront(ui, b.j);
   }
   // world edge (poles of the orb)
   mx.fillStyle = 'rgba(29,59,82,.0)';
@@ -1473,14 +1504,18 @@ function drawMap(now) {
     const { p, working } = workerPos(w, k);
     const ui = unwrapNear(p[0], cI);
     const [x, y] = iso(ui - .5, p[1] - .5);
-    objs.push({ d: ui + p[1] - .4, f: () => drawWorker(x, y, w, t, working) }); markFront(Math.floor(ui), Math.floor(p[1]));
+    if (x < -20 || x > vw + 20 || y < -10 || y > vh + 34) return;   // off screen: nothing to draw
+    objs.push({ d: ui + p[1] - .4, f: () => drawWorker(x, y, w, t, working) });
+    if (!gpu) markFront(Math.floor(ui), Math.floor(p[1]));   // the graphics card works out what is in front by itself
   });
   objs.sort((a, b) => a.d - b.d).forEach(o => o.f());
   // resources standing in front of anything that moved get drawn again on top (keeps depth correct)
-  [...front].map(k => k.split(',').map(Number)).sort((a, b) => (a[0] + a[1]) - (b[0] + b[1])).forEach(([i, j]) => {
+  [...front].map(k => [Math.floor(k / 1024) - 512, k % 1024]).sort((a, b) => (a[0] + a[1]) - (b[0] + b[1])).forEach(([i, j]) => {
     const n = nodeAt(i, j); if (!NODES.includes(n)) return;
     const [x, y] = iso(i, j); nodeSprite(n, x, y, MAP.g[j * W + mod(i, W)], stageOf(i, j));
   });
+  const base = mx;
+  if (gpu) { GPU.flush(L, vw, vh); mx = GPU.top(); for (const f of OVER) f(); OVER = []; }   // from here on: above the workers
   if (typeof drawTopObjs === 'function') drawTopObjs();   // golems + their fight: always on top, never hidden by piles or trees
   mx.textAlign = 'center'; mx.font = 'bold 13px Georgia';
   flushLabels();
@@ -1491,6 +1526,14 @@ function drawMap(now) {
     mx.globalAlpha = 1 - f.age / 1.6; mx.fillStyle = '#fff3c4'; mx.strokeStyle = '#2b1d10'; mx.lineWidth = 3;
     mx.strokeText(f.text, x, y - 30 - f.age * 25); mx.fillText(f.text, x, y - 30 - f.age * 25); mx.globalAlpha = 1;
   }
+  mx = base;
+}
+// cut-out of a finished building, so workers behind it are hidden by it
+function buildingBlocker(b, x, y) {
+  if (!gpuOn || !b.done || b.mv || b.type === 'palisade' || typeof artKey !== 'function') return;
+  const key = artKey(b), a = artImg(key);
+  if (a.ok) { const w = TW * (BART_SCALE[b.type] || 1.7), h = w * a.img.height / a.img.width; GPU.blocker('b' + key, w, h, w / 2, h - TH * .45, x, y, -.3 * TH, (p, q) => mx.drawImage(a.img, 0, 0, Math.ceil(w), Math.ceil(h))); }
+  else GPU.blocker('v' + key, 160, 160, 80, 120, x, y, -.3 * TH, (p, q) => drawBuilding(b, p, q, 0));
 }
 // pan + pinch/wheel zoom + tap
 (() => {
